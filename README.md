@@ -10,6 +10,7 @@ The intended immutable tag is `submission-v1`. It will be created only after the
 - `paper/candidate_source_package/source.zip` is a separate local source-package candidate.
 - `paper/candidate_latest_local.pdf` is a local PDF candidate, not a verified OpenReview submission.
 - `evidence/` holds existing local Figure 3, Wan ablation, DrawBench200 baseline, and Wan protocol artifacts. Each source is described in [evidence/README.md](evidence/README.md).
+- [provenance/RESULT_SOURCE_INDEX.md](provenance/RESULT_SOURCE_INDEX.md) maps the requested tables to available records and marks aggregate-only gaps.
 - `tools/audit_local_candidates.py` checks the current source and ZIP against an older source-package manifest. Its mismatches are evidence of version drift, not a reason to alter the paper.
 - `tools/scan_sensitive.py` checks Git-tracked/untracked candidates without printing matching credential text.
 
@@ -17,6 +18,7 @@ Run the two available CPU-only checks from the repository root:
 
 ```bash
 python tools/audit_local_candidates.py
+python tools/check_paper_source_files.py
 python tools/scan_sensitive.py
 python tools/archive_image_baseline_table.py --out tables/archived_image_baselines
 python tools/rebuild_wan_six_arm32.py --out tables/wan_six_arm32_rebuilt
