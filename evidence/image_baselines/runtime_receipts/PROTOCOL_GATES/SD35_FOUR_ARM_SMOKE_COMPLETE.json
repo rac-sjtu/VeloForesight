@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "utc": "2026-09-25T10:03:26.154974+00:00",
+  "arms": {
+    "taylor_n4": {
+      "status": "PASS",
+      "count": 2,
+      "target": 2,
+      "issues": [],
+      "scheduler_grid_count": 1
+    },
+    "taylor_n6": {
+      "status": "PASS",
+      "count": 2,
+      "target": 2,
+      "issues": [],
+      "scheduler_grid_count": 1
+    },
+    "vde_nfe14": {
+      "status": "PASS",
+      "count": 2,
+      "target": 2,
+      "issues": [],
+      "scheduler_grid_count": 1
+    },
+    "vde_nfe10": {
+      "status": "PASS",
+      "count": 2,
+      "target": 2,
+      "issues": [],
+      "scheduler_grid_count": 1
+    }
+  },
+  "freeze_sha256": "4b7032b1ca2db57ad29e24ed34356686851dcd241786ecc0abe1c05b8d3dffd4"
+}

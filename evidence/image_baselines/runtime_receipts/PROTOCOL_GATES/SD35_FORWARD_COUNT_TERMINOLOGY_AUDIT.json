@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "utc": "2026-09-25T11:50:12.103184+00:00",
+  "scope": "SD35 TaylorSeer metadata forward-call terminology",
+  "reason": "early SD35 worker recorded full block refresh count in physical_transformer_forwards; outer pipeline transformer.forward was invoked at every one of 50 scheduler steps. Source code later clarified this field without changing generation. Original per-image metadata preserved.",
+  "method": "read-only audit of 400 frozen per-image stats and current wrapper structure",
+  "arms": {
+    "TaylorSeer_N4": {
+      "count": 200,
+      "outer_transformer_forward_calls_per_image": 50,
+      "full_transformer_block_computations_per_image": 16,
+      "cached_feature_predictions_per_image": 34,
+      "legacy_stats_physical_transformer_forwards_field": 16
+    },
+    "TaylorSeer_N6": {
+      "count": 200,
+      "outer_transformer_forward_calls_per_image": 50,
+      "full_transformer_block_computations_per_image": 12,
+      "cached_feature_predictions_per_image": 38,
+      "legacy_stats_physical_transformer_forwards_field": 12
+    }
+  }
+}

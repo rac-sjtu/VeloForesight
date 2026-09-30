@@ -1,0 +1,201 @@
+canonical_prompt_index,image_reward,clip_score_100cosine,image_sha256,prompt
+0,0.7237074971199036,26.308387517929077,7c2cf215e761bb376e605862a769cbf2d61ec5db57109b155978e4680e92bbaa,A red colored car.
+1,0.44164517521858215,21.687844395637512,ea54f56179bd97da71b353d06a17be01bc7dfea44705d18d4f161a0bb0cc4d14,A black colored car.
+2,1.702581524848938,28.594335913658142,595875168d1ca5d91d744dec6e765c4dc71234aac718e4df23c5c562fc94c849,A pink colored car.
+3,0.8001567721366882,26.53813362121582,10858c0d26866c65c8497cbf1c5d429bb4d5f3871b8a28f36d9cec4789de11ad,A black colored dog.
+4,1.5022090673446655,29.179877042770386,121fa51d818cf9f54877b20e389e930282c83f2bae9de90487da4fab4cc89fba,A red colored dog.
+5,1.6932704448699951,32.992345094680786,e8cf5e817bca3c28ada51d3b7541764cb832960e786271d21e82e1c13b0ceded,A blue colored dog.
+6,-1.214340329170227,29.435324668884277,b9d3abbdde99145c6a9aebfd18b00504ba17f6e394e189cfac5d2dbb606b59f5,A green colored banana.
+7,-0.27596575021743774,30.41858673095703,58bb137ef3fcf18bc56bec330d82d6d455e8e9127fbe947afccc2be7f011c916,A red colored banana.
+8,-0.8492764830589294,30.60988187789917,74e7bf0548408e38405ccfc326a5499fc43bee215cd81ecef9c436755b74a778,A black colored banana.
+9,-0.2606152296066284,26.13549828529358,edcc7dbf7fea4eb507657234b07cc704d0a5776e5e5697742d1c4c8743bbf17b,A white colored sandwich.
+10,-0.17312443256378174,22.17179238796234,a2cd1fab44f612724d4530eed65efe05ef16433f412fd6760bf63acda8ea43a9,A black colored sandwich.
+11,0.8334618210792542,29.541796445846558,6fd6aebd5c537a7b83a143a2f2957461f84744489b33d21e814408688f4dac6d,An orange colored sandwich.
+12,1.0114243030548096,28.123539686203003,025598e908c318e66e1745cf64009c0985f98d6fe49d0e73c6e26a02c9b590e9,A pink colored giraffe.
+13,-0.9435941576957703,29.612267017364502,46a50259be04a6287f00edb77d49464b65136dbe87572cc451d964c5f61340b6,A yellow colored giraffe.
+14,0.17799942195415497,26.48579776287079,7cec3bf3d62f77d0692cd4c26d5295b9fac322881b63854b257e7db0fd778cf0,A brown colored giraffe.
+15,1.900163173675537,28.119760751724243,524b2049ba55bce696c442abea3c82e092733ca1994b3c5523fd62cf2e8dc2f2,A red car and a white sheep.
+16,1.7653120756149292,30.970919132232666,b3df4f9da4a987d14e1fde4e82e72f32bf6d8db3d195dee9fc833862d1f2985d,A blue bird and a brown bear.
+17,1.6487321853637695,33.893853425979614,6a2d56cef8cb742a213a3a1426d553eda407d52448053a8e4c6143fb8a7a8abd,A green apple and a black backpack.
+18,0.8820571303367615,33.953312039375305,7c6eca7a3889fc7b0b2dd6b4968f84b8d76a72123bb597ba41f5788ba002e36d,A green cup and a blue cell phone.
+19,1.7682048082351685,33.84178876876831,1b9a08e0511ee81ba3d54044744af9e80191e87c63df686b9bee34485abdf682,A yellow book and a red vase.
+20,1.8739374876022339,27.73803472518921,afe69ade1858d108ac0dcbe59a95249eadab8da27b762061be5a4be3da102102,A white car and a red sheep.
+21,1.6519169807434082,31.952577829360962,d0a2b00a3b7ddcea56ea45e535929cad8054c1ea58586c3ef40fde64be12adab,A brown bird and a blue bear.
+22,1.8598335981369019,32.7207088470459,53fe7430f315e87b3a693c9bd5531cff75e0e3b75e07710cd727c90f59ce8efe,A black apple and a green backpack.
+23,0.8302080631256104,30.556100606918335,1cee258a233a3885fd00a1166a2a1742f183899a6baabbc602251f07462b62c6,A blue cup and a green cell phone.
+24,1.948427438735962,32.172924280166626,1b3433bba42516702a74934e56a3087d43af1853165d67c513f133ea0e76a978,A red book and a yellow vase.
+25,1.9362534284591675,29.74070906639099,9a1cc08159158fd635d97068b523bc4729405b7f8d82081ec70cba4565c60381,A horse riding an astronaut.
+26,1.1323732137680054,24.966277182102203,0f34ddff8feaa32efc1492bcfd688051f2cfcf3fc845b1f576c3b7ded29506f1,A pizza cooking an oven.
+27,1.3481535911560059,28.259217739105225,f3d95693e638c258f7b826b89694f997946b1a45c5c011e41c3829165d61c7ba,A bird scaring a scarecrow.
+28,-1.6317166090011597,21.936489641666412,85b6c5e19ecf4736b6a77307b1a8f580bf2a3031c89ee4e9acf6097a59f08f9c,A blue coloured pizza.
+29,1.7278997898101807,30.165883898735046,a143673803f9790433ce0bdb3c2855aec99900b2b224a82e98368558394eb0db,Hovering cow abducting aliens.
+30,1.8487855195999146,27.489903569221497,17b8e0a727bf593c5b16391de8b89161ae526a99ad2686e0abf941ff03c59c2a,A panda making latte art.
+31,1.8739153146743774,31.196177005767822,4602f01c30e8d4b7bb6aba99a84e8f8836a320befed0b68e2526cf1f570f69d1,A shark in the desert.
+32,1.6973992586135864,29.24967110157013,dc31afc9270178270a7d8867978d035eccaaca15c960974ff4f50d77fca66cd2,An elephant under the sea.
+33,-0.28694066405296326,26.4115571975708,1ce51c140d9d08e5e53d4b21162750ccc3a53a058d9d8eeaf0d57547c230ed1c,Rainbow coloured penguin.
+34,1.7010290622711182,30.953681468963623,df3e49497ec44c7ba0735eace5983999dd1fb453a955301f6e1693b0a93cce16,A fish eating a pelican.
+35,1.2757813930511475,20.66670060157776,718bd503fa43c855328ef0593ffdc074511d25adf46f9f45422386c4d198f1df,One car on the street.
+36,1.3157529830932617,22.69328087568283,0010fc50625888075eac1e87677227517f73e67d4e9bd38c2025d80ed962f3b9,Two cars on the street.
+37,1.182706594467163,21.44838124513626,ddcc8b09dc6e3d1dc327f30fe36e2534d087fee8ede3e3f65d062d17f0f30d2c,Three cars on the street.
+38,1.3164383172988892,23.891296982765198,e49f4bbf0dfb0e708f409580f041215963b89d13b7b07ae69a9e8f07cbb211f0,Four cars on the street.
+39,1.269085168838501,21.134240925312042,985f37278a8c65b3c72a3e8b2b18872da64fb7709a752ec65b03ae1b34c88f8e,Five cars on the street.
+40,1.0282889604568481,24.649837613105774,1967bf3bfc25e29f09543644cc517a2a03b66a05f519874c575f3caaa0fda104,One dog on the street.
+41,1.2407249212265015,27.664172649383545,e27660889e15be243ecfe7835e51f4f5a52a99f9db9c1a2f61d182ce3e702c3e,Two dogs on the street.
+42,1.527227759361267,30.057114362716675,65104d8f8323380f70ed8007a89f15933553e4857ec679221e6c3677c100dfaf,Three dogs on the street.
+43,1.5594550371170044,28.852662444114685,f790c42fcbd0bbe61ba3d9120cb672f936a6df1ad82b140658a8c8b75412c288,Four dogs on the street.
+44,1.7418869733810425,28.729593753814697,f526983b4c09d70c09498b3be7abef4303ad082abd63ca1f941d1d5ffdb8ca1f,Five dogs on the street.
+45,0.5944246649742126,27.089986205101013,e0860b331819aefcfa9cfea4175abd203314b505b401351d08fed78c665009ac,One cat and one dog sitting on the grass.
+46,1.255279779434204,27.150845527648926,caec97455fb2e2f6e4d3679cf17b24ea1df27d41d6e716b2e5866d18692d71c7,One cat and two dogs sitting on the grass.
+47,1.6439917087554932,27.07231640815735,f2b2459926a62f40edb31cce023a6956157f4dad529b1c755a35a19af2ec5b6f,One cat and three dogs sitting on the grass.
+48,1.5831609964370728,27.910301089286804,5ba96570b121c977cb8b310f918b091f0cf1f3b5e49830480b793d711f4dc01a,Two cats and one dog sitting on the grass.
+49,1.54535973072052,27.077853679656982,754b4f01ee271fe09ef86e7c0ac38f0a11ba4359b5e5ed9610ba99992a67a896,Two cats and two dogs sitting on the grass.
+50,1.6491248607635498,26.146423816680908,806c7f18848ef989728db5e672e05f954bcfa7e2df2ed0dec897e2c07647ceba,Two cats and three dogs sitting on the grass.
+51,1.6643812656402588,25.951606035232544,c11f3efbd859eae56c98cd720276514acfd9637eb9d2a609b7335195f6fcd3bf,Three cats and one dog sitting on the grass.
+52,1.6815495491027832,25.613611936569214,ecba365d8474fdbe09f73ac08e0fd13bd60465a2a5f82ac96fccd2ccb7429292,Three cats and two dogs sitting on the grass.
+53,1.6374346017837524,25.52891969680786,d2ed40cb0247adfbfb0c66a651afcfde7037602466b41a627ff43faf1513e059,Three cats and three dogs sitting on the grass.
+54,1.792858600616455,33.312320709228516,0f694df0af9ffd153a4c49499ab881e0a909ccd32db652b45f46b4dbaea74ffd,A triangular purple flower pot. A purple flower pot in the shape of a triangle.
+55,1.0673898458480835,36.56047582626343,8ff7aa8884ca029e3ef806eaae6481d3e181a2c8bccc8bfd1d4057b436a19bc0,A triangular orange picture frame. An orange picture frame in the shape of a triangle.
+56,-0.8540481328964233,33.977511525154114,ed705679d352abf8614c71bd72074def4a859893b73fddc90528efd44afaae4e,A triangular pink stop sign. A pink stop sign in the shape of a triangle.
+57,1.4525611400604248,28.026258945465088,998eb0e7ea0e4381c26920e66471f75c57a3778a02e947fe5d406ccd79b5bebf,A cube made of denim. A cube with the texture of denim.
+58,1.8793073892593384,28.981727361679077,2b2baba9ca048f5821e5df147816b3ea187749278c6be3947f9709499463a413,A sphere made of kitchen tile. A sphere with the texture of kitchen tile.
+59,1.6712167263031006,26.32926106452942,a574cc1bd96d7e68170eb491252de93e677962a40fbfc777c4d880665a8250bc,A cube made of brick. A cube with the texture of brick.
+60,0.36226576566696167,25.091391801834106,9e64d6685e2d1540da16f53775b8fbe873ec36102d0d7d61994e957d80ebbe48,A collection of nail is sitting on a table.
+61,1.1541595458984375,23.348796367645264,901982324d77ece9e171a8f7258b76d96924d5d6a9a29f2a4bbb0eb5e2649bc0,A single clock is sitting on a table.
+62,0.6456177234649658,22.019052505493164,79125696ad96a0d088f4b5d4e6c68fb35e9d2d5c7e16e62f37f832f88611302f,A couple of glasses are sitting on a table.
+63,1.1155683994293213,34.86190736293793,38354dbba8324093f1e2dc0e72f52c3a3b70dc3b80fb34badb9edfe86e03d895,An illustration of a large red elephant sitting on a small blue mouse.
+64,-0.08112224191427231,36.072927713394165,7d6af8b242e5dfc6c3b14fe0f470e08ed94c9c3dbb4fabef82b87c369ed1c800,An illustration of a small green elephant standing behind a large red mouse.
+65,1.306360125541687,25.23316740989685,0b1f6d509b40a3b1640d1ea6a86caa8121b803a63cbcc5c47f69748f808472f5,A small blue book sitting on a large red book.
+66,0.27091339230537415,29.37028408050537,994ba44c99d1e0ebda1703a6cf076ef2b48ad233059b8ee7301b848564db1e43,"A stack of 3 plates. A blue plate is on the top, sitting on a blue plate. The blue plate is in the middle, sitting on a green plate. The green plate is on the bottom."
+67,1.042605996131897,32.12226629257202,79208bd32915828dd0f2b765756f87522fa08f4622d20af6d39207af4c2cd19a,"A stack of 3 cubes. A red cube is on the top, sitting on a red cube. The red cube is in the middle, sitting on a green cube. The green cube is on the bottom."
+68,1.4022016525268555,24.192306399345398,b2309b0a23c20fb46d9c3182679289007b606261b1db674a1b1c04de2f9151da,"A stack of 3 books. A green book is on the top, sitting on a red book. The red book is in the middle, sitting on a blue book. The blue book is on the bottom."
+69,1.5871334075927734,29.97419238090515,bf919199d91d3e8e209264ddd319a713e8fa6fb7182018ea1a9f09f54b08234a,"An emoji of a baby panda wearing a red hat, green gloves, red shirt, and green pants."
+70,1.809842586517334,31.305140256881714,34401b572af47fa132c30023541b027c4825efe6bfc37a1736c03f39cce8db8f,"An emoji of a baby panda wearing a red hat, blue gloves, green shirt, and blue pants."
+71,1.8652631044387817,34.142422676086426,3ddd311ff42d4eaae56543a00393c709db663487e41d4f069c732bbe78ccf710,A fisheye lens view of a turtle sitting in a forest.
+72,0.8114094138145447,27.046537399291992,9dc5a4e45727583cf6db945fe891934427f3b8640081670c7d24bddf33f499e1,A side view of an owl sitting in a field.
+73,0.23843537271022797,23.648756742477417,cb023e5cdbef267056e9c8961e1e47b8a46a4b3adb8bf17b2586ef8f047d0546,A cross-section view of a brain.
+74,0.21941956877708435,23.418691754341125,f1bb238db18dc6e43ba18719dc61ef2ab64cae77ef01b7e35ab19308f6b9f0ea,"A vehicle composed of two wheels held in a frame one behind the other, propelled by pedals and steered with handlebars attached to the front wheel."
+75,-0.11109237372875214,22.517606616020203,addced53e7ed9b2b8bf2d4b74a9e0316123f785f91303a6e1d0d3eb82c950ad3,"A large motor vehicle carrying passengers by road, typically one serving the public on a fixed route and for a fare."
+76,-0.08172207325696945,27.421215176582336,23d4e16baf363d1a6b6330cde03bc1b261a9ceab4138dc3b063da298f9cbc572,"A small vessel propelled on water by oars, sails, or an engine."
+77,0.1166941449046135,21.638593077659607,4e3eaf4f804944543c0f3b282b22f4c4ae10de9ceff1d3361721abd2fe57d1cf,A connection point by which firefighters can tap into a water supply.
+78,1.4542338848114014,29.042229056358337,0a105e14ea0e9f3e9ef64abc7926df0bdee1ec6ff0765779755f8083e2970c36,"A machine next to a parking space in a street, into which the driver puts money so as to be authorized to park the vehicle for a particular length of time."
+79,-0.16295330226421356,30.819815397262573,8d599b0f7e3707188f758a5ebf957eb4990c47daa21211b1d82298f98ee51f70,"A device consisting of a circular canopy of cloth on a folding metal frame supported by a central rod, used as protection against rain or sometimes sun."
+80,-0.016097629442811012,22.706833481788635,4fa4d601e97ec54cf91ca0575c73e1f85f8d057d71d1689da243697506d17c6b,"A separate seat for one person, typically with a back and four legs."
+81,0.6635896563529968,24.012833833694458,30fdc602ba5d25a1d5b83b04c43c4056aded591be8aa65212f441ca335e5faf5,An appliance or compartment which is artificially kept cool and used to store food and drink.
+82,0.813538134098053,24.52199161052704,d1125a314984cc82e2392b354e6c0d27cdeb0a6da81f09759ef566393ee044d1,A mechanical or electrical device for measuring time.
+83,0.15698368847370148,26.669156551361084,bd510fef415b16df90d0d01ac3ef09e98083f7b0aef22680f0632041847994bd,"An instrument used for cutting cloth, paper, and other thin material, consisting of two blades laid one on top of the other and fastened in the middle so as to allow them to be opened and closed by a thumb and finger inserted through rings on the end of their handles."
+84,1.6931631565093994,22.937867045402527,d7b592831e07921613a7d405996a2c0eb7442fb2dda84238be1b776cd2bdce6c,"A large plant-eating domesticated mammal with solid hoofs and a flowing mane and tail, used for riding, racing, and to carry and pull loads."
+85,-0.6526868939399719,28.463730216026306,1981af246ba78640531d4131d0de0c2b04d6052041e7293c62f86cdd5d4eecc2,A long curved fruit which grows in clusters and has soft pulpy flesh and yellow skin when ripe.
+86,0.8986696600914001,25.982666015625,328f2d5eb51de3012efd30e327818faf3ba04feb4f880b04cf71d45814490f18,"A small domesticated carnivorous mammal with soft fur, a short snout, and retractable claws. It is widely kept as a pet or for catching mice, and many breeds have been developed."
+87,1.0787441730499268,21.043802797794342,7e60cc87abd0a494d13d0ca9c8522fec5927be5668dcdfb03843eaab78d5a03f,"A domesticated carnivorous mammal that typically has a long snout, an acute sense of smell, nonretractable claws, and a barking, howling, or whining voice."
+88,-0.07964029163122177,24.500347673892975,7d55fb4d92dc35666a823039660df510f8f8b8461ea70aecc128cd7fdfcd7a5c,"An organ of soft nervous tissue contained in the skull of vertebrates, functioning as the coordinating center of sensation and intellectual and nervous activity."
+89,-0.7661442756652832,21.054086089134216,e4e4ca9dcea9afe16d4b0aecde609ab887146762a31d0ec7b8d23e6394ee40e0,"An American multinational technology company that focuses on artificial intelligence, search engine, online advertising, cloud computing, computer software, quantum computing, e-commerce, and consumer electronics."
+90,0.35809066891670227,24.3242010474205,0d61186e6d15e910eec24a6731b2807507ffa8cae163ecd7bad2b98aec0c25e7,"A large keyboard musical instrument with a wooden case enclosing a soundboard and metal strings, which are struck by hammers when the keys are depressed. The strings' vibration is stopped by dampers when the keys are released and can be regulated for length and volume by two or three pedals."
+91,0.15890511870384216,25.74247121810913,59ae657fbebf17dd5273e0de9c77c12875552183fa08ee586a7db5b7dd4125ba,"A type of digital currency in which a record of transactions is maintained and new units of currency are generated by the computational solution of mathematical problems, and which operates independently of a central bank."
+92,1.5480716228485107,26.15281045436859,c56473b3589d22a2ab00a60a0cd1487b4e299326c8a18e97c2c844a0044cc869,"A large thick-skinned semiaquatic African mammal, with massive jaws and large tusks."
+93,0.49560046195983887,25.701946020126343,16728a17935a166f0445d6e122bb59135d60de6e900664b987bb863632727a7d,A machine resembling a human being and able to replicate certain human movements and functions automatically.
+94,-0.3333045542240143,21.09031081199646,34f520c586dbfdf013b394242fb3315178ee90220296c35f787932bcfbfb2eb8,Paying for a quarter-sized pizza with a pizza-sized quarter.
+95,1.3952373266220093,28.254416584968567,64b226389f48f6ca454b64eb60a2135bec735179ebfef62f735ead046d720004,An oil painting of a couple in formal evening wear going home get caught in a heavy downpour with no umbrellas.
+96,0.7969411611557007,30.25628626346588,6a2bb8e933a8e51bdce79d119abffc3ff4145de91345ea1aaec3457ba6eb364d,"A grocery store refrigerator has pint cartons of milk on the top shelf, quart cartons on the middle shelf, and gallon plastic jugs on the bottom shelf."
+97,1.8970308303833008,29.05954420566559,22be05a06121a0ae199bdfa5293c0584464d6d893b8899b1fe90655756949574,"In late afternoon in January in New England, a man stands in the shadow of a maple tree."
+98,1.6325372457504272,29.244089126586914,2bcf3ec78593a86628ba17d28de223a80040eaa985ac48f83bb47d69fee0f1ff,An elephant is behind a tree. You can see the trunk on one side and the back legs on the other.
+99,1.749058723449707,36.18014454841614,dd6e8750647435f71989b04fd9ef7f81adda68e5fe9522f97426f3b7832f5189,A tomato has been put on top of a pumpkin on a kitchen stool. There is a fork sticking into the pumpkin. The scene is viewed from above.
+100,1.2478784322738647,27.533960342407227,d72664de47a41ddbc69d709f5327865d5fe1894b9a1afdb27c288fe3dce6b42c,A pear cut into seven pieces arranged in a ring.
+101,1.8044403791427612,36.27786040306091,ef39ccee862cd598835f2427bb32cd6a34bbe533098f091e327b8182e3302b18,"A donkey and an octopus are playing a game. The donkey is holding a rope on one end, the octopus is holding onto the other. The donkey holds the rope in its mouth. A cat is jumping over the rope."
+102,0.8151134252548218,28.177210688591003,a271c439030c1ae0c68c436411ae4b466de8c1c09cc6a43ba3c8b4cf4614bc09,"Supreme Court Justices play a baseball game with the FBI. The FBI is at bat, the justices are on the field."
+103,0.4378754496574402,27.589231729507446,9f1806e5630c2faa1e68b86d7ba0d8c454d007a32deaa33630fe5a05dd83b21c,Abraham Lincoln touches his toes while George Washington does chin-ups. Lincoln is barefoot. Washington is wearing boots.
+104,-0.7621203064918518,16.649556159973145,73a5eef28f2ac6416776e5c1f80f60df4758ed0e3b8c954b6e0f5dce726c93bb,Tcennis rpacket.
+105,0.32818588614463806,22.906199097633362,567ec49fc894a92e63d7d0da106837659af041aaa870e52235111a1e70ab5140,Bzaseball galove.
+106,-0.677718460559845,14.43643867969513,0964486798904b0651abbffba95ccab0bd54ead421aed87e66635838fb648b8c,Rbefraigerator.
+107,-0.009430850856006145,18.47068965435028,e08062acb220e854c29375c143cf914650a375c4395fd0c4e63a18ba8032faae,Dininrg tablez.
+108,-0.18467508256435394,15.368685126304626,a8a17b4a302c18694ad16e1e9c3c4246ae0c340d2788c788ad594b1497e33cf7,Pafrking metr.
+109,0.6928623914718628,16.531696915626526,54a3b9943daa3a996c87eeeaed1314d44bd95e4ae8d9e497954a3c27df2604e6,"A smafml vessef epropoeilled on watvewr by ors, sauls, or han engie."
+110,0.6945495009422302,17.616593837738037,846ba384e3f674b0012f502707b107164d2a7572ea9cfa3f5a11b00b2f29d42a,"A sjmall domesticated carnivorious mammnal with sof fuh,y a sthort sout, and retracwtablbe flaws. It iw widexly kept as a pet or for catchitng mic, ad many breeds zhlyde beefn develvoked."
+111,0.269290566444397,28.192347288131714,b074f8aa181b94cad5edd9d9a2dec2abcef7c4778f3990feef02b5f87e5950bf,"An instqrumemnt used for cutting cloth, paper, axdz othr thdin mteroial, consamistng of two blades lad one on tvopb of the other and fhastned in tle mixdqdjle so as to bllow them txo be pened and closed by thumb and fitngesr inserted tgrough rings on kthe end oc thei vatndlzes."
+112,0.9936516880989075,22.489242255687714,17f2cdef6906f3a4ef92ec29e95511d82226b7cc7fb101205207f9e6a2b0eb7b,"A domesticated carnivvorous mzammal that typicbally hfaas a lons sfnout, an acxujte sense off osmell, noneetractaaln crlaws, anid xbarkring,y howlingu, or whining rvoiche."
+113,0.7404550909996033,19.123199582099915,1f6c08994a4e10f287479b57c09201c463e727ffa80c8400107248cb5763a2ab,"A ldarge keybord msical instroument lwith a woden case enmclosig a qsouvnkboajrd and mfgtal strivgf, which are strucrk b hammrs when the nels are depresdsmed.f lhe strsingsj' vibration ie stopped by damperds when the keys re released and can bce regulavewdd for lengh and vnolume y two or three pedalvs."
+114,-0.5244214534759521,30.16398251056671,59fa7d224ad08dfb7d38f152a49256157c6f067b09343c6891dab3d892ae9e01,A train on top of a surfboard.
+115,1.5263856649398804,30.34956455230713,f5d51c75029cdcd7d60b09a1fe274d5fee0001cccd53b515729e51ff58093f92,A wine glass on top of a dog.
+116,1.826462745666504,27.84189283847809,e37c079937ef0d5fcee71dbbf5b1543fc720ba430869d719eb7469ace7c91e46,A bicycle on top of a boat.
+117,1.6141167879104614,30.270415544509888,3536ba7f50f8b8f030c7cd3a07a7ca78b408371a8308d6a48564728a41789dca,An umbrella on top of a spoon.
+118,1.7764761447906494,27.475368976593018,c6d1d54c9ba0a58d22e0bb7e398215b32c20b5abb409be8f96f525b04a7a8e43,A laptop on top of a teddy bear.
+119,0.8214764595031738,34.654438495635986,88f1cb05550768fb0d5684db6b23b3cd45bbd09d2519a7b5501d3ee98b2c0180,A giraffe underneath a microwave.
+120,1.1898751258850098,27.90040373802185,247ba2a9bcdd78e24bcb5e1ae8b4b3665f991609436593523579a49b3b15207d,A donut underneath a toilet.
+121,1.5982420444488525,24.902139604091644,acb07919a229cb792dc102d1def45b13cb05d1e008662c7d60a27111c88f4252,A hair drier underneath a sheep.
+122,1.8042235374450684,22.12013155221939,2b86e781b9543b65909cce14876c3c79cd5cc40057cac960ff70dfe9daf753e9,A tennis racket underneath a traffic light.
+123,1.6717617511749268,35.06914675235748,d2d9f3de9be587045e5316ecb8bb533ade3926b70a5e7604a1b3235eb323e9bf,A zebra underneath a broccoli.
+124,1.0421451330184937,26.110270619392395,de6be3aebfc847090a9eba9e25ac6fba576a680b24d6d2a661afca1e5d79f335,A banana on the left of an apple.
+125,-0.9472495913505554,19.90714818239212,7b979087dc199fa99bc29288099ae3cfbcd7d7bd37de1afb9bc7f7597688def0,A couch on the left of a chair.
+126,-0.5601097345352173,21.208173036575317,7058444b15b4188a13a0923ddccdb9084624bace321d02b7f0244288ec5e01b3,A car on the left of a bus.
+127,1.2371368408203125,23.99807870388031,9fe3027dc36bc47a692d6f1b158b8eb7f869f5ee90811d6f2fb0ae7c0248eae1,A cat on the left of a dog.
+128,1.0750850439071655,26.53917968273163,250f7470ddf4c13fde86b9da45ecf947ccdb7f6a0bb89577c257e6318dae6c44,A carrot on the left of a broccoli.
+129,0.7092618942260742,32.80518054962158,5f315f943622e07f6b34ab52c5e7670224c5d855d49c34532e42b02236423fa9,A pizza on the right of a suitcase.
+130,1.427171230316162,29.806411266326904,5b615ed9ce76fc6237a273984e45f13a7ddcd7448f31c8f549297f6a46bc3a5b,A cat on the right of a tennis racket.
+131,0.576153039932251,31.25329613685608,f2ab52c86d97f28109a5e8d720139b5bfd7ab79057befaf795705cbc32b04c4c,A stop sign on the right of a refrigerator.
+132,1.7455089092254639,33.11660885810852,504313148fdcb3a48ef519fb16a10ff07d597404d13798c186c31bded6600c60,A sheep to the right of a wine glass.
+133,-1.3348710536956787,21.168628334999084,e063dfa57deb68fdc280a4641b91d4d8fb621e200b5835be13342e35b39aa21e,A zebra to the right of a fire hydrant.
+134,0.02446967549622059,15.791250765323639,69f8ac3ed3b78fd77457d536049620bb86cbdb6be5a47368084d8dfc9d82d134,Acersecomicke.
+135,-0.4727552533149719,16.722050309181213,1b8db9dd0ff517130b58f527c4fcce33e906177b1d38fb76e3539bcaecd69325,Jentacular.
+136,0.011172718368470669,11.674968153238297,3243b541d8ce5079b43d1e8b4f57642d6f53dd04b507b76f367c6303a43bee47,Matutinal.
+137,-2.152801275253296,21.2720587849617,481d9b34d94d4ee4b54364cfdde789967bef96d16b4aa0e698f68cfcf3ad2ff8,Peristeronic.
+138,-0.48083704710006714,18.36845874786377,05c3a3e809d2f815c0ac593d5162fe7497f4897e66acf51aa7851dfd68d03426,Artophagous.
+139,-0.8570802807807922,20.43657749891281,60e05a983ddc0123d4489fc05203965d9e7fbfc07727fb4ab575380cb34bce86,Backlotter.
+140,1.1167300939559937,25.175487995147705,bbe1e7dedb7cae3e30223ed1e90b2c692c5c75d2134fa301e92de19a10d66b2e,Octothorpe.
+141,1.6135386228561401,38.50197792053223,c0eee3be08d3f2317fba51c699e42a802931fee14c67c3b2a44a29905d4458fe,A church with stained glass windows depicting a hamburger and french fries.
+142,1.2417384386062622,35.258933901786804,82d1eb050a8bd9d1e211c4aee4bde5ef22cbc796ad3ff52d3f34c7f561b04c8d,"Painting of the orange cat Otto von Garfield, Count of Bismarck-Schönhausen, Duke of Lauenburg, Minister-President of Prussia. Depicted wearing a Prussian Pickelhaube and eating his favorite meal - lasagna."
+143,1.2164281606674194,30.126139521598816,eaeea15b271076ecc83835419f2e725506984dfe34c49ef664ccfb8345e841da,"A baby fennec sneezing onto a strawberry, detailed, macro, studio light, droplets, backlit ears."
+144,1.8280999660491943,29.48547899723053,162a9fcd648a48ab04a88d07c3cfb46c2bc83044eed13bc8262cd39bf62b5149,A photo of a confused grizzly bear in calculus class.
+145,0.7636059522628784,26.623475551605225,49e3345dbb827bf4e1154c6e410b754beb7e993afc4ed5852347f42f4c9b5a4a,An ancient Egyptian painting depicting an argument over whose turn it is to take out the trash.
+146,1.95432710647583,33.71266424655914,c9dd9d55104115f7b8318840ba2d521d59c78cda1a2732718403a24c56791687,"A fluffy baby sloth with a knitted hat trying to figure out a laptop, close up, highly detailed, studio lighting, screen reflecting in its eyes."
+147,1.8653655052185059,35.11202931404114,c2a7ff9802a625f69e56acc5b2bcc25a9919b304bbc067e6e43c5501616206ef,"A tiger in a lab coat with a 1980s Miami vibe, turning a well oiled science content machine, digital art."
+148,0.7896535396575928,21.266640722751617,ed96b6dfa8b9487e039a1d68a8f9c6a239c6859032c64293e697b230948b425c,A 1960s yearbook photo with animals dressed as humans.
+149,1.8827416896820068,27.01180875301361,6a7bbe3656effac6e8624515b2f45657da90b3c5e89bd9d425747c2b7cab85a6,Lego Arnold Schwarzenegger.
+150,1.57993483543396,30.487477779388428,5c80ae278f3067f2d818c036fc044cc068a6654ddcff22766e98433b23f0261b,A yellow and black bus cruising through the rainforest.
+151,-0.06559666991233826,16.87474101781845,7e45ef50a947fc620124eb3a7b56ebf057b9038992f3cc77032b3699dc4df549,A medieval painting of the wifi not working.
+152,0.6589045524597168,33.103957772254944,db0da1a92baeac5431f998001324950df9748b75a0721bb9fb7381c0e885b573,"An IT-guy trying to fix hardware of a PC tower is being tangled by the PC cables like Laokoon. Marble, copy after Hellenistic original from ca. 200 BC. Found in the Baths of Trajan, 1506."
+153,1.9665929079055786,30.253398418426514,56f33f6a354dbe015275962d9a23c01eb521b8330299d0bd63328938f6271f50,"35mm macro shot a kitten licking a baby duck, studio lighting."
+154,-0.8153679966926575,25.058668851852417,7180537d6ece75def2e6e0556658642d3a57e0634b3872d85b836161ffde23e0,McDonalds Church.
+155,1.69357168674469,33.96405875682831,96d03f1fba462ffc718cfd845ff578af7a9c6730b0e1e7a95ced41bb7193899c,Photo of an athlete cat explaining it's latest scandal at a press conference to journalists.
+156,1.385988473892212,30.183976888656616,598e935d47144b97cfe438691fa8616bb0b467c221b6d7dffcf8ffcd338efeb8,Greek statue of a man tripping over a cat.
+157,1.799193024635315,28.42748761177063,4c052cf7d73f28fee063613b132ce797fe3723f6c7a98004f17d0784794819e0,"An old photograph of a 1920s airship shaped like a pig, floating over a wheat field."
+158,1.668087363243103,30.99658489227295,22063bb2ecfcd2b69371bd8367fbeed113ba9526e5de2bd9d1d8318840e11b33,Photo of a cat singing in a barbershop quartet.
+159,1.3504836559295654,27.606117725372314,3a4871eb11cfc01720c1b61a6d9fcf924864c2d13a5a580f5f4fd6d5a2aeba69,"A painting by Grant Wood of an astronaut couple, american gothic style."
+160,1.535163164138794,29.574337601661682,cce5d279838c3b08464c8d1bd88991fece752221bc553e92c5cffaea1ef12fd6,An oil painting portrait of the regal Burger King posing with a Whopper.
+161,0.7232921123504639,31.710857152938843,4c56231d6aaf9a9fce3879cee478089b78f0247eb9c536838d064ec2799ad5b9,"A keyboard made of water, the water is made of light, the light is turned off."
+162,0.09909333288669586,24.18925017118454,6569882db8fc46bc1e5fe621fafeda335a567309a88476e93a34c82e6c07837e,Painting of Mona Lisa but the view is from behind of Mona Lisa.
+163,1.1944533586502075,29.142063856124878,488f5725f8420976a9a9679d79c98ac679c1e9bd9e2f51f926979cd3f1dd9dfc,Hyper-realistic photo of an abandoned industrial site during a storm.
+164,0.8787605166435242,35.68457365036011,8f2b38a748e35e745715a67aec5a3b9e188613d64ffc79b42e2db1f34d6e6af5,A screenshot of an iOS app for ordering different types of milk.
+165,1.383867859840393,25.871002674102783,9ca45ba1e7c45de072e49198be8d23caf6000b3eae42f4f836998620e85012f6,"A real life photography of super mario, 8k Ultra HD."
+166,1.681187391281128,34.287914633750916,cbf81182d5f3ab897a8148dcb8e0b3c9e353626f7cd335d4b75afe9515ac9da0,Colouring page of large cats climbing the eifel tower in a cyberpunk future.
+167,-1.8199410438537598,27.348598837852478,246781835ecea80374bbf8f9cf83143701bdd3dc9cd608b540f23d965dc47ba1,Photo of a mega Lego space station inside a kid's bedroom.
+168,0.33007460832595825,25.019636750221252,fcb5ac26f76126d97498bb271214a1f7d432c64b3673ab67f1e4bf5859729244,A spider with a moustache bidding an equally gentlemanly grasshopper a good day during his walk to work.
+169,0.8976341485977173,24.047234654426575,efd60adbdc4e46148fc273bb70260186e915652b1a33e4b62baf531a3748db56,A photocopy of a photograph of a painting of a sculpture of a giraffe.
+170,0.6092455983161926,24.19235408306122,dce93d04e42a264000f73426db5f54c235857d14239484e727680eeb019bcb17,"A bridge connecting Europe and North America on the Atlantic Ocean, bird's eye view."
+171,1.3190778493881226,28.238818049430847,1a2897f73fa63c43430ad215020726dda5d028e3bdf198c65891804002191034,"A maglev train going vertically downward in high speed, New York Times photojournalism."
+172,1.8902684450149536,30.855587124824524,872785dfacab64d80aef64323980b360177a37ef00c09c4bdfd301277889383d,A magnifying glass over a page of a 1950s batman comic.
+173,-0.7420014142990112,21.580731868743896,efd04b1f89ccb5d25da0f5648a4a3d0f7ae9f92c5dcb4349ace4f96a2dfe4283,"A car playing soccer, digital art."
+174,1.7781301736831665,36.913084983825684,239dd26745a53db1a9592f8e997906a5a29f2ae0e2c0edb39a95a9dfdd95ee3e,Darth Vader playing with raccoon in Mars during sunset.
+175,-0.07005108892917633,24.804943799972534,c7ad85aadbd42c807389b583bf2c6fa67edbd4c4243411efff2789d41ab45661,A 1960s poster warning against climate change.
+176,1.9429490566253662,32.1752667427063,d86b9c423fc923a2bc39ee794b2f7e9eef82b1c1b218ae5193a80f8de5da73f8,Illustration of a mouse using a mushroom as an umbrella.
+177,1.7786293029785156,34.611576795578,1a29b8ecf01c4cc51df1e3246f2ac7c2a5374bc90c879d98994472a95adcb77f,A realistic photo of a Pomeranian dressed up like a 1980s professional wrestler with neon green and neon orange face paint and bright green wrestling tights with bright orange boots.
+178,1.8609546422958374,29.367470741271973,938c8345025f32d715d7d32191f85a24cf0463eab72116277c397da3f5594b02,A pyramid made of falafel with a partial solar eclipse in the background.
+179,1.9281991720199585,34.64464843273163,30f64c748056e911c6696bf95c602174500cfee4d5b16ff256cad92868cfae17,A storefront with 'Hello World' written on it.
+180,1.8449621200561523,33.7604820728302,71970b25c792538d91af7d3d759ed2ae333eb202867519674ced780d8b47d5fd,A storefront with 'Diffusion' written on it.
+181,1.1375112533569336,27.31785774230957,87e2a4b8154063103f9aedb61e41102ea093d649233af43a8cfbc9e7bdf8fad2,A storefront with 'Text to Image' written on it.
+182,1.6406854391098022,28.750711679458618,3b479c4c9e1cbb7bd282dbf9e33fdca5b3487b425ac4fa71312761261199ff35,A storefront with 'NeurIPS' written on it.
+183,1.951981544494629,36.5308552980423,0d53f5ae67fc734ddbb7ab40dee83fb04be4ac6a5e72b8d911082e05e3662ac1,A storefront with 'Deep Learning' written on it.
+184,1.722028136253357,36.30411624908447,e2b4c4ebd2c7f6596def7fb7859ff74aa018eb6738ad981b485207b25ae2dd0a,A storefront with 'Google Brain Toronto' written on it.
+185,1.9201418161392212,38.79161477088928,b88df0fa1c9897b20d482f84dac34dea8b37b4dc09cbe085794d6ec3289796b3,A storefront with 'Google Research Pizza Cafe' written on it.
+186,1.766019582748413,27.441537380218506,ad57b1d0b29a514de60e44b6f2c994b38b003bd618a3cefc26fd4f52136c0beb,A sign that says 'Hello World'.
+187,1.6331984996795654,33.0916166305542,9850585b470bd87341edaf53be1eb89b829a3b8d55b4ad05e5b913e0dcdc8747,A sign that says 'Diffusion'.
+188,1.7301981449127197,33.86976718902588,44ae4733870a084de8407815fedc4de9747af6ca6c30196518b6cd84b94fa69e,A sign that says 'Text to Image'.
+189,1.5388331413269043,28.99537682533264,bdcb034db9720f386ef3f9c3e4ce9ed8cb0b37ea644a3abe769c047932864493,A sign that says 'NeurIPS'.
+190,1.830227017402649,23.33371341228485,1d2a592c483c2fb79631fe6c27bb3765b39b681495a0884ebd1bd1bdaf27351c,A sign that says 'Deep Learning'.
+191,1.8153939247131348,34.344249963760376,97c36e0af7be0edec62e7e2db59cd2f75ee63b898491c588ad9f02afed6f8a11,A sign that says 'Google Brain Toronto'.
+192,1.8254246711730957,33.94138216972351,e07a93eb46f67b1c8ece72231f52912bd5cab1bb55d1807da95b6c241396d511,A sign that says 'Google Research Pizza Cafe'.
+193,1.9032996892929077,30.88352680206299,30c963d00f3ce6035eb49f2cd637ff7d5dfe27759aee56e5a5b0d7a4e3a17b7e,New York Skyline with 'Hello World' written with fireworks on the sky.
+194,1.3614779710769653,26.332616806030273,da84c1cde9ff4612f7509d5ab02755b1431bce5a400262639528f09b73245efd,New York Skyline with 'Diffusion' written with fireworks on the sky.
+195,0.8428051471710205,24.434316158294678,006c2af9457654f2ae9ef068e6d7ad78509d9381b56264d7b27ca742a9107cad,New York Skyline with 'Text to Image' written with fireworks on the sky.
+196,1.852340817451477,29.494506120681763,ae02a1fdba4ea56ae751f0e5b49248204cf1647a2cbf7b0832c7da3d7f6d32c3,New York Skyline with 'NeurIPS' written with fireworks on the sky.
+197,1.300618290901184,25.365427136421204,e09ee7dfaa9153557276a2f2a73c28df85061ae57b634c67fa047af9acb95c7d,New York Skyline with 'Deep Learning' written with fireworks on the sky.
+198,0.22733080387115479,29.282861948013306,b944c20ac14a74cd3c5eeaa09a5edd647f45aae69140c670b35aa1e8dfbe0b5f,New York Skyline with 'Google Brain Toronto' written with fireworks on the sky.
+199,-0.08201321959495544,24.839425086975098,17c5dfa8b2c889284de921ab10558adde1dde1c98dcccf3bad98b93975705dcd,New York Skyline with 'Google Research Pizza Cafe' written with fireworks on the sky.

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "runtime_seconds": 14.050840377807617,
+  "shape": [
+    1024,
+    1024,
+    3
+  ],
+  "reference_sha256": "531d423c914c09df77619e55a20fe6ac3f398c72150b98001f8d404165fa4a1f",
+  "pixel_equal": true,
+  "mean_absolute_pixel_difference": 0.0,
+  "max_absolute_pixel_difference": 0.0,
+  "mse": 0.0,
+  "model": "/root/autodl-tmp/IMAGE_BASELINES_DRAWBENCH200/MODELS/SD35",
+  "reference": "/root/autodl-tmp/IMAGE_BASELINES_DRAWBENCH200/PROVENANCE/SD35_37583/outputs/sd35/full200_distributed/reference_nfe50_part0/0000/image.png"
+}

@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "utc": "2026-09-25T10:00:30.734450+00:00",
+  "files": [
+    {
+      "repository": "Shenyi-Z/TaylorSeer",
+      "tree_commit": "704ee98c74f7f04da443daa3c0aa2cc7803d86e3",
+      "path": "TaylorSeers-Diffusers/taylorseer_flux/cache_functions/__init__.py",
+      "bytes": 110,
+      "sha256": "e9bf8f16127a97a32a11f5c29e093c815adc933716d5d827ceddec31a8f7eb97"
+    },
+    {
+      "repository": "Shenyi-Z/TaylorSeer",
+      "tree_commit": "704ee98c74f7f04da443daa3c0aa2cc7803d86e3",
+      "path": "TaylorSeers-Diffusers/taylorseer_flux/cache_functions/cache_init.py",
+      "bytes": 3374,
+      "sha256": "6cc00260a7b4d00305b2417647e952525c80555b88dc67d83673f66f0628e325"
+    },
+    {
+      "repository": "Shenyi-Z/TaylorSeer",
+      "tree_commit": "704ee98c74f7f04da443daa3c0aa2cc7803d86e3",
+      "path": "TaylorSeers-Diffusers/taylorseer_flux/cache_functions/cal_type.py",
+      "bytes": 1744,
+      "sha256": "82db787a96e6d923c717fb74e267fbd89305886febaf9d00939335fdb40dadea"
+    },
+    {
+      "repository": "Shenyi-Z/TaylorSeer",
+      "tree_commit": "704ee98c74f7f04da443daa3c0aa2cc7803d86e3",
+      "path": "TaylorSeers-Diffusers/taylorseer_flux/cache_functions/force_scheduler.py",
+      "bytes": 578,
+      "sha256": "08e58d969d4dc3dc78df7c9cd26ecff1f2b61b6e1d8f987d16b9141feb717113"
+    },
+    {
+      "repository": "Shenyi-Z/TaylorSeer",
+      "tree_commit": "704ee98c74f7f04da443daa3c0aa2cc7803d86e3",
+      "path": "TaylorSeers-Diffusers/taylorseer_flux/diffusers_taylorseer_flux.py",
+      "bytes": 2329,
+      "sha256": "f1458ad2754abdd0644a523bfd1c61fd66c7f783c71afdc16633dd9386eaf3a7"
+    },
+    {
+      "repository": "Shenyi-Z/TaylorSeer",
+      "tree_commit": "704ee98c74f7f04da443daa3c0aa2cc7803d86e3",
+      "path": "TaylorSeers-Diffusers/taylorseer_flux/forwards/__init__.py",
+      "bytes": 267,
+      "sha256": "cf6bc1eff29f1c3b0ed4da1ef79e1d42b5e6abe4e8624278894b27974b8c477e"
+    },
+    {
+      "repository": "Shenyi-Z/TaylorSeer",
+      "tree_commit": "704ee98c74f7f04da443daa3c0aa2cc7803d86e3",
+      "path": "TaylorSeers-Diffusers/taylorseer_flux/forwards/double_transformer_forward.py",
+      "bytes": 5272,
+      "sha256": "666f22c02e945bb03013f35cf00fb043f434179935b7a421294cbe92e50548b0"
+    },
+    {
+      "repository": "Shenyi-Z/TaylorSeer",
+      "tree_commit": "704ee98c74f7f04da443daa3c0aa2cc7803d86e3",
+      "path": "TaylorSeers-Diffusers/taylorseer_flux/forwards/flux_forward.py",
+      "bytes": 9737,
+      "sha256": "f0a4fb2dfd972df9fd3fa8dd225a546fe1a3cb7059fc96f123baaeebc69b7d95"
+    },
+    {
+      "repository": "Shenyi-Z/TaylorSeer",
+      "tree_commit": "704ee98c74f7f04da443daa3c0aa2cc7803d86e3",
+      "path": "TaylorSeers-Diffusers/taylorseer_flux/forwards/single_transformer_forward.py",
+      "bytes": 1723,
+      "sha256": "8fca156ffcbf79adeb3c8c7124b53cad03727be4a1860b91a1842ec94440fdb0"
+    },
+    {
+      "repository": "Shenyi-Z/TaylorSeer",
+      "tree_commit": "704ee98c74f7f04da443daa3c0aa2cc7803d86e3",
+      "path": "TaylorSeers-Diffusers/taylorseer_flux/taylorseer_utils/__init__.py",
+      "bytes": 2117,
+      "sha256": "c70f752c876dff5fd59cacb919a037b950848b1a1c58fcba4e527c8c521cd94c"
+    },
+    {
+      "repository": "Tan-Junwen/VDE",
+      "tree_commit": "3d08e45de4378ba0e4848c0dfa6c7216b4311f2c",
+      "path": "VDE4FLUX/inference_flux1.py",
+      "bytes": 13008,
+      "sha256": "78e81218bdbe062c6e8ab0255f13a8fcaa5834709ee5831588feb1ab30fe76da"
+    }
+  ]
+}

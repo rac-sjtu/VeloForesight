@@ -11,3 +11,8 @@ paper/candidate_current/** -text
 paper/candidate_source_package/** -text
 paper/*.pdf -text
 evidence/** -text
+baselines/image_drawbench200/*.py -text
+baselines/image_drawbench200/*.json -text
+baselines/image_drawbench200/*.sha256 -text
+environments/velof_image_conda_24928.txt -text
+licenses/TaylorSeer-GPL-3.0.txt -text

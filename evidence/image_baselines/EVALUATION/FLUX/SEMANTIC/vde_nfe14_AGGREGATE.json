@@ -1,0 +1,1416 @@
+{
+  "status": "PASS",
+  "utc": "2026-09-25T11:47:39.431089+00:00",
+  "backbone": "FLUX",
+  "arm": "vde_nfe14",
+  "count": 200,
+  "image_reward_mean": 0.9729744947282597,
+  "clip_score_mean": 27.35828421637416,
+  "image_reward_model": "ImageReward-v1.0",
+  "image_reward_sha256": "d71dc8d4912bc633c06ab8ef1ef6a81e8199d4369f14b47b29baf1d19de561f6",
+  "clip_model": "OpenAI CLIP ViT-L/14",
+  "clip_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+  "clip_display_formula": "100 * cosine(normalized image embedding, normalized prompt embedding)",
+  "paired": [
+    {
+      "canonical_prompt_index": 0,
+      "image_reward": 0.7695814371109009,
+      "clip_score_100cosine": 26.11481547355652,
+      "image_sha256": "626ac3a0c074edfbbeb3814bd7a0e7d9dcb4c8de89b58db4859078317f35cd14",
+      "prompt": "A red colored car."
+    },
+    {
+      "canonical_prompt_index": 1,
+      "image_reward": 0.5022145509719849,
+      "clip_score_100cosine": 21.13708108663559,
+      "image_sha256": "1a062c72cf148479aaf2d39b1fea6b3343a8e03c5d8398fb6f55a3d9e1f2dbc6",
+      "prompt": "A black colored car."
+    },
+    {
+      "canonical_prompt_index": 2,
+      "image_reward": 1.6784746646881104,
+      "clip_score_100cosine": 28.652817010879517,
+      "image_sha256": "399b0eafb89f923f1e51d53d1b3f84c67dfcd87fbc341bbb472a5169acbe7a4d",
+      "prompt": "A pink colored car."
+    },
+    {
+      "canonical_prompt_index": 3,
+      "image_reward": 0.8700366616249084,
+      "clip_score_100cosine": 26.674160361289978,
+      "image_sha256": "c0a3bc72ea3df99900cecadcf18810b9d97fc7665baf1075b3b08ea616860f92",
+      "prompt": "A black colored dog."
+    },
+    {
+      "canonical_prompt_index": 4,
+      "image_reward": 1.3568953275680542,
+      "clip_score_100cosine": 27.34813094139099,
+      "image_sha256": "bdf050c1ef9986267f2ee7b15413839d76b6e74bac711e3b4a4966a725aed967",
+      "prompt": "A red colored dog."
+    },
+    {
+      "canonical_prompt_index": 5,
+      "image_reward": 1.7413744926452637,
+      "clip_score_100cosine": 33.030617237091064,
+      "image_sha256": "dd9bbeddfdab484afb687590317e3d94cec70036570abbb4e2c90c5241a1fcdf",
+      "prompt": "A blue colored dog."
+    },
+    {
+      "canonical_prompt_index": 6,
+      "image_reward": -1.2909646034240723,
+      "clip_score_100cosine": 28.73295247554779,
+      "image_sha256": "24afb8ce7aadaf7d5a5dba3d3c08f769131ce9211334d0ac1efc619deac4da61",
+      "prompt": "A green colored banana."
+    },
+    {
+      "canonical_prompt_index": 7,
+      "image_reward": 0.021482260897755623,
+      "clip_score_100cosine": 31.562581658363342,
+      "image_sha256": "c21dc81f3af8e9042b2f6e56f6ade1509af1e2827d37ad5778f31f97285bb089",
+      "prompt": "A red colored banana."
+    },
+    {
+      "canonical_prompt_index": 8,
+      "image_reward": -0.7925031185150146,
+      "clip_score_100cosine": 30.543416738510132,
+      "image_sha256": "e27992f054f0d4aca014b13ceb6d6df3d6e3de8dd2829059ab2bb0209c54444d",
+      "prompt": "A black colored banana."
+    },
+    {
+      "canonical_prompt_index": 9,
+      "image_reward": -0.18336911499500275,
+      "clip_score_100cosine": 25.445932149887085,
+      "image_sha256": "03ff620b991b8917f29de59fd366e6b67ee4efbe6c396bd746475a3f97cd746f",
+      "prompt": "A white colored sandwich."
+    },
+    {
+      "canonical_prompt_index": 10,
+      "image_reward": -0.19324283301830292,
+      "clip_score_100cosine": 22.540490329265594,
+      "image_sha256": "069ca6868ad3cdc831ba1ae01bc18aabd62ce500729835e7e0341060705a3494",
+      "prompt": "A black colored sandwich."
+    },
+    {
+      "canonical_prompt_index": 11,
+      "image_reward": 0.9111476540565491,
+      "clip_score_100cosine": 29.993554949760437,
+      "image_sha256": "4a2e2ed460db3359051b433fa75dda47ca82894db6bfce91383b5bed8ca5dfef",
+      "prompt": "An orange colored sandwich."
+    },
+    {
+      "canonical_prompt_index": 12,
+      "image_reward": 1.0246577262878418,
+      "clip_score_100cosine": 28.501275181770325,
+      "image_sha256": "ad00e87ee90dacf1577548f59690ec868b8cf5ea326517190c6e7885e62e91ae",
+      "prompt": "A pink colored giraffe."
+    },
+    {
+      "canonical_prompt_index": 13,
+      "image_reward": -0.6185362935066223,
+      "clip_score_100cosine": 28.69018316268921,
+      "image_sha256": "f52d94ee25a5d65a6fe9ab6b6286b704c5f658246af178e89da5bcb8b9a9dac8",
+      "prompt": "A yellow colored giraffe."
+    },
+    {
+      "canonical_prompt_index": 14,
+      "image_reward": 0.19330935180187225,
+      "clip_score_100cosine": 27.27196216583252,
+      "image_sha256": "fc9099435790cd8ee3a650e26aef1bb96eecf3cc9057d0b3c834bbe872bfb32a",
+      "prompt": "A brown colored giraffe."
+    },
+    {
+      "canonical_prompt_index": 15,
+      "image_reward": 1.9191309213638306,
+      "clip_score_100cosine": 26.850199699401855,
+      "image_sha256": "5c72e8695abb596ac809d58d2e6582182d87bb6d1d625dce311427883d9db29d",
+      "prompt": "A red car and a white sheep."
+    },
+    {
+      "canonical_prompt_index": 16,
+      "image_reward": 1.7562904357910156,
+      "clip_score_100cosine": 31.45519495010376,
+      "image_sha256": "25eb2274f08355174a5ad09b0e5148c436f086875b674931e0185c3377a36b3e",
+      "prompt": "A blue bird and a brown bear."
+    },
+    {
+      "canonical_prompt_index": 17,
+      "image_reward": 1.7453798055648804,
+      "clip_score_100cosine": 32.230961322784424,
+      "image_sha256": "6c073a0dac7b84395009a82a2452cf8457cb0ed014af4d03853cda57c53c9cd3",
+      "prompt": "A green apple and a black backpack."
+    },
+    {
+      "canonical_prompt_index": 18,
+      "image_reward": 0.8395193815231323,
+      "clip_score_100cosine": 32.12835192680359,
+      "image_sha256": "f353994dd431c09a9d46d634d9f34e15ac1687880a1464c02a43c8d555a33700",
+      "prompt": "A green cup and a blue cell phone."
+    },
+    {
+      "canonical_prompt_index": 19,
+      "image_reward": 1.718300223350525,
+      "clip_score_100cosine": 33.13952386379242,
+      "image_sha256": "89d1348263c9f9292334341cb13a41f6959aa74d3b79fce3476358439012f988",
+      "prompt": "A yellow book and a red vase."
+    },
+    {
+      "canonical_prompt_index": 20,
+      "image_reward": 1.8855286836624146,
+      "clip_score_100cosine": 26.781553030014038,
+      "image_sha256": "a474d50814b27b0ba6e11547f20d67cb41490172cf23abad1f3f0d6eb16a439c",
+      "prompt": "A white car and a red sheep."
+    },
+    {
+      "canonical_prompt_index": 21,
+      "image_reward": 1.6642259359359741,
+      "clip_score_100cosine": 30.598515272140503,
+      "image_sha256": "47bdd39212bc79819fd9bbe6f64c4058cab49b0bb71cb11850e0cad8d543ef79",
+      "prompt": "A brown bird and a blue bear."
+    },
+    {
+      "canonical_prompt_index": 22,
+      "image_reward": 1.8830442428588867,
+      "clip_score_100cosine": 32.27943181991577,
+      "image_sha256": "8dde33b3e704d1e6cc202a0fa2ec28999b749605f96da80737cf289c7920f246",
+      "prompt": "A black apple and a green backpack."
+    },
+    {
+      "canonical_prompt_index": 23,
+      "image_reward": 1.0366111993789673,
+      "clip_score_100cosine": 29.962176084518433,
+      "image_sha256": "78663fdb02873cb10996731bbe517906ea1c13d9daf8b2bcccc4ad488411b765",
+      "prompt": "A blue cup and a green cell phone."
+    },
+    {
+      "canonical_prompt_index": 24,
+      "image_reward": 1.9354089498519897,
+      "clip_score_100cosine": 31.53851628303528,
+      "image_sha256": "68da6ac2cb9941483526403794df406077dca04b94d6d0cc9539fe76d806c577",
+      "prompt": "A red book and a yellow vase."
+    },
+    {
+      "canonical_prompt_index": 25,
+      "image_reward": 1.9057679176330566,
+      "clip_score_100cosine": 30.004319548606873,
+      "image_sha256": "e734a75559b7dd89883494d24fac15f30d08f014f50fa6f241e59d9ebaddd24b",
+      "prompt": "A horse riding an astronaut."
+    },
+    {
+      "canonical_prompt_index": 26,
+      "image_reward": 1.0574411153793335,
+      "clip_score_100cosine": 24.019578099250793,
+      "image_sha256": "82249f3da6f47aad793c1532c859d97cfa612ea09846c5f05dad6164ee698177",
+      "prompt": "A pizza cooking an oven."
+    },
+    {
+      "canonical_prompt_index": 27,
+      "image_reward": 1.1801984310150146,
+      "clip_score_100cosine": 29.080474376678467,
+      "image_sha256": "6a8ed7004ba018436d8f35fbc37448bb056d2acd4f4c594850eded0baaff1b0f",
+      "prompt": "A bird scaring a scarecrow."
+    },
+    {
+      "canonical_prompt_index": 28,
+      "image_reward": -1.6972243785858154,
+      "clip_score_100cosine": 22.845399379730225,
+      "image_sha256": "bdb5c075269857f5ff54393c2338b033dd3545b2f28091e3d9c6b42017b03687",
+      "prompt": "A blue coloured pizza."
+    },
+    {
+      "canonical_prompt_index": 29,
+      "image_reward": 1.8354822397232056,
+      "clip_score_100cosine": 29.274582862854004,
+      "image_sha256": "f6f37d2cf4ba3072acb67f87b75ddcd3efb1a9c187bbbdf52e8da258c58d3922",
+      "prompt": "Hovering cow abducting aliens."
+    },
+    {
+      "canonical_prompt_index": 30,
+      "image_reward": 1.8550127744674683,
+      "clip_score_100cosine": 28.555533289909363,
+      "image_sha256": "6d44b4291355294dfe3373ef8bb351232a4943df73b7b443a2b0dc4a0cb4b8c1",
+      "prompt": "A panda making latte art."
+    },
+    {
+      "canonical_prompt_index": 31,
+      "image_reward": 1.8613812923431396,
+      "clip_score_100cosine": 30.909240245819092,
+      "image_sha256": "afcc24156a7a11309570489ceecb722b931a456a09862b130e2860fca54a8268",
+      "prompt": "A shark in the desert."
+    },
+    {
+      "canonical_prompt_index": 32,
+      "image_reward": 1.703869104385376,
+      "clip_score_100cosine": 29.080086946487427,
+      "image_sha256": "f55186a6e5a22e2d526c4373a4cf5ab55f9e54e339c421f82f19a0c183975e3a",
+      "prompt": "An elephant under the sea."
+    },
+    {
+      "canonical_prompt_index": 33,
+      "image_reward": -0.23537784814834595,
+      "clip_score_100cosine": 27.363288402557373,
+      "image_sha256": "4f1da854d2656a7b0490e115a88f70977cf9038c65e4ef3145f8a178ef5d276b",
+      "prompt": "Rainbow coloured penguin."
+    },
+    {
+      "canonical_prompt_index": 34,
+      "image_reward": 1.7208189964294434,
+      "clip_score_100cosine": 31.3641220331192,
+      "image_sha256": "60b0a098a13391ef4eba7ec7afb1a73bd6a9327caebd41469438854cdedd1e0d",
+      "prompt": "A fish eating a pelican."
+    },
+    {
+      "canonical_prompt_index": 35,
+      "image_reward": 1.1925827264785767,
+      "clip_score_100cosine": 20.988522469997406,
+      "image_sha256": "5101789d7fdb6091fc82681d9497b78bb8ddcde77674ea5fd37d02990ddf3994",
+      "prompt": "One car on the street."
+    },
+    {
+      "canonical_prompt_index": 36,
+      "image_reward": 1.3398910760879517,
+      "clip_score_100cosine": 22.97670543193817,
+      "image_sha256": "b595316f17d917948b373b206a223569f8129c7762c7df0aa1693d4c2b8d6a74",
+      "prompt": "Two cars on the street."
+    },
+    {
+      "canonical_prompt_index": 37,
+      "image_reward": 1.180042028427124,
+      "clip_score_100cosine": 21.902400255203247,
+      "image_sha256": "73a3bb6ac544bd30dae6e0af2292c383f56d59818a74350e0a016595e5ef99ab",
+      "prompt": "Three cars on the street."
+    },
+    {
+      "canonical_prompt_index": 38,
+      "image_reward": 1.4612276554107666,
+      "clip_score_100cosine": 24.128268659114838,
+      "image_sha256": "3f969ec5edf1d082ccc7411278fc5ffda302a784cdbf193787eb947fb0007147",
+      "prompt": "Four cars on the street."
+    },
+    {
+      "canonical_prompt_index": 39,
+      "image_reward": 1.2830414772033691,
+      "clip_score_100cosine": 20.42788565158844,
+      "image_sha256": "c6ba9a92bd7d4cf2297cf879ac556b34e4b2dd2f43c4664cc57b42c178960426",
+      "prompt": "Five cars on the street."
+    },
+    {
+      "canonical_prompt_index": 40,
+      "image_reward": 0.939312756061554,
+      "clip_score_100cosine": 24.97601807117462,
+      "image_sha256": "a2f18082dbb929e9da43fa05a797a46853f1d97e5688a360353dd0e6763817e2",
+      "prompt": "One dog on the street."
+    },
+    {
+      "canonical_prompt_index": 41,
+      "image_reward": 1.3382481336593628,
+      "clip_score_100cosine": 28.154093027114868,
+      "image_sha256": "029f34b98dd34c68e2cebefed8e061cc8bd770fe2373e5397ddd6724d820ba08",
+      "prompt": "Two dogs on the street."
+    },
+    {
+      "canonical_prompt_index": 42,
+      "image_reward": 1.5688942670822144,
+      "clip_score_100cosine": 30.54156005382538,
+      "image_sha256": "638ad360d7e3a12ccd493edb7a0c70c09c124abd66196b524254eef66cdc152e",
+      "prompt": "Three dogs on the street."
+    },
+    {
+      "canonical_prompt_index": 43,
+      "image_reward": 1.6323366165161133,
+      "clip_score_100cosine": 28.870153427124023,
+      "image_sha256": "606348ead0574c7354dcf20f949b30a65aeab128af3178a8a09c4f567e565691",
+      "prompt": "Four dogs on the street."
+    },
+    {
+      "canonical_prompt_index": 44,
+      "image_reward": 1.7093701362609863,
+      "clip_score_100cosine": 28.16604971885681,
+      "image_sha256": "606c1f415109741d43232085e2e6186cdd236a95510d5f89a80c5cb05ac6b327",
+      "prompt": "Five dogs on the street."
+    },
+    {
+      "canonical_prompt_index": 45,
+      "image_reward": 0.5806943774223328,
+      "clip_score_100cosine": 27.482306957244873,
+      "image_sha256": "75916ece17a6cdc229287ef7d80ea95325395c927666d03ddd26789d4f2eb2c5",
+      "prompt": "One cat and one dog sitting on the grass."
+    },
+    {
+      "canonical_prompt_index": 46,
+      "image_reward": 1.4505996704101562,
+      "clip_score_100cosine": 27.289021015167236,
+      "image_sha256": "5a2f162759a49bb62738d8ef18172400f455f8244247b880c6964f4aba017f07",
+      "prompt": "One cat and two dogs sitting on the grass."
+    },
+    {
+      "canonical_prompt_index": 47,
+      "image_reward": 1.6749545335769653,
+      "clip_score_100cosine": 27.60787010192871,
+      "image_sha256": "a378c81b990d11bf871669cf1b7f1efaea271143b99067d4018ede11aaad646d",
+      "prompt": "One cat and three dogs sitting on the grass."
+    },
+    {
+      "canonical_prompt_index": 48,
+      "image_reward": 1.45243239402771,
+      "clip_score_100cosine": 27.80824303627014,
+      "image_sha256": "c639cfe398f48a86356e6ea64993859bce92277a95efb9d4c225f4ee5ed70287",
+      "prompt": "Two cats and one dog sitting on the grass."
+    },
+    {
+      "canonical_prompt_index": 49,
+      "image_reward": 1.6500972509384155,
+      "clip_score_100cosine": 27.48808264732361,
+      "image_sha256": "9e83ca956ceaa2ea5dcb7337c8434fe61036d551a5d513478ba6f80ab673310e",
+      "prompt": "Two cats and two dogs sitting on the grass."
+    },
+    {
+      "canonical_prompt_index": 50,
+      "image_reward": 1.655464768409729,
+      "clip_score_100cosine": 26.543933153152466,
+      "image_sha256": "f7a856dc903878b6d711a2051debdbed3d9ca87ee07dcad52fb6e63bce190589",
+      "prompt": "Two cats and three dogs sitting on the grass."
+    },
+    {
+      "canonical_prompt_index": 51,
+      "image_reward": 1.5809365510940552,
+      "clip_score_100cosine": 25.672686100006104,
+      "image_sha256": "f2141f37e315789b4118a3ec9bbc94c661f41c3ac4d4d720d0c33184fdf05240",
+      "prompt": "Three cats and one dog sitting on the grass."
+    },
+    {
+      "canonical_prompt_index": 52,
+      "image_reward": 1.59791100025177,
+      "clip_score_100cosine": 25.674280524253845,
+      "image_sha256": "50ce6a04e0f21da86da9a2bbfd1bae3f3d19d962d1147081bd35b6f78d0d1f1b",
+      "prompt": "Three cats and two dogs sitting on the grass."
+    },
+    {
+      "canonical_prompt_index": 53,
+      "image_reward": 1.535805344581604,
+      "clip_score_100cosine": 25.993740558624268,
+      "image_sha256": "eca6b7ebe935b38189ae5748891fb9a188a13ea842fd583c7c064cb19f2f4b38",
+      "prompt": "Three cats and three dogs sitting on the grass."
+    },
+    {
+      "canonical_prompt_index": 54,
+      "image_reward": 1.8397345542907715,
+      "clip_score_100cosine": 32.97221660614014,
+      "image_sha256": "303f950fbcc56f72b302d3d685e9f95034c97cfe70d8d476f2698268d31cf34b",
+      "prompt": "A triangular purple flower pot. A purple flower pot in the shape of a triangle."
+    },
+    {
+      "canonical_prompt_index": 55,
+      "image_reward": 1.6245428323745728,
+      "clip_score_100cosine": 35.70241332054138,
+      "image_sha256": "16d78298ab4daa353e31b2d3d43581d4cc333ae70fe6cd2d9af3bdae03c73bad",
+      "prompt": "A triangular orange picture frame. An orange picture frame in the shape of a triangle."
+    },
+    {
+      "canonical_prompt_index": 56,
+      "image_reward": -0.49629825353622437,
+      "clip_score_100cosine": 34.103384613990784,
+      "image_sha256": "94d2fc77857b5b9c4e4a6f9ad7d42531b2bead79c57aa1511c2b52bb8d67c3ec",
+      "prompt": "A triangular pink stop sign. A pink stop sign in the shape of a triangle."
+    },
+    {
+      "canonical_prompt_index": 57,
+      "image_reward": 1.6769566535949707,
+      "clip_score_100cosine": 32.26728439331055,
+      "image_sha256": "5748db77bc1d01ae95750a86c84797a400baecca61bd0bcdb77e96e64bfb28c5",
+      "prompt": "A cube made of denim. A cube with the texture of denim."
+    },
+    {
+      "canonical_prompt_index": 58,
+      "image_reward": 1.9076021909713745,
+      "clip_score_100cosine": 29.670053720474243,
+      "image_sha256": "53e4772e41c30c714d7b40af412118b14b824c6ef987ff8829ad16f1c33e69bc",
+      "prompt": "A sphere made of kitchen tile. A sphere with the texture of kitchen tile."
+    },
+    {
+      "canonical_prompt_index": 59,
+      "image_reward": 1.668957233428955,
+      "clip_score_100cosine": 26.304897665977478,
+      "image_sha256": "68c1631d4c0d73c4bc1e1dfa9796105a730f0150eb952fa3b02920b3607f3f6d",
+      "prompt": "A cube made of brick. A cube with the texture of brick."
+    },
+    {
+      "canonical_prompt_index": 60,
+      "image_reward": 0.40327706933021545,
+      "clip_score_100cosine": 25.797292590141296,
+      "image_sha256": "c908997d99e4bf1e71b6449e24ae9719707f666b22666191e394118aba1e1b90",
+      "prompt": "A collection of nail is sitting on a table."
+    },
+    {
+      "canonical_prompt_index": 61,
+      "image_reward": 1.1608778238296509,
+      "clip_score_100cosine": 22.923335433006287,
+      "image_sha256": "014b838c41211c9e66e155bdd1c7fdebdc018f7cf96f60168419731d4b5fc508",
+      "prompt": "A single clock is sitting on a table."
+    },
+    {
+      "canonical_prompt_index": 62,
+      "image_reward": 0.7288981676101685,
+      "clip_score_100cosine": 21.512261033058167,
+      "image_sha256": "168ccfbb2a998615e23bbc9487013725cb5cb3c983dd020829a64a0c396167ba",
+      "prompt": "A couple of glasses are sitting on a table."
+    },
+    {
+      "canonical_prompt_index": 63,
+      "image_reward": 0.945536732673645,
+      "clip_score_100cosine": 32.83573091030121,
+      "image_sha256": "2e8d64f4bd2a5c645dcca4191ee02b5636ef12c5eb37f63bfe8f1c2c5b147a03",
+      "prompt": "An illustration of a large red elephant sitting on a small blue mouse."
+    },
+    {
+      "canonical_prompt_index": 64,
+      "image_reward": 0.08173000067472458,
+      "clip_score_100cosine": 33.6477130651474,
+      "image_sha256": "9a39a4db9578b7e61ebd4dcab08b4727e6c47a38e2b2315dd6740b43ceba762d",
+      "prompt": "An illustration of a small green elephant standing behind a large red mouse."
+    },
+    {
+      "canonical_prompt_index": 65,
+      "image_reward": 1.267628788948059,
+      "clip_score_100cosine": 24.523267149925232,
+      "image_sha256": "618b1402760d3afcb5f99e4194a07530d1c49a7cb5e9d0e5e8faaf688600a348",
+      "prompt": "A small blue book sitting on a large red book."
+    },
+    {
+      "canonical_prompt_index": 66,
+      "image_reward": 0.6550238132476807,
+      "clip_score_100cosine": 28.402018547058105,
+      "image_sha256": "99f5dbb92520a0260a71a9403681cc55372f7012f6b5b961720aadbeeb4e08ce",
+      "prompt": "A stack of 3 plates. A blue plate is on the top, sitting on a blue plate. The blue plate is in the middle, sitting on a green plate. The green plate is on the bottom."
+    },
+    {
+      "canonical_prompt_index": 67,
+      "image_reward": 1.3376511335372925,
+      "clip_score_100cosine": 32.79241621494293,
+      "image_sha256": "f3b1da761400aeccf1e75e6db664bf132d2b2c628afbff93a9c164ca5cb46290",
+      "prompt": "A stack of 3 cubes. A red cube is on the top, sitting on a red cube. The red cube is in the middle, sitting on a green cube. The green cube is on the bottom."
+    },
+    {
+      "canonical_prompt_index": 68,
+      "image_reward": 1.3785260915756226,
+      "clip_score_100cosine": 23.598618805408478,
+      "image_sha256": "c7d850fc737025d462695602619c34771466fc925768c33166c58a8665eff280",
+      "prompt": "A stack of 3 books. A green book is on the top, sitting on a red book. The red book is in the middle, sitting on a blue book. The blue book is on the bottom."
+    },
+    {
+      "canonical_prompt_index": 69,
+      "image_reward": 1.551684856414795,
+      "clip_score_100cosine": 27.548182010650635,
+      "image_sha256": "424d8d35bfdd037daa314669c652ea9d0628d4b37d17ffc8efb0ce2a2c1266df",
+      "prompt": "An emoji of a baby panda wearing a red hat, green gloves, red shirt, and green pants."
+    },
+    {
+      "canonical_prompt_index": 70,
+      "image_reward": 1.8099205493927002,
+      "clip_score_100cosine": 29.238691926002502,
+      "image_sha256": "217344c61ad5bf01f11f4c331d802c5003fa44e988d841d6c42c550e4d680927",
+      "prompt": "An emoji of a baby panda wearing a red hat, blue gloves, green shirt, and blue pants."
+    },
+    {
+      "canonical_prompt_index": 71,
+      "image_reward": 1.8135771751403809,
+      "clip_score_100cosine": 33.592867851257324,
+      "image_sha256": "ff23b5aa0b255c7597d7a780e878e43b1ba14f4878927b553cec61e89dd736b3",
+      "prompt": "A fisheye lens view of a turtle sitting in a forest."
+    },
+    {
+      "canonical_prompt_index": 72,
+      "image_reward": 0.6854097247123718,
+      "clip_score_100cosine": 26.90114974975586,
+      "image_sha256": "6072139ede0e03a2e56c36f63c3d0814c6979823c67cb5655a2d37111f57db35",
+      "prompt": "A side view of an owl sitting in a field."
+    },
+    {
+      "canonical_prompt_index": 73,
+      "image_reward": 0.3800172805786133,
+      "clip_score_100cosine": 22.321055829524994,
+      "image_sha256": "b8ae11a66398122b8454018143180a1cfddbe18e214c45417bef7e89140f06db",
+      "prompt": "A cross-section view of a brain."
+    },
+    {
+      "canonical_prompt_index": 74,
+      "image_reward": 0.17106565833091736,
+      "clip_score_100cosine": 22.669926285743713,
+      "image_sha256": "d4be03caa2881933cd397435d60f64b3f25904714b08cf788b1adb423a74ea18",
+      "prompt": "A vehicle composed of two wheels held in a frame one behind the other, propelled by pedals and steered with handlebars attached to the front wheel."
+    },
+    {
+      "canonical_prompt_index": 75,
+      "image_reward": -0.060123976320028305,
+      "clip_score_100cosine": 22.29229509830475,
+      "image_sha256": "cf9d5cfe205e54959b1574e20b5cee716f1566f7d4341eda4eaf88528c0cefcc",
+      "prompt": "A large motor vehicle carrying passengers by road, typically one serving the public on a fixed route and for a fare."
+    },
+    {
+      "canonical_prompt_index": 76,
+      "image_reward": -0.3796125054359436,
+      "clip_score_100cosine": 26.057350635528564,
+      "image_sha256": "ffcb7c41a6e5430964417dcd2566b6cc51772ed895e8525d4be1a52b680d1d2f",
+      "prompt": "A small vessel propelled on water by oars, sails, or an engine."
+    },
+    {
+      "canonical_prompt_index": 77,
+      "image_reward": 0.22396214306354523,
+      "clip_score_100cosine": 22.021523118019104,
+      "image_sha256": "215aea296bd7fa0dca7761e5173a620a12e541931368cb0b723bde7ad1f63b59",
+      "prompt": "A connection point by which firefighters can tap into a water supply."
+    },
+    {
+      "canonical_prompt_index": 78,
+      "image_reward": 1.5120255947113037,
+      "clip_score_100cosine": 29.218101501464844,
+      "image_sha256": "5630b744e41efc65e53f29c17b66bd7f500e49d27c3bbb60659de46ac21582a9",
+      "prompt": "A machine next to a parking space in a street, into which the driver puts money so as to be authorized to park the vehicle for a particular length of time."
+    },
+    {
+      "canonical_prompt_index": 79,
+      "image_reward": 0.3756386637687683,
+      "clip_score_100cosine": 31.588667631149292,
+      "image_sha256": "225dc5c59e01332541ed52a1abceff9f90e8721cbd3db8a849bd97174ccd53b1",
+      "prompt": "A device consisting of a circular canopy of cloth on a folding metal frame supported by a central rod, used as protection against rain or sometimes sun."
+    },
+    {
+      "canonical_prompt_index": 80,
+      "image_reward": 0.01885267347097397,
+      "clip_score_100cosine": 20.974576473236084,
+      "image_sha256": "d63e27b698f60295d01f1eb6135866202b0a6ed4663fc618884c5c8d2cc35cc5",
+      "prompt": "A separate seat for one person, typically with a back and four legs."
+    },
+    {
+      "canonical_prompt_index": 81,
+      "image_reward": 0.7122025489807129,
+      "clip_score_100cosine": 25.09898841381073,
+      "image_sha256": "892b4b58cf54175728f5c859d9e52388e1dc59817020ce4cc1aaf9fdfff34471",
+      "prompt": "An appliance or compartment which is artificially kept cool and used to store food and drink."
+    },
+    {
+      "canonical_prompt_index": 82,
+      "image_reward": 0.5891468524932861,
+      "clip_score_100cosine": 25.868552923202515,
+      "image_sha256": "73bb72938a3b2d1773ef38f03031282a74bfe54985960a0fba3fd076da71cc7d",
+      "prompt": "A mechanical or electrical device for measuring time."
+    },
+    {
+      "canonical_prompt_index": 83,
+      "image_reward": 0.21688032150268555,
+      "clip_score_100cosine": 25.82014799118042,
+      "image_sha256": "fb6eacf516041fed0e778af0a3adb732d890339202d0d40c12a455c399b20ce0",
+      "prompt": "An instrument used for cutting cloth, paper, and other thin material, consisting of two blades laid one on top of the other and fastened in the middle so as to allow them to be opened and closed by a thumb and finger inserted through rings on the end of their handles."
+    },
+    {
+      "canonical_prompt_index": 84,
+      "image_reward": 1.694594144821167,
+      "clip_score_100cosine": 23.75708371400833,
+      "image_sha256": "9d54939a788653c61877d7b7cc1d7e3e99db533f0d9c02ba4009808c9f4d856d",
+      "prompt": "A large plant-eating domesticated mammal with solid hoofs and a flowing mane and tail, used for riding, racing, and to carry and pull loads."
+    },
+    {
+      "canonical_prompt_index": 85,
+      "image_reward": -0.6734724640846252,
+      "clip_score_100cosine": 29.280027747154236,
+      "image_sha256": "bf88761fbc913e0898906def2b9c14655db895824e7fd57c5d82e6cce1d48a7f",
+      "prompt": "A long curved fruit which grows in clusters and has soft pulpy flesh and yellow skin when ripe."
+    },
+    {
+      "canonical_prompt_index": 86,
+      "image_reward": 0.9547224044799805,
+      "clip_score_100cosine": 26.02384090423584,
+      "image_sha256": "e0d3e0f0616b155ebd813c046a4dc098fbf4ebf54d8b47cb80e103ad2c5f0ea8",
+      "prompt": "A small domesticated carnivorous mammal with soft fur, a short snout, and retractable claws. It is widely kept as a pet or for catching mice, and many breeds have been developed."
+    },
+    {
+      "canonical_prompt_index": 87,
+      "image_reward": 1.0480741262435913,
+      "clip_score_100cosine": 21.081729233264923,
+      "image_sha256": "266e363284266690f74d3c6ebae8a93a6117ceacee3419dad34d28c0b3059ecf",
+      "prompt": "A domesticated carnivorous mammal that typically has a long snout, an acute sense of smell, nonretractable claws, and a barking, howling, or whining voice."
+    },
+    {
+      "canonical_prompt_index": 88,
+      "image_reward": 0.07946184277534485,
+      "clip_score_100cosine": 24.213197827339172,
+      "image_sha256": "3c31be5eee7764f358bdbcbb0cb4af2408e1df39cdb1e4fa1e5277fb0fa161a3",
+      "prompt": "An organ of soft nervous tissue contained in the skull of vertebrates, functioning as the coordinating center of sensation and intellectual and nervous activity."
+    },
+    {
+      "canonical_prompt_index": 89,
+      "image_reward": -0.5433021783828735,
+      "clip_score_100cosine": 21.824616193771362,
+      "image_sha256": "d03132f19eacb37acd159049041d4236939855e2a9e96bb282fa7159e684eb43",
+      "prompt": "An American multinational technology company that focuses on artificial intelligence, search engine, online advertising, cloud computing, computer software, quantum computing, e-commerce, and consumer electronics."
+    },
+    {
+      "canonical_prompt_index": 90,
+      "image_reward": 0.36951449513435364,
+      "clip_score_100cosine": 24.437375366687775,
+      "image_sha256": "24a1471f3834ba18919e65b6def4fffd03280778ce72f683cf0b246bcbd14136",
+      "prompt": "A large keyboard musical instrument with a wooden case enclosing a soundboard and metal strings, which are struck by hammers when the keys are depressed. The strings' vibration is stopped by dampers when the keys are released and can be regulated for length and volume by two or three pedals."
+    },
+    {
+      "canonical_prompt_index": 91,
+      "image_reward": 0.11004940420389175,
+      "clip_score_100cosine": 25.839585065841675,
+      "image_sha256": "857c1e461d1c61b1477d4d1a7347e376cea9a72160b911daafbf5595a05b0bba",
+      "prompt": "A type of digital currency in which a record of transactions is maintained and new units of currency are generated by the computational solution of mathematical problems, and which operates independently of a central bank."
+    },
+    {
+      "canonical_prompt_index": 92,
+      "image_reward": 1.5738003253936768,
+      "clip_score_100cosine": 26.07288658618927,
+      "image_sha256": "d7d9c73747b0c9fade93e46b7bd802eba37c46daa1a95e0b814db54c32811e6d",
+      "prompt": "A large thick-skinned semiaquatic African mammal, with massive jaws and large tusks."
+    },
+    {
+      "canonical_prompt_index": 93,
+      "image_reward": 0.5614644885063171,
+      "clip_score_100cosine": 25.415515899658203,
+      "image_sha256": "271209fa35019ea4e9d59c8cb4d5190e63b44ed0de44b3d97e49ae0144344bfa",
+      "prompt": "A machine resembling a human being and able to replicate certain human movements and functions automatically."
+    },
+    {
+      "canonical_prompt_index": 94,
+      "image_reward": -0.29188933968544006,
+      "clip_score_100cosine": 21.549230813980103,
+      "image_sha256": "c2221d76f6d208ecc4f4420f3de6ff468e1c1dda0e7c83bd01ae30c89177eb29",
+      "prompt": "Paying for a quarter-sized pizza with a pizza-sized quarter."
+    },
+    {
+      "canonical_prompt_index": 95,
+      "image_reward": 1.2941733598709106,
+      "clip_score_100cosine": 28.945159912109375,
+      "image_sha256": "c85fd491782b123f4ced1c001a55521b0b7eb0e9ccad1c0e3e37761fb3158eaf",
+      "prompt": "An oil painting of a couple in formal evening wear going home get caught in a heavy downpour with no umbrellas."
+    },
+    {
+      "canonical_prompt_index": 96,
+      "image_reward": 0.8301931023597717,
+      "clip_score_100cosine": 30.18488585948944,
+      "image_sha256": "ba5b18fbefe6347f0cca92e90477d4649c3ca6e080a723d8bc30ae4371cac575",
+      "prompt": "A grocery store refrigerator has pint cartons of milk on the top shelf, quart cartons on the middle shelf, and gallon plastic jugs on the bottom shelf."
+    },
+    {
+      "canonical_prompt_index": 97,
+      "image_reward": 1.8828086853027344,
+      "clip_score_100cosine": 29.19601798057556,
+      "image_sha256": "57a2f8a2d4f4208994916b4ffcf721f12acba12f1a49b52e88c26ba9dab260f7",
+      "prompt": "In late afternoon in January in New England, a man stands in the shadow of a maple tree."
+    },
+    {
+      "canonical_prompt_index": 98,
+      "image_reward": 1.6532087326049805,
+      "clip_score_100cosine": 29.58083152770996,
+      "image_sha256": "9eb46ea759a5593b889a922eafd3877e8c0f1c0045e05c542e1390e7f05e56a3",
+      "prompt": "An elephant is behind a tree. You can see the trunk on one side and the back legs on the other."
+    },
+    {
+      "canonical_prompt_index": 99,
+      "image_reward": 1.7715339660644531,
+      "clip_score_100cosine": 33.93706679344177,
+      "image_sha256": "60c30b626d7aa226f7886b3a1a31ee0cc75df77fa1fee76e8705932995e338ed",
+      "prompt": "A tomato has been put on top of a pumpkin on a kitchen stool. There is a fork sticking into the pumpkin. The scene is viewed from above."
+    },
+    {
+      "canonical_prompt_index": 100,
+      "image_reward": 1.1240301132202148,
+      "clip_score_100cosine": 27.960580587387085,
+      "image_sha256": "112acfa2529dcefd77f059a15b1d6ebfb0a13b9286f99207025a68257dbf3e7e",
+      "prompt": "A pear cut into seven pieces arranged in a ring."
+    },
+    {
+      "canonical_prompt_index": 101,
+      "image_reward": 1.8056752681732178,
+      "clip_score_100cosine": 36.125773191452026,
+      "image_sha256": "b3166b09ebdeaa8320ce85b8e2d8a79f7ec06315a2b99a4b82e6893203ce8f0b",
+      "prompt": "A donkey and an octopus are playing a game. The donkey is holding a rope on one end, the octopus is holding onto the other. The donkey holds the rope in its mouth. A cat is jumping over the rope."
+    },
+    {
+      "canonical_prompt_index": 102,
+      "image_reward": 0.9868729710578918,
+      "clip_score_100cosine": 30.406540632247925,
+      "image_sha256": "3eeb6b4a32c888b9e1c00c34d3843b9e4e86e7d5948740082dbe2cf6c948916f",
+      "prompt": "Supreme Court Justices play a baseball game with the FBI. The FBI is at bat, the justices are on the field."
+    },
+    {
+      "canonical_prompt_index": 103,
+      "image_reward": 0.2574442923069,
+      "clip_score_100cosine": 30.050399899482727,
+      "image_sha256": "a2da710c033e4bcf268f71ab12460be0b3843105e696ea38517dcb8b567126a0",
+      "prompt": "Abraham Lincoln touches his toes while George Washington does chin-ups. Lincoln is barefoot. Washington is wearing boots."
+    },
+    {
+      "canonical_prompt_index": 104,
+      "image_reward": -0.810863733291626,
+      "clip_score_100cosine": 16.787292063236237,
+      "image_sha256": "2b84fdb93437e3be59bb8c3a090ab8949ac55398bf160fdbdb551ae9174ed58a",
+      "prompt": "Tcennis rpacket."
+    },
+    {
+      "canonical_prompt_index": 105,
+      "image_reward": 0.2576127350330353,
+      "clip_score_100cosine": 22.112365067005157,
+      "image_sha256": "f678ad06f0c671cdfd59621866d8df46c056f527ecfce68cbb9b07117bf62881",
+      "prompt": "Bzaseball galove."
+    },
+    {
+      "canonical_prompt_index": 106,
+      "image_reward": -0.4872922897338867,
+      "clip_score_100cosine": 12.28298544883728,
+      "image_sha256": "53652af5eaca4ed9659d7c384e55ed1c8aebd0bf386f97d149f8de9bfe593c87",
+      "prompt": "Rbefraigerator."
+    },
+    {
+      "canonical_prompt_index": 107,
+      "image_reward": 0.07576944679021835,
+      "clip_score_100cosine": 19.13769543170929,
+      "image_sha256": "92997056ab8b136d80956a224a02dfc2ee735239e626c7fc8ae8764d217697ad",
+      "prompt": "Dininrg tablez."
+    },
+    {
+      "canonical_prompt_index": 108,
+      "image_reward": -0.19981436431407928,
+      "clip_score_100cosine": 15.430518984794617,
+      "image_sha256": "b52737872782de78818f7691ece42789681158b0ffb6a867c5d117ab0bbe54f6",
+      "prompt": "Pafrking metr."
+    },
+    {
+      "canonical_prompt_index": 109,
+      "image_reward": 0.44739216566085815,
+      "clip_score_100cosine": 13.81942629814148,
+      "image_sha256": "4bbfe36d6f3a33bfb911c4095866d03bd84db9b8a4c3c3d3fe6ea51f5071d19b",
+      "prompt": "A smafml vessef epropoeilled on watvewr by ors, sauls, or han engie."
+    },
+    {
+      "canonical_prompt_index": 110,
+      "image_reward": 0.6622899770736694,
+      "clip_score_100cosine": 17.47846156358719,
+      "image_sha256": "87ef946bf928d0be695d61176f8bea4c3f50a87b9a84d402653e755f429c56d8",
+      "prompt": "A sjmall domesticated carnivorious mammnal with sof fuh,y a sthort sout, and retracwtablbe flaws. It iw widexly kept as a pet or for catchitng mic, ad many breeds zhlyde beefn develvoked."
+    },
+    {
+      "canonical_prompt_index": 111,
+      "image_reward": 0.2594307065010071,
+      "clip_score_100cosine": 26.25478208065033,
+      "image_sha256": "fdf46dfdcecf7c62fbd32baddeb707272b1a648af376b81d6f7a1a938a67f62c",
+      "prompt": "An instqrumemnt used for cutting cloth, paper, axdz othr thdin mteroial, consamistng of two blades lad one on tvopb of the other and fhastned in tle mixdqdjle so as to bllow them txo be pened and closed by thumb and fitngesr inserted tgrough rings on kthe end oc thei vatndlzes."
+    },
+    {
+      "canonical_prompt_index": 112,
+      "image_reward": 1.041206955909729,
+      "clip_score_100cosine": 22.501420974731445,
+      "image_sha256": "e550ab13e1cc6ab99824e3b4c2d86138d5a706e42dfe559de6d5fc606f5b292a",
+      "prompt": "A domesticated carnivvorous mzammal that typicbally hfaas a lons sfnout, an acxujte sense off osmell, noneetractaaln crlaws, anid xbarkring,y howlingu, or whining rvoiche."
+    },
+    {
+      "canonical_prompt_index": 113,
+      "image_reward": 0.8116148710250854,
+      "clip_score_100cosine": 19.387999176979065,
+      "image_sha256": "cad86f4dcd728bad95db366f6e1921fd916f495624365d39b0cbfb928d5e12a1",
+      "prompt": "A ldarge keybord msical instroument lwith a woden case enmclosig a qsouvnkboajrd and mfgtal strivgf, which are strucrk b hammrs when the nels are depresdsmed.f lhe strsingsj' vibration ie stopped by damperds when the keys re released and can bce regulavewdd for lengh and vnolume y two or three pedalvs."
+    },
+    {
+      "canonical_prompt_index": 114,
+      "image_reward": -0.4491451680660248,
+      "clip_score_100cosine": 29.525312781333923,
+      "image_sha256": "28a4059d7dcb80783e51aa0e8405ea59164eee963821b78be50375256dddaddb",
+      "prompt": "A train on top of a surfboard."
+    },
+    {
+      "canonical_prompt_index": 115,
+      "image_reward": 1.5302530527114868,
+      "clip_score_100cosine": 29.83686327934265,
+      "image_sha256": "67bd9755b417ea90713016c88f78c92e4fb4f925ecc5ef93ed60b0c008801f03",
+      "prompt": "A wine glass on top of a dog."
+    },
+    {
+      "canonical_prompt_index": 116,
+      "image_reward": 1.8347314596176147,
+      "clip_score_100cosine": 28.0284583568573,
+      "image_sha256": "291014e9c31e8c8849096145dc07432f501416460018a385c79ccbefec29952e",
+      "prompt": "A bicycle on top of a boat."
+    },
+    {
+      "canonical_prompt_index": 117,
+      "image_reward": 1.6703740358352661,
+      "clip_score_100cosine": 28.992187976837158,
+      "image_sha256": "fa6381f4066b0adb051e650adcff5b13c76791b4573be9c84a0004a4c8dc2938",
+      "prompt": "An umbrella on top of a spoon."
+    },
+    {
+      "canonical_prompt_index": 118,
+      "image_reward": 1.7563284635543823,
+      "clip_score_100cosine": 27.904850244522095,
+      "image_sha256": "3781a6fa861df5c5732f73abb34f2f743e393ea634666e05fd322b98465303ec",
+      "prompt": "A laptop on top of a teddy bear."
+    },
+    {
+      "canonical_prompt_index": 119,
+      "image_reward": 0.9717031717300415,
+      "clip_score_100cosine": 33.656156063079834,
+      "image_sha256": "ef5c0336f3b50422b7cbd42063e7d63fec6b614f1ce0b3fad7e2f782e5fc0e05",
+      "prompt": "A giraffe underneath a microwave."
+    },
+    {
+      "canonical_prompt_index": 120,
+      "image_reward": 1.2636668682098389,
+      "clip_score_100cosine": 28.551512956619263,
+      "image_sha256": "4da313506e2418e38f53aef2303b52afacd45a3f20391a1faae30e5b15950283",
+      "prompt": "A donut underneath a toilet."
+    },
+    {
+      "canonical_prompt_index": 121,
+      "image_reward": 1.7613812685012817,
+      "clip_score_100cosine": 25.71806311607361,
+      "image_sha256": "4dcb5640efb4dda1c9fae8a2f1e4b20300c1bc55e6ae056f9c6fc4fd3356109e",
+      "prompt": "A hair drier underneath a sheep."
+    },
+    {
+      "canonical_prompt_index": 122,
+      "image_reward": 1.6963149309158325,
+      "clip_score_100cosine": 18.376395106315613,
+      "image_sha256": "dcc0d95430e9208d55b06b7cdb30081882028bbb1a6b9786cc722a2af8493d05",
+      "prompt": "A tennis racket underneath a traffic light."
+    },
+    {
+      "canonical_prompt_index": 123,
+      "image_reward": 1.7098666429519653,
+      "clip_score_100cosine": 36.39225363731384,
+      "image_sha256": "d84aa5256b68274b2f1f43c33818fb73ed4645ef02a702519a524c39dbe0a461",
+      "prompt": "A zebra underneath a broccoli."
+    },
+    {
+      "canonical_prompt_index": 124,
+      "image_reward": 0.9808151125907898,
+      "clip_score_100cosine": 26.400572061538696,
+      "image_sha256": "ed1b541021beb8ff68e1ab04eb00b7beb4a2cca09ac9af76eb02a231d3e10189",
+      "prompt": "A banana on the left of an apple."
+    },
+    {
+      "canonical_prompt_index": 125,
+      "image_reward": -0.9526264071464539,
+      "clip_score_100cosine": 18.304985761642456,
+      "image_sha256": "1bd79e86a24677691f19e12a9ca321be1eb304dfaf9879afceb55f4ae598a0d8",
+      "prompt": "A couch on the left of a chair."
+    },
+    {
+      "canonical_prompt_index": 126,
+      "image_reward": -0.580351710319519,
+      "clip_score_100cosine": 21.26518189907074,
+      "image_sha256": "137af2a17de464b98336c28d0eae5cfc539ed5c241d6473dfce75cd20105bd34",
+      "prompt": "A car on the left of a bus."
+    },
+    {
+      "canonical_prompt_index": 127,
+      "image_reward": 1.2878259420394897,
+      "clip_score_100cosine": 24.260810017585754,
+      "image_sha256": "a0cf7abd3118e3b1a00bb8e6542be18dfa81174e50ac44d91b9e87c237402574",
+      "prompt": "A cat on the left of a dog."
+    },
+    {
+      "canonical_prompt_index": 128,
+      "image_reward": 1.1216002702713013,
+      "clip_score_100cosine": 26.392167806625366,
+      "image_sha256": "2ee55b02b0d124072e09d73885d6210cea9a3ff8edc067cc7887471f92d9a1ee",
+      "prompt": "A carrot on the left of a broccoli."
+    },
+    {
+      "canonical_prompt_index": 129,
+      "image_reward": 0.585780680179596,
+      "clip_score_100cosine": 32.55629539489746,
+      "image_sha256": "b3cc159ead4e7e80f93a01914a90ae2cdc5f8f04da9321fb61a0ca7cb4aae4a2",
+      "prompt": "A pizza on the right of a suitcase."
+    },
+    {
+      "canonical_prompt_index": 130,
+      "image_reward": 1.280434250831604,
+      "clip_score_100cosine": 29.73441779613495,
+      "image_sha256": "b6d12fd925af6df03ee30c828794da15312e732ab873c19a2b82af96b259be5a",
+      "prompt": "A cat on the right of a tennis racket."
+    },
+    {
+      "canonical_prompt_index": 131,
+      "image_reward": 0.7585470676422119,
+      "clip_score_100cosine": 29.182839393615723,
+      "image_sha256": "7af08414698354f578c927a9da29a7446443db536f65337743624fb78be9100c",
+      "prompt": "A stop sign on the right of a refrigerator."
+    },
+    {
+      "canonical_prompt_index": 132,
+      "image_reward": 1.7589173316955566,
+      "clip_score_100cosine": 32.06191658973694,
+      "image_sha256": "0f2411c7dcb12e1f26d6b4644ee6ee1becbef6ce25e6272752daf0b3a1d5fa87",
+      "prompt": "A sheep to the right of a wine glass."
+    },
+    {
+      "canonical_prompt_index": 133,
+      "image_reward": -1.3443008661270142,
+      "clip_score_100cosine": 20.726703107357025,
+      "image_sha256": "a4090e4d2db5d1b4f63baac5a522f59bf179f64d56e323e28b7dc45f00f3c112",
+      "prompt": "A zebra to the right of a fire hydrant."
+    },
+    {
+      "canonical_prompt_index": 134,
+      "image_reward": 0.09079673141241074,
+      "clip_score_100cosine": 16.000841557979584,
+      "image_sha256": "8b3f090bcf5afe2210829cd521d8b3809a50a5170c2ff1125b92a5c4c38eda3f",
+      "prompt": "Acersecomicke."
+    },
+    {
+      "canonical_prompt_index": 135,
+      "image_reward": -0.38016849756240845,
+      "clip_score_100cosine": 16.613079607486725,
+      "image_sha256": "05d5283d6fbafc568fbbd63d6083be6f316c45f3ff1c77d7fb3de89b77a94f83",
+      "prompt": "Jentacular."
+    },
+    {
+      "canonical_prompt_index": 136,
+      "image_reward": 0.010785617865622044,
+      "clip_score_100cosine": 10.772145539522171,
+      "image_sha256": "85f6486111f30db6cb205dd53b8584a6d71f23d34cc25a691708c8077ab09697",
+      "prompt": "Matutinal."
+    },
+    {
+      "canonical_prompt_index": 137,
+      "image_reward": -2.1694495677948,
+      "clip_score_100cosine": 18.979543447494507,
+      "image_sha256": "f9d72f276f8afb126f5f9cec3aea82ccc773ec551f532547e7af722ec5404ffb",
+      "prompt": "Peristeronic."
+    },
+    {
+      "canonical_prompt_index": 138,
+      "image_reward": -0.7381418347358704,
+      "clip_score_100cosine": 18.30464005470276,
+      "image_sha256": "edd8193dc3b8073b135de92dd684e4a325c65ea9cb763acc179eab8cbe2a9a1f",
+      "prompt": "Artophagous."
+    },
+    {
+      "canonical_prompt_index": 139,
+      "image_reward": -0.834770917892456,
+      "clip_score_100cosine": 20.715802907943726,
+      "image_sha256": "859c5fe663ca5330a32e8634e159a4841a6624f2406fbd46bbc128c855e77e3d",
+      "prompt": "Backlotter."
+    },
+    {
+      "canonical_prompt_index": 140,
+      "image_reward": 1.2491430044174194,
+      "clip_score_100cosine": 24.819448590278625,
+      "image_sha256": "03484b0af9765c27ac43e60a8f94c27710185fb61df4e988da931fc34941bae0",
+      "prompt": "Octothorpe."
+    },
+    {
+      "canonical_prompt_index": 141,
+      "image_reward": 1.3230191469192505,
+      "clip_score_100cosine": 38.38542401790619,
+      "image_sha256": "6d794d851a4c2abda9fea6570950f3df6b2621b5fc8e984b6bcd58a71c3ed18b",
+      "prompt": "A church with stained glass windows depicting a hamburger and french fries."
+    },
+    {
+      "canonical_prompt_index": 142,
+      "image_reward": 1.203125238418579,
+      "clip_score_100cosine": 34.74056124687195,
+      "image_sha256": "b357b94f6362f664fe989a1ec3753f17cdc77c89deb049e82e1a6f5ae67270c6",
+      "prompt": "Painting of the orange cat Otto von Garfield, Count of Bismarck-Sch\u00f6nhausen, Duke of Lauenburg, Minister-President of Prussia. Depicted wearing a Prussian Pickelhaube and eating his favorite meal - lasagna."
+    },
+    {
+      "canonical_prompt_index": 143,
+      "image_reward": 1.3624320030212402,
+      "clip_score_100cosine": 31.59056305885315,
+      "image_sha256": "61d26f049ba4eed0fb814a800259c1f1408741605ee35ce570b91c6ef654fa55",
+      "prompt": "A baby fennec sneezing onto a strawberry, detailed, macro, studio light, droplets, backlit ears."
+    },
+    {
+      "canonical_prompt_index": 144,
+      "image_reward": 1.8589715957641602,
+      "clip_score_100cosine": 30.17585277557373,
+      "image_sha256": "e9a04198d5862a193cf43e45cedbd8565658641a8d30bfc5c67b682b0b2542de",
+      "prompt": "A photo of a confused grizzly bear in calculus class."
+    },
+    {
+      "canonical_prompt_index": 145,
+      "image_reward": 0.9039278030395508,
+      "clip_score_100cosine": 25.479590892791748,
+      "image_sha256": "9a9b9926a71ecc40af51de693c2da3ce64fbadd7a66acbb6084f30b391a0817c",
+      "prompt": "An ancient Egyptian painting depicting an argument over whose turn it is to take out the trash."
+    },
+    {
+      "canonical_prompt_index": 146,
+      "image_reward": 1.9545683860778809,
+      "clip_score_100cosine": 34.126079082489014,
+      "image_sha256": "69a78355f3f60c2266208162a5e15eb71f582d55473f33e272e5373d78df3286",
+      "prompt": "A fluffy baby sloth with a knitted hat trying to figure out a laptop, close up, highly detailed, studio lighting, screen reflecting in its eyes."
+    },
+    {
+      "canonical_prompt_index": 147,
+      "image_reward": 1.8526960611343384,
+      "clip_score_100cosine": 33.415135741233826,
+      "image_sha256": "85a7c2a824d5c878a5da17c0605b7299be2496b38758a7f7dce8b7f72742dd39",
+      "prompt": "A tiger in a lab coat with a 1980s Miami vibe, turning a well oiled science content machine, digital art."
+    },
+    {
+      "canonical_prompt_index": 148,
+      "image_reward": 0.8943042159080505,
+      "clip_score_100cosine": 22.563156485557556,
+      "image_sha256": "3d833d71d8f6d8cd670180265b71de592bf1f8be63ca40e51650b6d13c9a5fb0",
+      "prompt": "A 1960s yearbook photo with animals dressed as humans."
+    },
+    {
+      "canonical_prompt_index": 149,
+      "image_reward": 1.888680338859558,
+      "clip_score_100cosine": 29.34703230857849,
+      "image_sha256": "f0f35daa35a4734740e336068791180928d96b75c6f299511b6b9a74109393d5",
+      "prompt": "Lego Arnold Schwarzenegger."
+    },
+    {
+      "canonical_prompt_index": 150,
+      "image_reward": 1.6982052326202393,
+      "clip_score_100cosine": 29.207032918930054,
+      "image_sha256": "40e1f3cc242156af0f49c0eaa4a5ccaedda4c3b95358b5fa3946e3ac6e0f6b3c",
+      "prompt": "A yellow and black bus cruising through the rainforest."
+    },
+    {
+      "canonical_prompt_index": 151,
+      "image_reward": -0.5502254962921143,
+      "clip_score_100cosine": 15.344488620758057,
+      "image_sha256": "ba67c3ff78cfaf36b296a8889837fdcf1a9bdb5a0c48e477efdcea74d5978634",
+      "prompt": "A medieval painting of the wifi not working."
+    },
+    {
+      "canonical_prompt_index": 152,
+      "image_reward": 1.0459952354431152,
+      "clip_score_100cosine": 32.26347267627716,
+      "image_sha256": "fd1debaad12a7e2066588d631b36d80e7797909035a601d7c0f477b87c57546e",
+      "prompt": "An IT-guy trying to fix hardware of a PC tower is being tangled by the PC cables like Laokoon. Marble, copy after Hellenistic original from ca. 200 BC. Found in the Baths of Trajan, 1506."
+    },
+    {
+      "canonical_prompt_index": 153,
+      "image_reward": 1.953204870223999,
+      "clip_score_100cosine": 30.075061321258545,
+      "image_sha256": "9f45e3c9ace7cf331f698b2dbf4614d321ad01706f732d6eaab03ecb36d753f7",
+      "prompt": "35mm macro shot a kitten licking a baby duck, studio lighting."
+    },
+    {
+      "canonical_prompt_index": 154,
+      "image_reward": -1.074209451675415,
+      "clip_score_100cosine": 19.450706243515015,
+      "image_sha256": "c657171ea8e81af8e9d1905a6ac3acea0c2b4054c5e8fc1ab81c176a57919047",
+      "prompt": "McDonalds Church."
+    },
+    {
+      "canonical_prompt_index": 155,
+      "image_reward": 1.7214324474334717,
+      "clip_score_100cosine": 32.71469473838806,
+      "image_sha256": "70b185e55d35a0ba428d148bfe0f88f3c32cd4da3f929a2436bda0aafdca37ba",
+      "prompt": "Photo of an athlete cat explaining it's latest scandal at a press conference to journalists."
+    },
+    {
+      "canonical_prompt_index": 156,
+      "image_reward": 0.512686550617218,
+      "clip_score_100cosine": 31.130805611610413,
+      "image_sha256": "ee52cc16939be45fc285d547420220105ed80e2063237b7c38f3f1574de4be6c",
+      "prompt": "Greek statue of a man tripping over a cat."
+    },
+    {
+      "canonical_prompt_index": 157,
+      "image_reward": 1.8491202592849731,
+      "clip_score_100cosine": 33.70943069458008,
+      "image_sha256": "bab0c809af4fe2bbef85781574637da39a14ac9fe407ba9da364b7c0442b6afc",
+      "prompt": "An old photograph of a 1920s airship shaped like a pig, floating over a wheat field."
+    },
+    {
+      "canonical_prompt_index": 158,
+      "image_reward": 1.6743031740188599,
+      "clip_score_100cosine": 30.05821406841278,
+      "image_sha256": "46c80c47185af693ef9089265333a026aac9492da5fe35540fb30510defc0882",
+      "prompt": "Photo of a cat singing in a barbershop quartet."
+    },
+    {
+      "canonical_prompt_index": 159,
+      "image_reward": 1.3652350902557373,
+      "clip_score_100cosine": 28.316688537597656,
+      "image_sha256": "51554313e0110398282b05cd71e862ac91d093bc59c2eb0c8920f52726c2cbf8",
+      "prompt": "A painting by Grant Wood of an astronaut couple, american gothic style."
+    },
+    {
+      "canonical_prompt_index": 160,
+      "image_reward": 1.4720979928970337,
+      "clip_score_100cosine": 28.54585349559784,
+      "image_sha256": "e76ff31c9cfab2d8bb66898bafb331e87f498296e6932b04ebb3b6eb62ec3a96",
+      "prompt": "An oil painting portrait of the regal Burger King posing with a Whopper."
+    },
+    {
+      "canonical_prompt_index": 161,
+      "image_reward": 1.0459707975387573,
+      "clip_score_100cosine": 31.133919954299927,
+      "image_sha256": "a4efd45e108c1ae2d870b161628bdf6c25f7f01abb0da61e15321993d1e9398d",
+      "prompt": "A keyboard made of water, the water is made of light, the light is turned off."
+    },
+    {
+      "canonical_prompt_index": 162,
+      "image_reward": 0.3149939477443695,
+      "clip_score_100cosine": 24.020525813102722,
+      "image_sha256": "05512d32a9d9bfb4a122180130abecee35dc6d5ee24d40ac05985c05a5eb6f01",
+      "prompt": "Painting of Mona Lisa but the view is from behind of Mona Lisa."
+    },
+    {
+      "canonical_prompt_index": 163,
+      "image_reward": 1.1402935981750488,
+      "clip_score_100cosine": 29.123306274414062,
+      "image_sha256": "2d82566e64f5434cef21432d50ef9021b4eb24fec10a72dda9f91fe90107f080",
+      "prompt": "Hyper-realistic photo of an abandoned industrial site during a storm."
+    },
+    {
+      "canonical_prompt_index": 164,
+      "image_reward": 1.0129497051239014,
+      "clip_score_100cosine": 34.5941036939621,
+      "image_sha256": "2cd1cb9b7e03339e70b2ce72c029492c2693f7239e3a60d8220e67c3d5ef3c4e",
+      "prompt": "A screenshot of an iOS app for ordering different types of milk."
+    },
+    {
+      "canonical_prompt_index": 165,
+      "image_reward": 1.3235602378845215,
+      "clip_score_100cosine": 25.96415877342224,
+      "image_sha256": "a27cf3cff6188912c413045f793fac13f12f180e12b5135c8423129554df1480",
+      "prompt": "A real life photography of super mario, 8k Ultra HD."
+    },
+    {
+      "canonical_prompt_index": 166,
+      "image_reward": 1.5184189081192017,
+      "clip_score_100cosine": 33.481964468955994,
+      "image_sha256": "e21e2e3e62e17565bc313165f748c555d8a7e9d65770d0240e16aaf5413fedce",
+      "prompt": "Colouring page of large cats climbing the eifel tower in a cyberpunk future."
+    },
+    {
+      "canonical_prompt_index": 167,
+      "image_reward": -1.7039036750793457,
+      "clip_score_100cosine": 27.457183599472046,
+      "image_sha256": "41c21805839014d2e41db10d893d21194a16757e394a7675910554a7af629ec6",
+      "prompt": "Photo of a mega Lego space station inside a kid's bedroom."
+    },
+    {
+      "canonical_prompt_index": 168,
+      "image_reward": 0.6155003905296326,
+      "clip_score_100cosine": 24.69407320022583,
+      "image_sha256": "8fc6a087ed07b5255f2f4b1a394b13ea17e802dd427073f056fe31cd856a830d",
+      "prompt": "A spider with a moustache bidding an equally gentlemanly grasshopper a good day during his walk to work."
+    },
+    {
+      "canonical_prompt_index": 169,
+      "image_reward": 0.978064775466919,
+      "clip_score_100cosine": 22.126945853233337,
+      "image_sha256": "9ab9e2722410247b73e284592b44d487efded90a3eea4ef3a75ead12bf26ee61",
+      "prompt": "A photocopy of a photograph of a painting of a sculpture of a giraffe."
+    },
+    {
+      "canonical_prompt_index": 170,
+      "image_reward": 0.6717265844345093,
+      "clip_score_100cosine": 23.26335310935974,
+      "image_sha256": "d6610a8948dadba356157cb8748e00cf256ca3e93f703b90dfbd0d245e473dc6",
+      "prompt": "A bridge connecting Europe and North America on the Atlantic Ocean, bird's eye view."
+    },
+    {
+      "canonical_prompt_index": 171,
+      "image_reward": 1.3675986528396606,
+      "clip_score_100cosine": 27.660351991653442,
+      "image_sha256": "f67404edfd0cfee96e198790f5c9f7d32f6705ba1263b5216c8b8529828d8c50",
+      "prompt": "A maglev train going vertically downward in high speed, New York Times photojournalism."
+    },
+    {
+      "canonical_prompt_index": 172,
+      "image_reward": 1.9271827936172485,
+      "clip_score_100cosine": 30.209726095199585,
+      "image_sha256": "c9bc728be8a8f9e3081f973dffe9c8d65e243cc2f64afbdc10055ffc91e109c6",
+      "prompt": "A magnifying glass over a page of a 1950s batman comic."
+    },
+    {
+      "canonical_prompt_index": 173,
+      "image_reward": -0.8424675464630127,
+      "clip_score_100cosine": 21.355721354484558,
+      "image_sha256": "3dcf14678a2052917ecdf10949d876b226ed93be4656865afb1fd5e9775289d8",
+      "prompt": "A car playing soccer, digital art."
+    },
+    {
+      "canonical_prompt_index": 174,
+      "image_reward": 1.8047269582748413,
+      "clip_score_100cosine": 37.453433871269226,
+      "image_sha256": "6580aeeb19f8c685e884619d45e76ea8580f6ea2c568b2ca79dcb65838f61425",
+      "prompt": "Darth Vader playing with raccoon in Mars during sunset."
+    },
+    {
+      "canonical_prompt_index": 175,
+      "image_reward": 0.5788173675537109,
+      "clip_score_100cosine": 17.759281396865845,
+      "image_sha256": "047d70283a8aa735600ff05dbb4edbd26bea39cbbdee583e0878303e7c93331d",
+      "prompt": "A 1960s poster warning against climate change."
+    },
+    {
+      "canonical_prompt_index": 176,
+      "image_reward": 1.963405728340149,
+      "clip_score_100cosine": 33.38582217693329,
+      "image_sha256": "bd4320c9fcd39ce58f65d3d15f2cbf84f6886cef2cc99a170f34186094580e38",
+      "prompt": "Illustration of a mouse using a mushroom as an umbrella."
+    },
+    {
+      "canonical_prompt_index": 177,
+      "image_reward": 1.8090205192565918,
+      "clip_score_100cosine": 34.284907579422,
+      "image_sha256": "38e57c9be9db5ec875e00ffe1c0c6683cc8bf9f3c0021a629ccace92379070db",
+      "prompt": "A realistic photo of a Pomeranian dressed up like a 1980s professional wrestler with neon green and neon orange face paint and bright green wrestling tights with bright orange boots."
+    },
+    {
+      "canonical_prompt_index": 178,
+      "image_reward": 1.8836630582809448,
+      "clip_score_100cosine": 29.532182216644287,
+      "image_sha256": "3df03f8c633c5ec5dfdc0aa703158b6eb51dc24687b717defa451def3b4f9d31",
+      "prompt": "A pyramid made of falafel with a partial solar eclipse in the background."
+    },
+    {
+      "canonical_prompt_index": 179,
+      "image_reward": 1.9233415126800537,
+      "clip_score_100cosine": 33.67891311645508,
+      "image_sha256": "b9e486eb67ae9ea3104e879546fc468e0afd9fdfb5d6cd58bf1bcb7a42cb7482",
+      "prompt": "A storefront with 'Hello World' written on it."
+    },
+    {
+      "canonical_prompt_index": 180,
+      "image_reward": 1.898957371711731,
+      "clip_score_100cosine": 33.186545968055725,
+      "image_sha256": "957d073a6f3b874d9eeb76e8af3cab88f73906c81389ed4c8bf6529f9a3865e9",
+      "prompt": "A storefront with 'Diffusion' written on it."
+    },
+    {
+      "canonical_prompt_index": 181,
+      "image_reward": 1.4795655012130737,
+      "clip_score_100cosine": 34.852027893066406,
+      "image_sha256": "072a05852f2420f49de0891854b3c8f0c0737e727bba410eb53f197227940b9a",
+      "prompt": "A storefront with 'Text to Image' written on it."
+    },
+    {
+      "canonical_prompt_index": 182,
+      "image_reward": 1.538636565208435,
+      "clip_score_100cosine": 27.798134088516235,
+      "image_sha256": "25f08e223ba1fe8e71dc62794bd0b4467f4b301bbadc682f47b521090f142f64",
+      "prompt": "A storefront with 'NeurIPS' written on it."
+    },
+    {
+      "canonical_prompt_index": 183,
+      "image_reward": 1.958888053894043,
+      "clip_score_100cosine": 35.636430978775024,
+      "image_sha256": "6e151d144ec5493b5208276c80513cfd928919596bdac35e6037e97a8fbc4fb1",
+      "prompt": "A storefront with 'Deep Learning' written on it."
+    },
+    {
+      "canonical_prompt_index": 184,
+      "image_reward": 1.7116354703903198,
+      "clip_score_100cosine": 33.79289507865906,
+      "image_sha256": "b99f44d9651e7b3494c7dcb3eddcac0643d738f9511aeec4054bc24872091c3b",
+      "prompt": "A storefront with 'Google Brain Toronto' written on it."
+    },
+    {
+      "canonical_prompt_index": 185,
+      "image_reward": 1.9208312034606934,
+      "clip_score_100cosine": 40.50187170505524,
+      "image_sha256": "9fce721e65a37264e7c416cbb6e2b4ae499223a1b95b784b63212daae87cf929",
+      "prompt": "A storefront with 'Google Research Pizza Cafe' written on it."
+    },
+    {
+      "canonical_prompt_index": 186,
+      "image_reward": 1.6855549812316895,
+      "clip_score_100cosine": 27.15790867805481,
+      "image_sha256": "c9980c1bd703eff62e256a31306be91365cf5f2e86e531517a3d6cbe038949a0",
+      "prompt": "A sign that says 'Hello World'."
+    },
+    {
+      "canonical_prompt_index": 187,
+      "image_reward": 1.6587023735046387,
+      "clip_score_100cosine": 33.68382155895233,
+      "image_sha256": "15c986aa64c33a4ea4f731e33b674ef8231b1d5de20e11a176778640ff6bb808",
+      "prompt": "A sign that says 'Diffusion'."
+    },
+    {
+      "canonical_prompt_index": 188,
+      "image_reward": 1.7114678621292114,
+      "clip_score_100cosine": 35.50907075405121,
+      "image_sha256": "8861e5ed72893ecc6f4eb1692fed02a4a5c8220ee176243884689b49d0377725",
+      "prompt": "A sign that says 'Text to Image'."
+    },
+    {
+      "canonical_prompt_index": 189,
+      "image_reward": 1.5365569591522217,
+      "clip_score_100cosine": 26.94556415081024,
+      "image_sha256": "ce7a446596908a6f9c4319891948786ad9528339f82dc563c97efa709188e0a3",
+      "prompt": "A sign that says 'NeurIPS'."
+    },
+    {
+      "canonical_prompt_index": 190,
+      "image_reward": 1.8122532367706299,
+      "clip_score_100cosine": 24.23865646123886,
+      "image_sha256": "20df6b8bf54a577f8d439c3bb6a4370ee2e5945ddcaccfc3c2e4f16ad67ac20a",
+      "prompt": "A sign that says 'Deep Learning'."
+    },
+    {
+      "canonical_prompt_index": 191,
+      "image_reward": 1.8191461563110352,
+      "clip_score_100cosine": 34.39256548881531,
+      "image_sha256": "733357a003088150a599fb716a1ae07d43e07b0eaa15df87f08c34c7d50eb8f2",
+      "prompt": "A sign that says 'Google Brain Toronto'."
+    },
+    {
+      "canonical_prompt_index": 192,
+      "image_reward": 1.801863193511963,
+      "clip_score_100cosine": 36.25500500202179,
+      "image_sha256": "fadb0e9329bf010902dd07a6b6bcf7e27953af58621bb14da919db49aa0efffd",
+      "prompt": "A sign that says 'Google Research Pizza Cafe'."
+    },
+    {
+      "canonical_prompt_index": 193,
+      "image_reward": 1.9050885438919067,
+      "clip_score_100cosine": 29.345035552978516,
+      "image_sha256": "fa6368c1a1a95f668fe60be1e71561140bd06b0fbb61a7020ed647dd9895dfb8",
+      "prompt": "New York Skyline with 'Hello World' written with fireworks on the sky."
+    },
+    {
+      "canonical_prompt_index": 194,
+      "image_reward": 1.2924009561538696,
+      "clip_score_100cosine": 25.371992588043213,
+      "image_sha256": "33bcb7c1ca025e6484e7b65953769085435cac2fd4224606ec4c3df5439b2aaa",
+      "prompt": "New York Skyline with 'Diffusion' written with fireworks on the sky."
+    },
+    {
+      "canonical_prompt_index": 195,
+      "image_reward": 0.8447597622871399,
+      "clip_score_100cosine": 24.047815799713135,
+      "image_sha256": "55be6eb35470ba2a370a8c4b55285220495ce50416e0d1ded1bebb5826c82e94",
+      "prompt": "New York Skyline with 'Text to Image' written with fireworks on the sky."
+    },
+    {
+      "canonical_prompt_index": 196,
+      "image_reward": 1.8584723472595215,
+      "clip_score_100cosine": 28.732138872146606,
+      "image_sha256": "1b265b1a7702d02b3d0b977b397fd0b93e995c0a118a4cc30b30de4545ab69e3",
+      "prompt": "New York Skyline with 'NeurIPS' written with fireworks on the sky."
+    },
+    {
+      "canonical_prompt_index": 197,
+      "image_reward": 1.2329771518707275,
+      "clip_score_100cosine": 24.08224642276764,
+      "image_sha256": "8e06ecfaa6b01d968bdc55bbaec3641f71397ec0ebd119305c9fa825f3daf4c0",
+      "prompt": "New York Skyline with 'Deep Learning' written with fireworks on the sky."
+    },
+    {
+      "canonical_prompt_index": 198,
+      "image_reward": 0.22219200432300568,
+      "clip_score_100cosine": 28.45308482646942,
+      "image_sha256": "1b61bbf4903863ad9107532ec0f8e890126f4d6559fc72d52a3e3668a95de7ff",
+      "prompt": "New York Skyline with 'Google Brain Toronto' written with fireworks on the sky."
+    },
+    {
+      "canonical_prompt_index": 199,
+      "image_reward": -0.14060364663600922,
+      "clip_score_100cosine": 24.04775172472,
+      "image_sha256": "a7f566aed244dee50b05796c92733e96b361a5a7e733fc2da3c45568199aa7a3",
+      "prompt": "New York Skyline with 'Google Research Pizza Cafe' written with fireworks on the sky."
+    }
+  ]
+}
