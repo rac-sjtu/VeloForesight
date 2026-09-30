@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 import subprocess
 import sys
+import tarfile
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -62,6 +63,18 @@ def main() -> int:
                     hits.extend(
                         (f"{relative}!{entry.filename}", label)
                         for label in scan(entry.filename, archive.read(entry))
+                    )
+        if path.name.endswith(".tar.gz"):
+            with tarfile.open(path, "r:gz") as archive:
+                for entry in archive.getmembers():
+                    if not entry.isfile() or Path(entry.name).suffix.lower() not in TEXT_SUFFIXES:
+                        continue
+                    extracted = archive.extractfile(entry)
+                    if extracted is None:
+                        continue
+                    hits.extend(
+                        (f"{relative}!{entry.name}", label)
+                        for label in scan(entry.name, extracted.read())
                     )
     for name, label in hits:
         print(f"{label}: {name}")

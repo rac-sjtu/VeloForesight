@@ -1,0 +1,20 @@
+{
+  "source_host_port": 24928,
+  "source_root": "/root/autodl-tmp/IMAGE_BASELINES_DRAWBENCH200",
+  "transfer_scope": "DrawBench200 adapted baseline Python runner, frozen manifest, per-image generation metadata, saved per-image fidelity and semantic rows, matched timing and protocol receipts; no images, checkpoints or evaluation weights",
+  "generation_receipts_tar": {
+    "path": "evidence/image_baselines/velof_image_stats_24928.tar.gz",
+    "sha256": "24f37a1f9178a4cab24b55901d7d08217ed17555d7646320a54d97cbdc3121a6",
+    "stats_json_count": 1600
+  },
+  "protocol_receipts_tar": {
+    "path": "evidence/image_baselines/velof_image_protocol_24928.tar.gz",
+    "sha256": "61c766f4cae201eab41168a36d07260f80308e3cad1aac4f0a7eb7e6dc75fbf8"
+  },
+  "environment_export": {
+    "path": "environments/velof_image_conda_24928.txt",
+    "sha256": "5e9f3751cf816022c83713eb2a2d90c8091780be4d8c6c76f2d323df0632d0d0"
+  },
+  "freeze_sha256": "4b7032b1ca2db57ad29e24ed34356686851dcd241786ecc0abe1c05b8d3dffd4",
+  "validation": "All listed transfer hashes checked locally after SCP; CPU rebuild verifies all eight 200-pair arms against saved aggregate"
+}
