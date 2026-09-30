@@ -1,0 +1,63 @@
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{6}{c}{\textbf{Wan2.1-14B}}
+& \multicolumn{6}{c}{\textbf{HunyuanVideo}} \\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+
+& \multicolumn{2}{c}{Acceleration}
+& \multicolumn{3}{c}{Quality}
+& VBench
+& \multicolumn{2}{c}{Acceleration}
+& \multicolumn{3}{c}{Quality}
+& VBench \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+\cmidrule(lr){8-9}\cmidrule(lr){10-12}
+
+Method
+& NFE & Speedup$\uparrow$
+& PSNR$\uparrow$ & SSIM$\uparrow$ & LPIPS$\downarrow$
+& Quality$\uparrow$
+& NFE & Speedup$\uparrow$
+& PSNR$\uparrow$ & SSIM$\uparrow$ & LPIPS$\downarrow$
+& Quality$\uparrow$ \\
+\midrule
+
+50 steps (reference)
+& 50 & 1.000$\times$
+& -- & -- & -- & 83.189
+& 50 & 1.000$\times$
+& -- & -- & -- & 84.655 \\
+\midrule
+
+Spectrum
+& 10 & 4.682$\times$
+& 21.839 & 0.6940 & 0.2088 & 80.851
+& 10 & 4.572$\times$
+& \textbf{25.053} & 0.7999 & \textbf{0.1718} & 82.914 \\
+
+\rowcolor{gray!12}
+\textbf{VeloForesight}
+& 9 & \textbf{5.178$\times$}
+& \textbf{22.187} & \textbf{0.7279} & \textbf{0.1903}
+& \textbf{82.437}
+& 9 & \textbf{5.038$\times$}
+& 25.030 & \textbf{0.8215} & 0.1783
+& \textbf{83.528} \\
+\midrule
+
+Spectrum
+& 14 & 3.380$\times$
+& 23.055 & 0.7551 & 0.1578 & 82.715
+& 14 & 3.358$\times$
+& 26.867 & 0.8480 & 0.1238 & 84.048 \\
+
+\rowcolor{gray!12}
+\textbf{VeloForesight}
+& 13 & \textbf{3.685$\times$}
+& \textbf{23.853} & \textbf{0.7820} & \textbf{0.1345}
+& \textbf{82.867}
+& 13 & \textbf{3.603$\times$}
+& \textbf{27.563} & \textbf{0.8716} & \textbf{0.1116}
+& \textbf{84.050} \\
+\bottomrule
+\end{tabular}

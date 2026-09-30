@@ -1,0 +1,13 @@
+backbone,predictor,horizon_bin,prompt_donor_cells,observation_count,defined_cosine_count,undefined_cosine_count,relative_velocity_error,velocity_change_cosine,velocity_norm_ratio,norm_ratio_source
+wan,FULL_FIRST_ORDER,1-2,16,256,256,0,0.12760088648048315,-0.23422326191848697,1.0111356452407825,Wan first-order algebraically reconstructed from saved step metrics
+wan,FULL_FIRST_ORDER,3-5,16,240,240,0,0.15152889202871617,-0.22048936538631098,1.0122799398465256,Wan first-order algebraically reconstructed from saved step metrics
+wan,FULL_FIRST_ORDER,>=6,16,96,96,0,0.3035797957034478,-0.23702586404397152,1.036871830507308,Wan first-order algebraically reconstructed from saved step metrics
+wan,SCCV_FROZEN,1-2,16,256,256,0,0.1026122415975738,-0.21827653258351423,1.002583964029327,archived direct per-step metric
+wan,SCCV_FROZEN,3-5,16,240,240,0,0.1178282629037342,-0.2130254878401172,1.004303446908792,archived direct per-step metric
+wan,SCCV_FROZEN,>=6,16,96,96,0,0.2635303643592604,-0.2437102876768611,1.0275831731657188,archived direct per-step metric
+hunyuan,FULL_FIRST_ORDER,1-2,16,256,256,0,0.03201657778262973,0.31981653578259284,1.0011654067784548,archived direct per-step metric
+hunyuan,FULL_FIRST_ORDER,3-5,16,240,240,0,0.035752664619250515,0.3852344342659004,1.0012616398433845,archived direct per-step metric
+hunyuan,FULL_FIRST_ORDER,>=6,16,96,96,0,0.08482763354051293,0.3972423388477182,1.0177996046841145,archived direct per-step metric
+hunyuan,SCCV_FROZEN,1-2,16,256,256,0,0.02557671343330145,0.3168087334182206,0.9994315863586962,archived direct per-step metric
+hunyuan,SCCV_FROZEN,3-5,16,240,240,0,0.03053734257423472,0.35412185635782956,1.000394410143296,archived direct per-step metric
+hunyuan,SCCV_FROZEN,>=6,16,96,96,0,0.08438744930330862,0.3688141851922465,1.018542394042015,archived direct per-step metric

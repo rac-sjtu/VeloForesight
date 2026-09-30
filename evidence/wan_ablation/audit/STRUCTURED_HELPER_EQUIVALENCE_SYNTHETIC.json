@@ -1,0 +1,39 @@
+{
+  "schema": "wan.Ev_final.structured_core.helper_equivalence.synthetic.v1",
+  "status": "PASS",
+  "scope": "synthetic CPU history, same inputs, migrated structured core versus cloned main Wan helper",
+  "max_abs": 3.725290298461914e-09,
+  "rows": [
+    {
+      "arm": "structured",
+      "step": 5,
+      "max_abs": 0.0
+    },
+    {
+      "arm": "structured",
+      "step": 7,
+      "max_abs": 3.725290298461914e-09
+    },
+    {
+      "arm": "structured",
+      "step": 9,
+      "max_abs": 3.725290298461914e-09
+    },
+    {
+      "arm": "structured_state",
+      "step": 5,
+      "max_abs": 0.0
+    },
+    {
+      "arm": "structured_state",
+      "step": 7,
+      "max_abs": 3.725290298461914e-09
+    },
+    {
+      "arm": "structured_state",
+      "step": 9,
+      "max_abs": 3.725290298461914e-09
+    }
+  ],
+  "replay_sha256": "18c7464aa01500282de3b48ec64b667a0da063b060ecb2cf40bf7fd4fc227bc4"
+}

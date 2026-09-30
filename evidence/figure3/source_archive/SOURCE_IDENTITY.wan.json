@@ -1,0 +1,321 @@
+{
+  "backbone": "wan",
+  "experiment_source": [
+    {
+      "bytes": 79,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/configs/__init__.py",
+      "sha256": "d5871c891d9f2b9462383a3eeba3f747662855fd7d23990884ca20baad228cbd"
+    },
+    {
+      "bytes": 91,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/configs/algo/nocache.yaml",
+      "sha256": "f6d4ce1f1a7362e5fe52955f5d05366fcaffdc23d66b54dfd8ca728215f04110"
+    },
+    {
+      "bytes": 78,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/configs/algo/spectrum.yaml",
+      "sha256": "4216a9bddf983bb2b6b85c8c1e28fbe3213c7c0f96a1bbe510449e5d006170dd"
+    },
+    {
+      "bytes": 1340,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/configs/algo/velocity_chebyshev_9f_late.yaml",
+      "sha256": "77c01b6e241d893ad9c1d4f5995c6415ee2d86929dbe14a8c6e139d06107ea0d"
+    },
+    {
+      "bytes": 943,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/configs/algo/velocity_sccv_detail_v1.yaml",
+      "sha256": "2d43a6da47288f90110e000c370f1d5e7cac99d29c287736f3b60ea096dca078"
+    },
+    {
+      "bytes": 943,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/configs/algo/velocity_sccv_detail_v2.yaml",
+      "sha256": "2d43a6da47288f90110e000c370f1d5e7cac99d29c287736f3b60ea096dca078"
+    },
+    {
+      "bytes": 944,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/configs/algo/velocity_sccv_late40_v1.yaml",
+      "sha256": "3aa7ec4c8fd39a511b299199b84a2fd3ae3470cd381bfd4e0a23d84b899c8816"
+    },
+    {
+      "bytes": 706,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/configs/algo/velocity_sccv_sf_9f_late.yaml",
+      "sha256": "8352efcb330e3daa88362cb8749de6a85f61c20048617b04e075ea50a79560a3"
+    },
+    {
+      "bytes": 267,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/configs/base.yaml",
+      "sha256": "c4bb93b7e92d256f0091ee95ab7a90bc0df432ada3747233d506f5dc315a85c9"
+    },
+    {
+      "bytes": 99,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/configs/model/flux.yaml",
+      "sha256": "afae505c9da9cd5871d976fd8570336fd89146c8ab4b7a58e05e7c26840e794c"
+    },
+    {
+      "bytes": 156,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/configs/model/hunyuan.yaml",
+      "sha256": "d971642ba28de309ca26e78b80d6adbaa45c0f834609fc6fd6d32379b36eafac"
+    },
+    {
+      "bytes": 110,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/configs/model/sd3-5.yaml",
+      "sha256": "3bf165be6413f359344546b6d031e2e54e3124196051bb38fa0a8ec91e5f5a7d"
+    },
+    {
+      "bytes": 91,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/configs/model/sdxl.yaml",
+      "sha256": "a639f0fa0db70dcb94644e2d9fdf1901d34be2ff99a5e4d3b569626dd65cbe75"
+    },
+    {
+      "bytes": 150,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/configs/model/wan14b.yaml",
+      "sha256": "3dacbccaa24bcd86b9d5b4e8f7f08bdb386c7d4d6fecde72934fd3a8dfb95bed"
+    },
+    {
+      "bytes": 11284,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/aggregate_csvt.py",
+      "sha256": "337586bae4033d8448e5251fbc381db1af9a213c1a07aced2f98aa6658c94afe"
+    },
+    {
+      "bytes": 25728,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/aggregate_ecvp.py",
+      "sha256": "b3afcf57654245518624f65da6747e40d8dedbd31b72507eb1d7d97406168ec4"
+    },
+    {
+      "bytes": 14672,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/aggregate_unified.py",
+      "sha256": "90a9f15395aa7d7bdc5917d1322f248979863d6c4153984caa81698e324c0d97"
+    },
+    {
+      "bytes": 438,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/combine_state_gap.py",
+      "sha256": "65d772e027428fae3c00837254f74fbb45e31af6a76aea9aa2b07fe43fe211bd"
+    },
+    {
+      "bytes": 4151,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/compute_state_gap.py",
+      "sha256": "ff579e98218c066e5a25555c7f01f2886d0cee18c5c96806c7c94f387845d87f"
+    },
+    {
+      "bytes": 3310,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/control_contract.py",
+      "sha256": "78a48b17c7df3546624f2c4eebdbc22fe5a12bbf76318c3679ec5fe49de896e5"
+    },
+    {
+      "bytes": 29328,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/control_worker.py",
+      "sha256": "2dad9911e7a6fa0826b24be634356cfcbd9b9b633910a3dbbd755a6ea1c040a1"
+    },
+    {
+      "bytes": 6510,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/csvt_core.py",
+      "sha256": "f5a7429ebf62421abfef1306a5d9b074ce06ffb5f413bcb30e1b8b7d60d12054"
+    },
+    {
+      "bytes": 13806,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/csvt_worker.py",
+      "sha256": "ff66c4056ed71c34b3ee7faad5d3243376dbc6e33a2c8a54ef0d0d06d683e32f"
+    },
+    {
+      "bytes": 9594,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/ecvp_core.py",
+      "sha256": "b948d69804a314fca938a4ae7cd9797c388108803e2890daa64ee8972dac669c"
+    },
+    {
+      "bytes": 11400,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/ecvp_worker.py",
+      "sha256": "c2954f8f9b6d0f5a56203665f30b5e61d54564b95589cb85dc7fe0938f33c619"
+    },
+    {
+      "bytes": 10581,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/extended_predictors.py",
+      "sha256": "e0e010d1ededded0c29799cd9cf7f864fb6074f405d28588edd214aee52737b0"
+    },
+    {
+      "bytes": 2557,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/final_verify.py",
+      "sha256": "a958db8fe0b7f3941ddaab1b298635f959d606951c104d471345c9d66dd3f4f9"
+    },
+    {
+      "bytes": 4211,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/finalize_decision.py",
+      "sha256": "93ca4f92fd9fd459e22d026fefcc0372c0e42a0f531e58bc4404292390b029c7"
+    },
+    {
+      "bytes": 5500,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/finalize_shuffled.py",
+      "sha256": "02aa6179340c7d3b8b48e7b08743078685be75f423490a108af8a0e7f5cd617b"
+    },
+    {
+      "bytes": 510,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/run_csvt_shard.sh",
+      "sha256": "bcf225002f0795acb41cab4abbcb3ecc78fcb3ecebd39a78ea580cb33d05f74e"
+    },
+    {
+      "bytes": 7097,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/run_csvt_single.sh",
+      "sha256": "fbcee2aa960455193efda580098ba4157138633b7132df73cf4d8a00399afd11"
+    },
+    {
+      "bytes": 512,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/run_ecvp_shard.sh",
+      "sha256": "edc1b5cd26ff726b24ef3a536ef0ba9481482dcccafa8f9bcf529bbf794e5658"
+    },
+    {
+      "bytes": 8604,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/run_ecvp_single.sh",
+      "sha256": "fe7dfb5ce91475b3159d6b78d5490cd1108e90eb5e9434e247717086dad6f304"
+    },
+    {
+      "bytes": 4727,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/run_spectrum_donor_only.sh",
+      "sha256": "3e7458af6422ba0cd4d48a5c7e0b7a618197d90105b73da30947b03c2b10207f"
+    },
+    {
+      "bytes": 517,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/run_unified_shard.sh",
+      "sha256": "ee0b0576f186f844b090a8539c583b3194288541828b470e112111b596d86e01"
+    },
+    {
+      "bytes": 7437,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/run_unified_single.sh",
+      "sha256": "dc38e41dd3230f1f3504df8506263c3bf6bdcc313a155099788c2c5db1f5eb27"
+    },
+    {
+      "bytes": 2278,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/source_identity.py",
+      "sha256": "d0c4039b53adad6b0db9b6d3650072f69b590b7b3272b5b3d4d533d487acf607"
+    },
+    {
+      "bytes": 28066,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/target_only_worker.py",
+      "sha256": "6512fb81d3830ada0015ac938a315fecde9d1f85e6be84fe38bd40c1b594581c"
+    },
+    {
+      "bytes": 737,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/test_csvt_core.py",
+      "sha256": "8a678918353d712fa06bffcecf226ea0e5f44b76b160e27cd50e4e7c5f43bdbf"
+    },
+    {
+      "bytes": 1385,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/test_ecvp_core.py",
+      "sha256": "6180555a8e4b1a4fa70636068042edec42ef2624ac63d60a29dc41f02544a527"
+    },
+    {
+      "bytes": 1247,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/test_unified_predictors.py",
+      "sha256": "59668b0d7a1e6255d57e1c2d64319b1ef3c28a1820884e7ccfb1e771a6f333b8"
+    },
+    {
+      "bytes": 8343,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/unified_predictors.py",
+      "sha256": "cb7c54e096483dd9d98096db7ca96ab22592d83103af55d1715c4ffbcf9d6841"
+    },
+    {
+      "bytes": 8352,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/unified_worker.py",
+      "sha256": "ac9ad7fb48afad21828f758f263a06567680dc3e78df7c937c7ad2976a080f4b"
+    },
+    {
+      "bytes": 1179,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/update_live_analysis.py",
+      "sha256": "1b7ead05b1386b58701b4245ff4b23d77bcb1363ba6264c13ee566f826ea26e3"
+    },
+    {
+      "bytes": 3004,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/validate_csvt_occurrence.py",
+      "sha256": "e986cbd5df04d51c2d2ce59e0b737b649b958c60696231ff507dc8bcf23e050d"
+    },
+    {
+      "bytes": 3682,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/validate_ecvp_occurrence.py",
+      "sha256": "fd7240f14d613efcf356140641821714f2abf91e5484c9ff36e6e76c38ac2c08"
+    },
+    {
+      "bytes": 2692,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/validate_occurrence.py",
+      "sha256": "8392bf2b287bf4e5d6b1b02834516c2702b13816e22f810c7bb861354aad33b5"
+    },
+    {
+      "bytes": 24360,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_csvt_20260909/runner/vde_direction_worker.py",
+      "sha256": "00c8c05c6e010d26ff790e2bef10985391dc5576cd018032a75dab7fd93f3755"
+    }
+  ],
+  "git_diff_sha256": "a56424f43ee86523fb048e3ad90829cda139b2e8ff02405632b1111265afd085",
+  "git_diff_text": "warning: Not a git repository. Use --no-index to compare two paths outside a working tree\nusage: git diff --no-index [<options>] <path> <path>\n\nDiff output format options\n    -p, --patch           generate patch\n    -s, --no-patch        suppress diff output\n    -u                    generate patch\n    -U, --unified[=<n>]   generate diffs with <n> lines context\n    -W, --function-context\n                          generate diffs with <n> lines context\n    --raw                 generate the diff in raw format\n    --patch-with-raw      synonym for '-p --raw'\n    --patch-with-stat     synonym for '-p --stat'\n    --numstat             machine friendly --stat\n    --shortstat           output only the last line of --stat\n    -X, --dirstat[=<param1,param2>...]\n                          output the distribution of relative amount of changes for each sub-directory\n    --cumulative          synonym for --dirstat=cumulative\n    --dirstat-by-file[=<param1,param2>...]\n                          synonym for --dirstat=files,param1,param2...\n    --check               warn if changes introduce conflict markers or whitespace errors\n    --summary             condensed summary such as creations, renames and mode changes\n    --name-only           show only names of changed files\n    --name-status         show only names and status of changed files\n    --stat[=<width>[,<name-width>[,<count>]]]\n                          generate diffstat\n    --stat-width <width>  generate diffstat with a given width\n    --stat-name-width <width>\n                          generate diffstat with a given name width\n    --stat-graph-width <width>\n                          generate diffstat with a given graph width\n    --stat-count <count>  generate diffstat with limited lines\n    --compact-summary     generate compact summary in diffstat\n    --binary              output a binary diff that can be applied\n    --full-index          show full pre- and post-image object names on the \"index\" lines\n    --color[=<when>]      show colored diff\n    --ws-error-highlight <kind>\n                          highlight whitespace errors in the 'context', 'old' or 'new' lines in the diff\n    -z                    do not munge pathnames and use NULs as output field terminators in --raw or --numstat\n    --abbrev[=<n>]        use <n> digits to display object names\n    --src-prefix <prefix>\n                          show the given source prefix instead of \"a/\"\n    --dst-prefix <prefix>\n                          show the given destination prefix instead of \"b/\"\n    --line-prefix <prefix>\n                          prepend an additional prefix to every line of output\n    --no-prefix           do not show any source or destination prefix\n    --inter-hunk-context <n>\n                          show context between diff hunks up to the specified number of lines\n    --output-indicator-new <char>\n                          specify the character to indicate a new line instead of '+'\n    --output-indicator-old <char>\n                          specify the character to indicate an old line instead of '-'\n    --output-indicator-context <char>\n                          specify the character to indicate a context instead of ' '\n\nDiff rename options\n    -B, --break-rewrites[=<n>[/<m>]]\n                          break complete rewrite changes into pairs of delete and create\n    -M, --find-renames[=<n>]\n                          detect renames\n    -D, --irreversible-delete\n                          omit the preimage for deletes\n    -C, --find-copies[=<n>]\n                          detect copies\n    --find-copies-harder  use unmodified files as source to find copies\n    --no-renames          disable rename detection\n    --rename-empty        use empty blobs as rename source\n    --follow              continue listing the history of a file beyond renames\n    -l <n>                prevent rename/copy detection if the number of rename/copy targets exceeds given limit\n\nDiff algorithm options\n    --minimal             produce the smallest possible diff\n    -w, --ignore-all-space\n                          ignore whitespace when comparing lines\n    -b, --ignore-space-change\n                          ignore changes in amount of whitespace\n    --ignore-space-at-eol\n                          ignore changes in whitespace at EOL\n    --ignore-cr-at-eol    ignore carrier-return at the end of line\n    --ignore-blank-lines  ignore changes whose lines are all blank\n    -I, --ignore-matching-lines <regex>\n                          ignore changes whose all lines match <regex>\n    --indent-heuristic    heuristic to shift diff hunk boundaries for easy reading\n    --patience            generate diff using the \"patience diff\" algorithm\n    --histogram           generate diff using the \"histogram diff\" algorithm\n    --diff-algorithm <algorithm>\n                          choose a diff algorithm\n    --anchored <text>     generate diff using the \"anchored diff\" algorithm\n    --word-diff[=<mode>]  show word diff, using <mode> to delimit changed words\n    --word-diff-regex <regex>\n                          use <regex> to decide what a word is\n    --color-words[=<regex>]\n                          equivalent to --word-diff=color --word-diff-regex=<regex>\n    --color-moved[=<mode>]\n                          moved lines of code are colored differently\n    --color-moved-ws <mode>\n                          how white spaces are ignored in --color-moved\n\nOther diff options\n    --relative[=<prefix>]\n                          when run from subdir, exclude changes outside and show relative paths\n    -a, --text            treat all files as text\n    -R                    swap two inputs, reverse the diff\n    --exit-code           exit with 1 if there were differences, 0 otherwise\n    --quiet               disable all output of the program\n    --ext-diff            allow an external diff helper to be executed\n    --textconv            run external text conversion filters when comparing binary files\n    --ignore-submodules[=<when>]\n                          ignore changes to submodules in the diff generation\n    --submodule[=<format>]\n                          specify how differences in submodules are shown\n    --ita-invisible-in-index\n                          hide 'git add -N' entries from the index\n    --ita-visible-in-index\n                          treat 'git add -N' entries as real in the index\n    -S <string>           look for differences that change the number of occurrences of the specified string\n    -G <regex>            look for differences that change the number of occurrences of the specified regex\n    --pickaxe-all         show all changes in the changeset with -S or -G\n    --pickaxe-regex       treat <string> in -S as extended POSIX regular expression\n    -O <file>             control the order in which files appear in the output\n    --rotate-to <path>    show the change in the specified path first\n    --skip-to <path>      skip the output to the specified path\n    --find-object <object-id>\n                          look for differences that change the number of occurrences of the specified object\n    --diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]\n                          select files by diff type\n    --output <file>       Output to a specific file\n\n",
+  "mode": "pre",
+  "reused_frozen_source": [
+    {
+      "bytes": 1,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_ecvp_20260909/runtime/wan_section8_exec/src/pipelines/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "bytes": 10479,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_ecvp_20260909/runtime/wan_section8_exec/src/pipelines/flux_forward.py",
+      "sha256": "355fa5d7b2d96ff6b507d56cb36294755b9e997f6093f4e4e9b246e71d7583e6"
+    },
+    {
+      "bytes": 7094,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_ecvp_20260909/runtime/wan_section8_exec/src/pipelines/hunyuan_forward.py",
+      "sha256": "afef11f131a44e090c94d2538a8d9b8affd1e17d416f6554b7c1893511299f3c"
+    },
+    {
+      "bytes": 113535,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_ecvp_20260909/runtime/wan_section8_exec/src/pipelines/hunyuan_pipeline.py",
+      "sha256": "9cfb1d771b36581f0760660d4874cb773366546bffad076915d59b4a29511757"
+    },
+    {
+      "bytes": 37923,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_ecvp_20260909/runtime/wan_section8_exec/src/pipelines/hunyuan_pipeline_taylor.py",
+      "sha256": "a81da6fba95f0772990390fb9d7bfd74361fed01073ad4f6e0660955abc3ab83"
+    },
+    {
+      "bytes": 7554,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_ecvp_20260909/runtime/wan_section8_exec/src/pipelines/sd3_forward.py",
+      "sha256": "1ac157b55a0f84b7b9a0896f9ddf2d72df179b50557babb51964d6d172c83a00"
+    },
+    {
+      "bytes": 19148,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_ecvp_20260909/runtime/wan_section8_exec/src/pipelines/sd3_pipeline.py",
+      "sha256": "0c7c6b70b675d30c3b7ca355857d8875bca9a6ac57932ee4172122ab9716b32c"
+    },
+    {
+      "bytes": 15726,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_ecvp_20260909/runtime/wan_section8_exec/src/pipelines/sdxl_forward.py",
+      "sha256": "a7ef2f09096b389a2f77d9c5218ea69ccbb5dcd7dc4add18cfa165a5af6927f5"
+    },
+    {
+      "bytes": 25922,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_ecvp_20260909/runtime/wan_section8_exec/src/pipelines/sdxl_pipeline.py",
+      "sha256": "42df6cf33aecfee82d2823a883bd212d3f316639eb830c8fd432b0029fa4a586"
+    },
+    {
+      "bytes": 7045,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_ecvp_20260909/runtime/wan_section8_exec/src/pipelines/velocity_schedule.py",
+      "sha256": "8509c86274dd2c3bf2ee745e92ab63fb049fe1d64835a32bfd1ca0e9e8adcf0b"
+    },
+    {
+      "bytes": 50465,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_ecvp_20260909/runtime/wan_section8_exec/src/pipelines/wan_forward.py",
+      "sha256": "d66dd0c5f87dbac012493ffd368c4c81e9c0671cadb46ffa6240379f826e60da"
+    },
+    {
+      "bytes": 212495,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_ecvp_20260909/runtime/wan_section8_exec/src/pipelines/wan_pipeline.py",
+      "sha256": "0d0ec82364d29d744a2fe63dcb68d6e7565e3156c16ec84442c2f34acf3c20e5"
+    },
+    {
+      "bytes": 76632,
+      "path": "/root/autodl-tmp/VeloForesight/experiments/p0_ecvp_20260909/runtime/wan_section8_exec/src/text_to_latent_component_oracle_indexed.py",
+      "sha256": "59c5cd328a796f1e12353533ab9f540d556e1937878efcebcc4f6561156f227e"
+    },
+    {
+      "bytes": 36835,
+      "path": "/root/autodl-tmp/causal_study_results/15_same_state_shadow_injection_20260905_20260905T185348Z/runner/same_state_worker.py",
+      "sha256": "c21f48e8dbb59a89efcbc091a5c583a27e826a04a9e390e41b8955075e4205f9"
+    }
+  ],
+  "schema": "p0_csvt_source_identity_v1"
+}

@@ -1,0 +1,137 @@
+{
+  "build_entrypoint": "paper/main.tex",
+  "files": [
+    {
+      "bytes": 78901,
+      "path": "figures/fig_horizon_diagnostic.png",
+      "sha256": "dccc676c704a8b372b91dbe3486550292c69a34684680cc0dd618774f52a022e"
+    },
+    {
+      "bytes": 130408,
+      "path": "figures/fig_overview.png",
+      "sha256": "878cd779b3889d9f9b20640a34331c4f00dc5bc2797d9315b21be496f69cb474"
+    },
+    {
+      "bytes": 1469710,
+      "path": "figures/fig_qualitative.png",
+      "sha256": "db21c76467cab35238edadf38d1a10b3d72092726a63b0b188c8e69157d65de2"
+    },
+    {
+      "bytes": 106137,
+      "path": "figures/fig_raw7_nfe.png",
+      "sha256": "40d93521ff94d669935a06b4ee20357f7be4248efc403513d856a6e8eee7616c"
+    },
+    {
+      "bytes": 20521,
+      "path": "paper/fancyhdr.sty",
+      "sha256": "b56ec4434b9f4607529a4b23dc68ad8d4b94f1f631c8cddaf7da78140d53a5ea"
+    },
+    {
+      "bytes": 642,
+      "path": "paper/generated/table_experiment_a.tex",
+      "sha256": "0b66368ef0a94f7ae673658bbb891ce52653d9c5017f2dd61c845224159dd0e4"
+    },
+    {
+      "bytes": 822,
+      "path": "paper/generated/table_experiment_a_matrix.tex",
+      "sha256": "24ac1b518a2c0f12d08b444dcb82b174d5a1a7a9bf634734b2e5f9740623f7f1"
+    },
+    {
+      "bytes": 867,
+      "path": "paper/generated/table_full946.tex",
+      "sha256": "04df802a921f503fc94e0a0e4566840d8c7b6c7ee8b7f460f28a9439259ee985"
+    },
+    {
+      "bytes": 574,
+      "path": "paper/generated/table_full946_bootstrap.tex",
+      "sha256": "515aecae7d0219f8485158e45eb2d76fcdffacd65f67ee02de2f28e07e731bb8"
+    },
+    {
+      "bytes": 592,
+      "path": "paper/generated/table_multiseed.tex",
+      "sha256": "284b91e4f54f539f348fa9c515f7123dc683ba50f01866c3102d7b7fe95d0f15"
+    },
+    {
+      "bytes": 2471,
+      "path": "paper/generated/table_spectrum_reported.tex",
+      "sha256": "f77e011be9140ee1d72c629ac264c275076631d6943fcf84123c35114abc6b3b"
+    },
+    {
+      "bytes": 26973,
+      "path": "paper/iclr2027_conference.bst",
+      "sha256": "2d67552db7ed38ccfccb5957b52f95656e25c249724761d3cf5f7922ad1844c5"
+    },
+    {
+      "bytes": 9025,
+      "path": "paper/iclr2027_conference.sty",
+      "sha256": "797deef41724e93761426ac0cbcca46279a91cc650dd1f0ce76a4f08d2098ea6"
+    },
+    {
+      "bytes": 11347,
+      "path": "paper/main.bbl",
+      "sha256": "e4bfce6d1f064f2dea32c8f0a58d9dbc406ab4d88f24113ff1664a4a933552b9"
+    },
+    {
+      "bytes": 1342,
+      "path": "paper/main.tex",
+      "sha256": "e6b3a3a174a42df572d6d0922bd3340f3d807cd69ae1304d5ab0efdba75bc76e"
+    },
+    {
+      "bytes": 12284,
+      "path": "paper/math_commands.tex",
+      "sha256": "90473c4d0542070db244cea73ef962d6cddc5b2a746757e6a40ddf5fdfb90ba9"
+    },
+    {
+      "bytes": 45154,
+      "path": "paper/natbib.sty",
+      "sha256": "88bc70c0e48461934cab5b2accef06b74a8b3ac45ad03ccd3f2a6b7e0d6d530d"
+    },
+    {
+      "bytes": 10144,
+      "path": "paper/references.bib",
+      "sha256": "e71481cf1309fac0fa5c04fcb092a09fdcfb4ddd764def767f4e9ac5795ffdb4"
+    },
+    {
+      "bytes": 1670,
+      "path": "paper/sections/abstract.tex",
+      "sha256": "efa0d42a65f620c30d77ace04936745bab2e5d25c2fe9009d081ca11b0e4c8f2"
+    },
+    {
+      "bytes": 12886,
+      "path": "paper/sections/appendix.tex",
+      "sha256": "12275aea7bed0b161ac95cf76e140c4e9d241994c5974e2b7fad6b148adc7d94"
+    },
+    {
+      "bytes": 20431,
+      "path": "paper/sections/body.tex",
+      "sha256": "766cb164559854b89a5d0d61e8ce2f042792059d406040511d4d820815f9b17a"
+    },
+    {
+      "bytes": 736,
+      "path": "paper/sections/conclusion.tex",
+      "sha256": "1f66e37a3bb3492606d106379a293bb0572b6daa28ef0e1486db890b67ffe7b6"
+    },
+    {
+      "bytes": 108,
+      "path": "paper/sections/frontmatter.tex",
+      "sha256": "8623bc22a0f4a74249a4fd4c963b38bc86ef6979ef9a4f37f007662f90e523b8"
+    },
+    {
+      "bytes": 5272,
+      "path": "paper/sections/introduction.tex",
+      "sha256": "0d1abc7d67576ba7ca11a93bae1511fced79403a2fab058618ae6f6d998aee8b"
+    },
+    {
+      "bytes": 2861,
+      "path": "paper/sections/related_work.tex",
+      "sha256": "6f2c49f8c11e0d058a5cadc5622d95e9f8cae17960210ade5cbb537a5ac433b8"
+    },
+    {
+      "bytes": 1349,
+      "path": "SOURCE_README.md",
+      "sha256": "601d09838eade85841a7488ab3a902712c269d0a025c00b3979becfee28cd523"
+    }
+  ],
+  "schema": "veloforesight.revision5_4_1.source-package.v1",
+  "status": "PASS"
+}

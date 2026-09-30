@@ -1,0 +1,36 @@
+\section{Introduction}
+\label{sec:intro}
+
+
+Diffusion and flow-based models have become central to high-quality image and video generation. Flow matching and rectified flow generate images and videos by progressively transforming noise along a learned time-dependent velocity field~\citep{lipman2023flow,liu2023rectified}. Many recent generators represent this field using large diffusion transformer (DiT)~\citep{peebles2023dit}. Although these architectures produce high-quality outputs, repeatedly evaluating the network over many sampling steps makes inference computationally expensive. Training-free caching reduces this cost by reusing or predicting intermediate features or model outputs at selected steps, without retraining the underlying model.
+
+
+
+Existing caching methods exploit similarities across sampling steps to replace expensive network evaluations with inexpensive approximations. TaylorSeer and Spectrum forecast intermediate features from their history~\citep{liu2025taylorseer,han2026spectrum}, while FastFlow and VDE estimate the velocity output directly~\citep{bajpai2026fastflow,tan2026vde}. However, longer gaps between exact evaluations can make these estimates less reliable, and errors in the resulting velocity updates affect subsequent sampling states. Our controlled study shows that extrapolating velocity changes from sparse observations can produce excessively large updates. To address this problem, we introduce \method{}, a training-free sampler with a bounded predictor of velocity changes. At a skipped step, our predictor uses velocities from previous model evaluations to estimate a change relative to the latest exact velocity. The proposed change consists of trend and curvature components. We apply structured reliability control to these components, accounting for prediction order, forecast horizon, and relative magnitude. This constrains the extrapolated change before the resulting velocity is passed to the sampler. We refer to these two stages as \emph{proposal construction} and \emph{update admission}.
+
+\method{} combines this predictor with two auxiliary feedback paths. At exact evaluations, residual calibration measures the difference between predicted and actual velocities and uses this information to correct subsequent forecasts. Clean-state consistency uses estimates of the noise-free latent from earlier exact evaluations, together with the current accelerated latent, to construct a state correction which is later scaled by a bounded gain. We allocate a fixed number of exact model evaluations according to how the scheduler's noise level changes during sampling. Figure~\ref{fig:overview} summarizes the method.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig_overview.png}
+  \caption{\textbf{VeloForesight combines velocity-change prediction
+with structured reliability control.}
+A predetermined schedule selects exact model evaluations.
+At skipped steps, the predictor constructs trend and curvature
+proposals from exact velocity observations, controls their
+contributions, and applies auxiliary residual and state feedback
+before passing the resulting velocity to the native sampler.
+Prediction coordinates are specified separately for Wan and
+Hunyuan, while horizon attenuation uses elapsed sampling steps.}
+  \label{fig:overview}
+\end{figure}
+
+We evaluate \method{} on Wan2.1-14B and HunyuanVideo at 13 network evaluations, assessing both fidelity to full-computation references and VBench Quality. A three-seed study further examines the robustness of the fidelity results to different initial noise samples. Controlled experiments on Wan show that the proposed structured reliability control improves fidelity over the tested simpler controls.
+
+
+The contributions of this paper include:
+\begin{itemize}
+  \item We introduce a multi-anchor velocity predictor whose complete scheduler-facing change proposal is controlled before the sampler update. Its structured admission rule uses distinct trend and curvature gains, horizon-dependent curvature attenuation, and relative-norm bounds.
+  \item We develop \method{}, a training-free exact-budget sampler that combines this structured predictor with anchor-revealed residual calibration, realized-state feedback, and prompt-independent noise-progress anchor allocation, while leaving the denoiser and native scheduler unchanged.
+  \item We evaluate the system through paired 946-occurrence comparisons, prompt-clustered three-seed confirmation, and controlled Wan interventions. The results support the NFE13 operating point and the complete structured rule over the tested simpler controls, while exposing metric-dependent auxiliary effects and a mixed Hunyuan NFE9 regime.
+\end{itemize}

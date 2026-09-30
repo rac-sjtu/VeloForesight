@@ -1,0 +1,57 @@
+{
+  "schema": "wan.six_arm.Ev_final.preflight.v1",
+  "host_port": 48935,
+  "created_unix": 1790142280.3378131,
+  "status": "MODEL_TRANSFER_IN_PROGRESS",
+  "source_identity": "clone-source helper migration; not byte-identical original 27838 formula-v2 runner",
+  "files": {
+    "ev_final_runner": {
+      "path": "/root/autodl-tmp/VF_ABLATION_WAN_EV_FINAL_SUPPLEMENT_20260923/code/wan_ev_final_replay.py",
+      "sha256": "d3e6b9e8613ad3202c40744f97208d6053137a60dd989bbb543ebb0a65caa70d",
+      "bytes": 20442
+    },
+    "ev_final_summarizer": {
+      "path": "/root/autodl-tmp/VF_ABLATION_WAN_EV_FINAL_SUPPLEMENT_20260923/code/wan_ev_final_summarize.py",
+      "sha256": "7d4663dfda5c1756855d51856981b1e8f9fac244033ec14e27bf96473518b0b6",
+      "bytes": 9084
+    },
+    "launch_script": {
+      "path": "/root/autodl-tmp/VF_ABLATION_WAN_EV_FINAL_SUPPLEMENT_20260923/code/run_wan_ev_final.sh",
+      "sha256": "41637d92565f4feabc91077f9e986f7f45a5b358d3eda3c6cb896401f13a5a22",
+      "bytes": 1256
+    },
+    "manifest": {
+      "path": "/root/autodl-tmp/VF_ABLATION_WAN_EV_FINAL_SUPPLEMENT_20260923/config/EV_FINAL_MANIFEST.json",
+      "sha256": "2e7550cbded7c43aa051ccceabb9e87d6807e34987b0e22a52e6c23fccee355e",
+      "bytes": 3108
+    },
+    "prompt_file": {
+      "path": "/root/autodl-tmp/HOLDLAST_WAN_20260920/manifests/prompts_32.txt",
+      "sha256": "c6f69aa456e51218e9ab73e2a9a7bfceb637d02e9f190fa8df89b37263ad97b0",
+      "bytes": 1014
+    },
+    "full50_pair_map": {
+      "path": "/root/autodl-tmp/HOLDLAST_WAN_20260920/evaluation32_v5/evaluation32_manifest.json",
+      "sha256": "93e830c47d8af50dbea45a5fd579252dee2173194cfd1da3c18c63f7f4f72921",
+      "bytes": 9679
+    },
+    "donor_pipeline": {
+      "path": "/root/autodl-tmp/HOLDLAST_WAN_20260920/code/holdlast_spectrum/src/pipelines/wan_pipeline.py",
+      "sha256": "08332a26cfa2902fa576b581e9b8a1770f24bf541e3e13960efc392b09a3d571",
+      "bytes": 195877
+    },
+    "donor_forward": {
+      "path": "/root/autodl-tmp/HOLDLAST_WAN_20260920/code/holdlast_spectrum/src/pipelines/wan_forward.py",
+      "sha256": "d66dd0c5f87dbac012493ffd368c4c81e9c0671cadb46ffa6240379f826e60da",
+      "bytes": 50465
+    },
+    "scheduler_coordinate": {
+      "path": "/root/autodl-tmp/HOLDLAST_WAN_20260920/code/holdlast_spectrum/src/pipelines/velocity_schedule.py",
+      "sha256": "8509c86274dd2c3bf2ee745e92ab63fb049fe1d64835a32bfd1ca0e9e8adcf0b",
+      "bytes": 7045
+    }
+  },
+  "old_videos_regenerated": false,
+  "old_27838_observer_receipts_present_on_clone": false,
+  "model_target": "/dev/shm/WAN_DIFFUSERS_EV_FINAL"
+}

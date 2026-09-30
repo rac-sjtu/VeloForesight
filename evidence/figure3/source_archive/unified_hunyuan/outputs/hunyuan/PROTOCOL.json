@@ -1,0 +1,69 @@
+{
+  "schema": "unified_velocity_mechanism_rerun_v1",
+  "status": "PREREGISTERED_BEFORE_SMOKE",
+  "seed": 42,
+  "prompt_occurrence_ids": [0, 1, 2, 3, 4, 5, 6, 7],
+  "native_steps": 50,
+  "actual_anchor_schedule": [0, 1, 2, 3, 4, 6, 8, 11, 15, 20, 26, 33, 41],
+  "actual_nfe": 13,
+  "skipped_observations_per_prompt": 37,
+  "observations_per_donor_backbone": 296,
+  "donors": ["SPECTRUM_CLOSED_LOOP", "VF_CLOSED_LOOP"],
+  "predictors": [
+    "FASTFLOW_EQ_ADAPTATION",
+    "SCOPE_V2_PREDICTOR_ADAPTATION",
+    "VDE_EQUATION_ADAPTATION",
+    "SCCV_FROZEN",
+    "HOLD_LAST",
+    "FULL_FIRST_ORDER",
+    "SHRUNK_FIRST_ORDER",
+    "FULL_QUADRATIC",
+    "SHRUNK_TREND_CONST_CURV",
+    "SHRUNK_TREND_DECAY_CURV",
+    "SCCV_NO_CAP",
+    "SCOPE_ORDER_SHRINK",
+    "VDE_DELTA_SHRINK"
+  ],
+  "sccv": {
+    "coordinate": "integer_native_step",
+    "trend_gain": 0.30,
+    "curvature_gain": 0.35,
+    "curvature_decay": 12.0,
+    "trend_relative_l2_cap": 0.12,
+    "curvature_relative_l2_cap": 0.012,
+    "residual": "OFF",
+    "statecons": "OFF",
+    "cga_b": "OFF"
+  },
+  "scope_order_shrink": {
+    "coordinate": "raw_runtime_scheduler_sigma",
+    "raw_terms_and_hard_gate": "identical_to_SCOPE_V2_PREDICTOR_ADAPTATION",
+    "first_order_gain": 0.30,
+    "second_order_gain": "0.35/(1+tau/12)",
+    "two_official_relative_elementwise_clips": "retained_after_scaling",
+    "gate_decision": "computed_from_unshrunk_official_raw_terms"
+  },
+  "error_quantiles": "absolute_element_error_divided_by_rms_true_velocity",
+  "statistics": {
+    "unit": "prompt",
+    "within_prompt": "mean_over_37_skipped_steps",
+    "across_prompt": "equal_weight",
+    "paired_bootstrap_replicates": 10000,
+    "horizon_bins": ["1-2", "3-5", ">=6"]
+  },
+  "offline_gram_scan": {
+    "gamma_1": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+    "gamma_2": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+    "decay": [4.0, 8.0, 12.0, 16.0, 24.0, "INF"],
+    "selection_unit": "mean_of_prompt_means",
+    "purpose": "diagnostic_only_no_candidate_or_parameter_retuning"
+  },
+  "isolation": {
+    "history": "true_DiT_anchor_outputs_only",
+    "shadow_writeback": false,
+    "extra_predictor_DiT_calls": 0,
+    "all_predictors_share_same_state": true,
+    "no_video_generation": true,
+    "offline_models_only": true
+  }
+}

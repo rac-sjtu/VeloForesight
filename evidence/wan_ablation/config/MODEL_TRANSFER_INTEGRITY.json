@@ -1,0 +1,10 @@
+{
+  "schema": "wan.ev_final.model_transfer_integrity.v1",
+  "status": "PASS",
+  "model_snapshot": "38ec498cb3208fb688890f8cc7e94ede2cbd7f68",
+  "file_count": 41,
+  "total_bytes": 80413684649,
+  "bad": [],
+  "hash_map_sha256": "657a27b76a5e44bdaaf1a0e2bb0b52be668bf8892a33e37e14027ca4f72c7172",
+  "elapsed_sec": 59.2882866859436
+}

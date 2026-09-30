@@ -1,0 +1,93 @@
+{
+  "schema": "figure3-step-coordinate-nfe13-reconstruction.v1",
+  "status": "PASS_WITH_DOCUMENTED_WAN_FIRST_ORDER_ERROR_AND_NORM_RECONSTRUCTION",
+  "native_steps": 50,
+  "logical_nfe": 13,
+  "anchors": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    11,
+    15,
+    20,
+    26,
+    33,
+    41
+  ],
+  "donors": [
+    "SPECTRUM_CLOSED_LOOP",
+    "VF_CLOSED_LOOP"
+  ],
+  "prompt_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "skipped_steps_per_prompt": 37,
+  "selected_step_rows": 2368,
+  "prompt_bucket_rows": 192,
+  "plot_rows": 12,
+  "hash_pair_checks": 1184,
+  "max_structured_E_v_reproduction_error": 0.0,
+  "max_structured_change_cosine_reproduction_error": 0.0,
+  "max_hunyuan_original_E_v_difference": 0.00022017194421348335,
+  "max_hunyuan_original_change_cosine_difference": 1.0104113845610385e-07,
+  "wan_first_order_E_v_gram_reconstruction_validation_on_hunyuan": {
+    "observations": 592,
+    "mean_absolute_difference": 4.913765492010038e-05,
+    "max_absolute_difference": 0.00022017194421348335
+  },
+  "wan_first_order_norm_reconstruction_validation_on_hunyuan": {
+    "observations": 592,
+    "mean_absolute_difference": 0.0002942415581139005,
+    "max_absolute_difference": 0.002299580347247643
+  },
+  "max_archived_horizon_bin_reproduction_difference": 5.551115123125783e-17,
+  "source_files": [
+    {
+      "path": "source_archive/PER_OBSERVATION_RESULTS.csv",
+      "sha256": "99614e51f1654074555291e6e10b5d3a5a272dcc1fb09f7e5528a6db597a47e8"
+    },
+    {
+      "path": "source_archive/HORIZON_BIN_RESULTS.csv",
+      "sha256": "80c33b42cbd03c914ee760684dc6cf513b62bc3100e883b27174b97b089c3805"
+    },
+    {
+      "path": "source_archive/TRACE_METRICS.csv",
+      "sha256": "16a34e248e855f328af4abb74aa506ad4af6cc80b7ddf5a6a70dd7c97ed0de2a"
+    },
+    {
+      "path": "source_archive/unified_hunyuan/outputs/hunyuan/OBSERVATIONS.csv",
+      "sha256": "ee0ae9254e629a7f0e2c849861eab164102d2432a646aab7edfb05a38dcd85f4"
+    },
+    {
+      "path": "source_archive/unified_hunyuan/outputs/hunyuan/PROTOCOL.json",
+      "sha256": "207580eb8c411132fb5d61a339abb4b1069b36275f50d2a5465eb69aaaad8d79"
+    },
+    {
+      "path": "source_archive/runner/unified_predictors.py",
+      "sha256": "cb7c54e096483dd9d98096db7ca96ab22592d83103af55d1715c4ffbcf9d6841"
+    },
+    {
+      "path": "source_archive/runner/unified_worker.py",
+      "sha256": "ac9ad7fb48afad21828f758f263a06567680dc3e78df7c937c7ad2976a080f4b"
+    },
+    {
+      "path": "source_archive/runner/control_worker.py",
+      "sha256": "2dad9911e7a6fa0826b24be634356cfcbd9b9b633910a3dbbd755a6ea1c040a1"
+    },
+    {
+      "path": "source_archive/runner/target_only_worker.py",
+      "sha256": "6512fb81d3830ada0015ac938a315fecde9d1f85e6be84fe38bd40c1b594581c"
+    }
+  ]
+}

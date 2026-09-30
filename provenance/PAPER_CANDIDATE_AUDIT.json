@@ -1,0 +1,463 @@
+{
+  "schema": "veloforesight.local-paper-candidate-audit.v1",
+  "submission_identity": "UNVERIFIED",
+  "old_manifest_status_is_not_submission_proof": true,
+  "current_source": {
+    "root": "C:\\Users\\33732\\Documents\\Codex\\2026-09-19\\ssh-p-22952-root-connect-westd\\VeloForesight\\paper\\candidate_current",
+    "files": [
+      {
+        "path": "figures/fig_horizon_diagnostic.png",
+        "status": "MISMATCH",
+        "bytes": 266158,
+        "sha256": "d8a8a0cee9db74ba8ab6ede82b06973d27d3cc8e4d9d7e92a35ec45a74d8606a"
+      },
+      {
+        "path": "figures/fig_overview.png",
+        "status": "MISMATCH",
+        "bytes": 886083,
+        "sha256": "0a1bfbfdb534302bff6ee17ef3a136a1b6979d9e2e5a2ab63022be56f3a4029f"
+      },
+      {
+        "path": "figures/fig_qualitative.png",
+        "status": "MATCH",
+        "bytes": 1469710,
+        "sha256": "db21c76467cab35238edadf38d1a10b3d72092726a63b0b188c8e69157d65de2"
+      },
+      {
+        "path": "figures/fig_raw7_nfe.png",
+        "status": "MATCH",
+        "bytes": 106137,
+        "sha256": "40d93521ff94d669935a06b4ee20357f7be4248efc403513d856a6e8eee7616c"
+      },
+      {
+        "path": "paper/fancyhdr.sty",
+        "status": "MATCH",
+        "bytes": 20521,
+        "sha256": "b56ec4434b9f4607529a4b23dc68ad8d4b94f1f631c8cddaf7da78140d53a5ea"
+      },
+      {
+        "path": "paper/generated/table_experiment_a.tex",
+        "status": "MISMATCH",
+        "bytes": 630,
+        "sha256": "dd1c367f0499caea044eaf10fdab75c993a1e911efe26cf9cba98a84b1461f23"
+      },
+      {
+        "path": "paper/generated/table_experiment_a_matrix.tex",
+        "status": "MATCH",
+        "bytes": 822,
+        "sha256": "24ac1b518a2c0f12d08b444dcb82b174d5a1a7a9bf634734b2e5f9740623f7f1"
+      },
+      {
+        "path": "paper/generated/table_full946.tex",
+        "status": "MISMATCH",
+        "bytes": 1530,
+        "sha256": "5dc5e22935f8ac4a675def0681c99722263fef7f92ad18ec569d244d12d34293"
+      },
+      {
+        "path": "paper/generated/table_full946_bootstrap.tex",
+        "status": "MATCH",
+        "bytes": 574,
+        "sha256": "515aecae7d0219f8485158e45eb2d76fcdffacd65f67ee02de2f28e07e731bb8"
+      },
+      {
+        "path": "paper/generated/table_multiseed.tex",
+        "status": "MISMATCH",
+        "bytes": 582,
+        "sha256": "fe4242802b0bfe3502e0627ec44023c595b2da0cc11d6e4e7b612112459bd65a"
+      },
+      {
+        "path": "paper/generated/table_spectrum_reported.tex",
+        "status": "MISMATCH",
+        "bytes": 2438,
+        "sha256": "ebf13f4eaa587d7f3cd7e28bfc7fcb7ad0258ccf43cca88b0fddc92e7f738ea4"
+      },
+      {
+        "path": "paper/iclr2027_conference.bst",
+        "status": "MATCH",
+        "bytes": 26973,
+        "sha256": "2d67552db7ed38ccfccb5957b52f95656e25c249724761d3cf5f7922ad1844c5"
+      },
+      {
+        "path": "paper/iclr2027_conference.sty",
+        "status": "MATCH",
+        "bytes": 9025,
+        "sha256": "797deef41724e93761426ac0cbcca46279a91cc650dd1f0ce76a4f08d2098ea6"
+      },
+      {
+        "path": "paper/main.bbl",
+        "status": "MISSING"
+      },
+      {
+        "path": "paper/main.tex",
+        "status": "MISMATCH",
+        "bytes": 943,
+        "sha256": "5bc6f12e79c60b32dc95efa8e46ba89a14a2d229de3203ffb5ea90f43c173d2a"
+      },
+      {
+        "path": "paper/math_commands.tex",
+        "status": "MATCH",
+        "bytes": 12284,
+        "sha256": "90473c4d0542070db244cea73ef962d6cddc5b2a746757e6a40ddf5fdfb90ba9"
+      },
+      {
+        "path": "paper/natbib.sty",
+        "status": "MATCH",
+        "bytes": 45154,
+        "sha256": "88bc70c0e48461934cab5b2accef06b74a8b3ac45ad03ccd3f2a6b7e0d6d530d"
+      },
+      {
+        "path": "paper/references.bib",
+        "status": "MISMATCH",
+        "bytes": 10725,
+        "sha256": "e068901033466a328b3d37f7582cca950e04ee076238eb50c1e29b24b4ef9fc5"
+      },
+      {
+        "path": "paper/sections/abstract.tex",
+        "status": "MISMATCH",
+        "bytes": 937,
+        "sha256": "a447cfcdc3058ac389e09e730391069cfbc24d74f06428d22a9641881a069b5f"
+      },
+      {
+        "path": "paper/sections/appendix.tex",
+        "status": "MISMATCH",
+        "bytes": 49797,
+        "sha256": "111e777b700bc7ed57103e6a50916087110cedae298ab3a1286251b77c6a7bee"
+      },
+      {
+        "path": "paper/sections/body.tex",
+        "status": "MISMATCH",
+        "bytes": 32759,
+        "sha256": "4f186240d01f4942f8672ccb337730075834594b1a72cb274e00aa05331cb746"
+      },
+      {
+        "path": "paper/sections/conclusion.tex",
+        "status": "MISMATCH",
+        "bytes": 1092,
+        "sha256": "c326130f31e9bcf0e95d3bdbb48ee16a4898d3eb294109f2ac8c5d2d4ded39f6"
+      },
+      {
+        "path": "paper/sections/frontmatter.tex",
+        "status": "MATCH",
+        "bytes": 108,
+        "sha256": "8623bc22a0f4a74249a4fd4c963b38bc86ef6979ef9a4f37f007662f90e523b8"
+      },
+      {
+        "path": "paper/sections/introduction.tex",
+        "status": "MISMATCH",
+        "bytes": 4748,
+        "sha256": "ce6f34970502e01046823e620b0e2b789887c24649a1535ffd764167827dcf42"
+      },
+      {
+        "path": "paper/sections/related_work.tex",
+        "status": "MISMATCH",
+        "bytes": 3623,
+        "sha256": "2af426fc0905ce36fe4cec1027792697777d2eda6e3915e0483c1be4f9884ca0"
+      },
+      {
+        "path": "SOURCE_README.md",
+        "status": "MATCH",
+        "bytes": 1349,
+        "sha256": "601d09838eade85841a7488ab3a902712c269d0a025c00b3979becfee28cd523"
+      }
+    ]
+  },
+  "source_zip": {
+    "path": "C:\\Users\\33732\\Documents\\Codex\\2026-09-19\\ssh-p-22952-root-connect-westd\\VeloForesight\\paper\\candidate_source_package\\source.zip",
+    "bytes": 10637542,
+    "sha256": "dbcb963991c5a6e851f539b56ab84aada3505a7e30959bdb99bec4b1892aa5cc",
+    "entries": [
+      {
+        "path": "figures/fig_horizon_diagnostic.png",
+        "status": "MATCH",
+        "bytes": 78901,
+        "sha256": "dccc676c704a8b372b91dbe3486550292c69a34684680cc0dd618774f52a022e"
+      },
+      {
+        "path": "figures/fig_overview.png",
+        "status": "MISMATCH",
+        "bytes": 886083,
+        "sha256": "0a1bfbfdb534302bff6ee17ef3a136a1b6979d9e2e5a2ab63022be56f3a4029f"
+      },
+      {
+        "path": "figures/fig_qualitative.png",
+        "status": "MATCH",
+        "bytes": 1469710,
+        "sha256": "db21c76467cab35238edadf38d1a10b3d72092726a63b0b188c8e69157d65de2"
+      },
+      {
+        "path": "figures/fig_raw7_nfe.png",
+        "status": "MATCH",
+        "bytes": 106137,
+        "sha256": "40d93521ff94d669935a06b4ee20357f7be4248efc403513d856a6e8eee7616c"
+      },
+      {
+        "path": "paper/fancyhdr.sty",
+        "status": "MATCH",
+        "bytes": 20521,
+        "sha256": "b56ec4434b9f4607529a4b23dc68ad8d4b94f1f631c8cddaf7da78140d53a5ea"
+      },
+      {
+        "path": "paper/generated/table_experiment_a.tex",
+        "status": "MISMATCH",
+        "bytes": 630,
+        "sha256": "dd1c367f0499caea044eaf10fdab75c993a1e911efe26cf9cba98a84b1461f23"
+      },
+      {
+        "path": "paper/generated/table_experiment_a_matrix.tex",
+        "status": "MATCH",
+        "bytes": 822,
+        "sha256": "24ac1b518a2c0f12d08b444dcb82b174d5a1a7a9bf634734b2e5f9740623f7f1"
+      },
+      {
+        "path": "paper/generated/table_full946.tex",
+        "status": "MISMATCH",
+        "bytes": 1530,
+        "sha256": "5dc5e22935f8ac4a675def0681c99722263fef7f92ad18ec569d244d12d34293"
+      },
+      {
+        "path": "paper/generated/table_full946_bootstrap.tex",
+        "status": "MATCH",
+        "bytes": 574,
+        "sha256": "515aecae7d0219f8485158e45eb2d76fcdffacd65f67ee02de2f28e07e731bb8"
+      },
+      {
+        "path": "paper/generated/table_multiseed.tex",
+        "status": "MISMATCH",
+        "bytes": 582,
+        "sha256": "fe4242802b0bfe3502e0627ec44023c595b2da0cc11d6e4e7b612112459bd65a"
+      },
+      {
+        "path": "paper/generated/table_spectrum_reported.tex",
+        "status": "MISMATCH",
+        "bytes": 2438,
+        "sha256": "ebf13f4eaa587d7f3cd7e28bfc7fcb7ad0258ccf43cca88b0fddc92e7f738ea4"
+      },
+      {
+        "path": "paper/iclr2027_conference.bst",
+        "status": "MATCH",
+        "bytes": 26973,
+        "sha256": "2d67552db7ed38ccfccb5957b52f95656e25c249724761d3cf5f7922ad1844c5"
+      },
+      {
+        "path": "paper/iclr2027_conference.sty",
+        "status": "MATCH",
+        "bytes": 9025,
+        "sha256": "797deef41724e93761426ac0cbcca46279a91cc650dd1f0ce76a4f08d2098ea6"
+      },
+      {
+        "path": "paper/main.bbl",
+        "status": "MISSING"
+      },
+      {
+        "path": "paper/main.tex",
+        "status": "MISMATCH",
+        "bytes": 943,
+        "sha256": "5bc6f12e79c60b32dc95efa8e46ba89a14a2d229de3203ffb5ea90f43c173d2a"
+      },
+      {
+        "path": "paper/math_commands.tex",
+        "status": "MATCH",
+        "bytes": 12284,
+        "sha256": "90473c4d0542070db244cea73ef962d6cddc5b2a746757e6a40ddf5fdfb90ba9"
+      },
+      {
+        "path": "paper/natbib.sty",
+        "status": "MATCH",
+        "bytes": 45154,
+        "sha256": "88bc70c0e48461934cab5b2accef06b74a8b3ac45ad03ccd3f2a6b7e0d6d530d"
+      },
+      {
+        "path": "paper/references.bib",
+        "status": "MISMATCH",
+        "bytes": 10725,
+        "sha256": "e068901033466a328b3d37f7582cca950e04ee076238eb50c1e29b24b4ef9fc5"
+      },
+      {
+        "path": "paper/sections/abstract.tex",
+        "status": "MISMATCH",
+        "bytes": 937,
+        "sha256": "a447cfcdc3058ac389e09e730391069cfbc24d74f06428d22a9641881a069b5f"
+      },
+      {
+        "path": "paper/sections/appendix.tex",
+        "status": "MISMATCH",
+        "bytes": 37598,
+        "sha256": "b7dfa3e5e901790f824c32a4d220a47c18ed764cc8fdf0a54ca8f12813960f6e"
+      },
+      {
+        "path": "paper/sections/body.tex",
+        "status": "MISMATCH",
+        "bytes": 31375,
+        "sha256": "7c851c91b316927ea6f6e5063ee7120923076a7dcd1490116be85fd413754f23"
+      },
+      {
+        "path": "paper/sections/conclusion.tex",
+        "status": "MISMATCH",
+        "bytes": 1092,
+        "sha256": "c326130f31e9bcf0e95d3bdbb48ee16a4898d3eb294109f2ac8c5d2d4ded39f6"
+      },
+      {
+        "path": "paper/sections/frontmatter.tex",
+        "status": "MATCH",
+        "bytes": 108,
+        "sha256": "8623bc22a0f4a74249a4fd4c963b38bc86ef6979ef9a4f37f007662f90e523b8"
+      },
+      {
+        "path": "paper/sections/introduction.tex",
+        "status": "MISMATCH",
+        "bytes": 4748,
+        "sha256": "ce6f34970502e01046823e620b0e2b789887c24649a1535ffd764167827dcf42"
+      },
+      {
+        "path": "paper/sections/related_work.tex",
+        "status": "MISMATCH",
+        "bytes": 3623,
+        "sha256": "2af426fc0905ce36fe4cec1027792697777d2eda6e3915e0483c1be4f9884ca0"
+      },
+      {
+        "path": "SOURCE_README.md",
+        "status": "MATCH",
+        "bytes": 1349,
+        "sha256": "601d09838eade85841a7488ab3a902712c269d0a025c00b3979becfee28cd523"
+      }
+    ],
+    "integrity": true
+  },
+  "local_pdf_candidates": [
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source (1).pdf",
+      "bytes": 2654955,
+      "sha256": "1d8c402286779935b5f28751fa55847d034ac13442a3406e8d80ef168f2bc42f"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source (10).pdf",
+      "bytes": 9077208,
+      "sha256": "36d1da0c7a791e10d4cd6fd7fdfe21b0f6b436c3fd0c65b2a8f0f2b65d3b05bf"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source (11).pdf",
+      "bytes": 8965081,
+      "sha256": "6c0cae5a813a29bd2ff80b24cbef5668b9122285bd15275fedb78e81e3146fed"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source (2).pdf",
+      "bytes": 2625025,
+      "sha256": "b3c06dfe02413427253496b2604e21da5de657f7d17da1764ab4366fc124a65d"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source (3).pdf",
+      "bytes": 2700593,
+      "sha256": "18ffbe200421a98c40c5f92aad4386437b6154663f10e41277b838f9b97f6faa"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source (4).pdf",
+      "bytes": 2696565,
+      "sha256": "3edc932d4ab21d33978e2ea5c517b8a85d54246b3a8db40062a57001b94aba28"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source (5).pdf",
+      "bytes": 2732921,
+      "sha256": "2f695729748ad29c3eadb075d1d36bec13143e33f4e613452b0d8ec41e52b6a6"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source (6).pdf",
+      "bytes": 2733148,
+      "sha256": "1f49e345b8b16b62037e160e9ebb4847542a59ea912b017ad304a202c2dc7b42"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source (7).pdf",
+      "bytes": 2734223,
+      "sha256": "30900bda4f0585e6d05a60e0acc30ba2fdecbfd86b6128496033aa1effa5c36a"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source (8).pdf",
+      "bytes": 2733782,
+      "sha256": "5ef7ca3244cc7374bfc2f393b7c2719cc9faefc3cb2d33b2388fdac7884a4922"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source (9).pdf",
+      "bytes": 9075116,
+      "sha256": "f0685396b07ac8a76a649ca613d55d3ce395eee2cd92845af34784c2ac2f3046"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source.pdf",
+      "bytes": 2655218,
+      "sha256": "69e13cd25270593db164de7266490024a102f7df76ed525a606b71641213ca47"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_ (1).pdf",
+      "bytes": 9019635,
+      "sha256": "6122ecabb54d1ec52c9d7bce7c572205d544f0260e220927bc60d70baaa946a4"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_ (10).pdf",
+      "bytes": 2699237,
+      "sha256": "b58b14ceb7d2ad343e38a27d9b1224e1548df69b946dbaf865839bbe513876c0"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_ (11).pdf",
+      "bytes": 2699237,
+      "sha256": "b58b14ceb7d2ad343e38a27d9b1224e1548df69b946dbaf865839bbe513876c0"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_ (12).pdf",
+      "bytes": 2699237,
+      "sha256": "b58b14ceb7d2ad343e38a27d9b1224e1548df69b946dbaf865839bbe513876c0"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_ (13).pdf",
+      "bytes": 2698749,
+      "sha256": "e68c3c8046ddd87b4b41366a8e0840a67df4d32b5eacc27067ee553bb8ae9c9a"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_ (14).pdf",
+      "bytes": 2698743,
+      "sha256": "2acf71f0244764eaa87a8beb27919662909c32c03cf77344985aae0f0cc12eac"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_ (2).pdf",
+      "bytes": 8997875,
+      "sha256": "110829eadf435142f4d6d1165b9a5e4f3045c49df960a276d00904b8639c517d"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_ (3).pdf",
+      "bytes": 9000548,
+      "sha256": "24c56268561481df2b5d9d9fb825e4ad1e32fc6fe680dfc06f5073e8254e074a"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_ (4).pdf",
+      "bytes": 8996051,
+      "sha256": "ac87a2c932ea2db1860168e6f1c96d319dd0562a6942963f3ec55b6a67938d0a"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_ (5).pdf",
+      "bytes": 8995256,
+      "sha256": "e4719fe5e5bb97b38740afcdea856b5d39c75573aca25bf496c9297a0b4a87c1"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_ (6).pdf",
+      "bytes": 8995573,
+      "sha256": "2103dfdeb0c314331c19e277d469786728e2b1c76f266cdb472be2be022cc82d"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_ (7).pdf",
+      "bytes": 8999023,
+      "sha256": "d6116eceaee87adfa55b3e0930fbe08dc013d9ca820b1387d091665e1a49f79a"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_ (8).pdf",
+      "bytes": 2689930,
+      "sha256": "b8590ebecdbaff2e9c39b42de057ef0c9f07a6a1a577d443303c7d43d41c2904"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_ (9).pdf",
+      "bytes": 2693398,
+      "sha256": "3dc4835521eb8e81ace16096a8fdddb2fb706ce482823e30650048ff3ae41c24"
+    },
+    {
+      "path": "C:\\Users\\33732\\Downloads\\VeloForesight_ICLR2027_Revision5_4_1_source__4_.pdf",
+      "bytes": 9067676,
+      "sha256": "72224dfe9c11775841f81d65832539e2306220c0e14ccf74ed8ffac365de24cb"
+    }
+  ]
+}

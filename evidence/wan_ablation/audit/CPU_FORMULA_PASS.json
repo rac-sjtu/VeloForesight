@@ -1,0 +1,18 @@
+{
+  "schema": "wan.Ev_final.cpu.unit_audit.v1",
+  "status": "PASS",
+  "created_unix": 1790142480.6089656,
+  "runner_sha256": "18c7464aa01500282de3b48ec64b667a0da063b060ecb2cf40bf7fd4fc227bc4",
+  "formula_values": {
+    "raw": 3.2977776527404785,
+    "uniform": 2.4593331813812256,
+    "horizon": 2.3874664306640625,
+    "order": 2.470221996307373,
+    "structured": 2.3802239894866943,
+    "structured_state": 2.3802239894866943
+  },
+  "first_four_formula_tolerance": 1e-05,
+  "structured_core_equal_final_arm_core": true,
+  "branch_instances_independent": true,
+  "gpu_calls": 0
+}

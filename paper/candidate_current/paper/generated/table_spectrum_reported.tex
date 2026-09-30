@@ -1,0 +1,33 @@
+\begin{tabular}{llrrrrrr}
+\toprule
+Backbone & Reported configuration & Latency (s) & Speedup & PSNR & SSIM & LPIPS & VB Quality \\
+\midrule
+Wan & Full, 50 steps & 486.12 & 1.00$\times$ & -- & -- & -- & 83.15 \\
+Wan & Reduced, 25 steps & 246.30 & 1.97$\times$ & 14.94 & 0.459 & 0.481 & 81.74 \\
+Wan & Reduced, 15 steps & 150.50 & 3.23$\times$ & 13.92 & 0.397 & 0.546 & 80.77 \\
+Wan & FORA, $N{=}4$ & 155.80 & 3.12$\times$ & 14.47 & 0.426 & 0.532 & 80.53 \\
+Wan & ToCa, $N{=}4,R{=}0.9$ & 313.62 & 1.55$\times$ & 16.88 & 0.537 & 0.410 & 82.18 \\
+Wan & TeaCache, $\tau{=}0.2$ & 164.78 & 2.95$\times$ & 19.13 & 0.628 & 0.347 & 82.59 \\
+Wan & TaylorSeer, $N{=}4,O{=}1$ & 161.50 & 3.01$\times$ & 19.46 & 0.660 & 0.299 & 82.74 \\
+Wan & Spectrum, $\zeta{=}0.75$ & 143.03 & 3.40$\times$ & 22.78 & 0.749 & 0.222 & 82.80 \\
+Wan & FORA, $N{=}6$ & 120.92 & 4.02$\times$ & 13.02 & 0.353 & 0.598 & 80.82 \\
+Wan & ToCa, $N{=}6,R{=}0.9$ & 250.57 & 1.94$\times$ & 15.10 & 0.488 & 0.453 & 81.14 \\
+Wan & TeaCache, $\tau{=}0.25$ & 127.59 & 3.81$\times$ & 16.53 & 0.557 & 0.390 & 81.85 \\
+Wan & TaylorSeer, $N{=}6,O{=}1$ & 123.49 & 3.94$\times$ & 17.24 & 0.585 & 0.367 & 81.38 \\
+Wan & Spectrum, $\zeta{=}3.0$ & 104.18 & 4.67$\times$ & 21.24 & 0.694 & 0.265 & 82.21 \\
+\midrule
+Hunyuan & Full, 50 steps & 378.30 & 1.00$\times$ & -- & -- & -- & 84.61 \\
+Hunyuan & Reduced, 25 steps & 193.19 & 1.96$\times$ & 19.64 & 0.673 & 0.376 & 84.78 \\
+Hunyuan & Reduced, 15 steps & 119.58 & 3.16$\times$ & 17.40 & 0.620 & 0.459 & 83.21 \\
+Hunyuan & FORA, $N{=}4$ & 122.42 & 3.09$\times$ & 18.24 & 0.663 & 0.427 & 83.34 \\
+Hunyuan & ToCa, $N{=}4,R{=}0.9$ & 247.25 & 1.53$\times$ & 21.26 & 0.732 & 0.357 & 83.79 \\
+Hunyuan & TeaCache, $\tau{=}0.2$ & 130.44 & 2.90$\times$ & 23.88 & 0.783 & 0.270 & 84.08 \\
+Hunyuan & TaylorSeer, $N{=}4,O{=}1$ & 127.55 & 2.96$\times$ & 24.73 & 0.805 & 0.243 & 84.03 \\
+Hunyuan & Spectrum, $\zeta{=}0.75$ & 112.59 & 3.36$\times$ & 27.77 & 0.842 & 0.209 & 84.11 \\
+Hunyuan & FORA, $N{=}6$ & 95.77 & 3.95$\times$ & 17.29 & 0.594 & 0.475 & 83.35 \\
+Hunyuan & ToCa, $N{=}6,R{=}0.9$ & 199.10 & 1.90$\times$ & 19.48 & 0.656 & 0.438 & 83.62 \\
+Hunyuan & TeaCache, $\tau{=}0.25$ & 102.52 & 3.69$\times$ & 21.42 & 0.725 & 0.334 & 83.68 \\
+Hunyuan & TaylorSeer, $N{=}6,O{=}1$ & 97.83 & 3.86$\times$ & 22.27 & 0.740 & 0.303 & 83.40 \\
+Hunyuan & Spectrum, $\zeta{=}3.0$ & 82.90 & 4.56$\times$ & 25.39 & 0.779 & 0.273 & 83.89 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,14 @@
+{
+  "schema": "wan.ablation.normalized_sigma.formula_v2.table3.readback",
+  "status": "UNVERIFIED_COPY",
+  "provenance": "Values read from the original 27838 TABLE3_METRICS.json before that host disconnected; original file and all observer receipts remain on 27838 and must be rechecked before manuscript use.",
+  "Ev_scope": "same-state pre-residual core proposal, before StateCons/CGA",
+  "rows": [
+    {"arm": "raw", "Ev": 0.5557716285054595, "PSNR": 12.232874354462567, "SSIM": 0.400779089556984, "LPIPS": 0.6058655474219977, "latency_sec": 125.30607080078124, "logical_nfe": 9, "physical_dit_calls": 18, "valid_occurrences": 32},
+    {"arm": "uniform", "Ev": 0.2114189053096286, "PSNR": 21.08324009915929, "SSIM": 0.6888240251552176, "LPIPS": 0.2887036360219627, "latency_sec": 124.5008623046875, "logical_nfe": 9, "physical_dit_calls": 18, "valid_occurrences": 32},
+    {"arm": "horizon", "Ev": 0.16166880567807979, "PSNR": 22.292942179573906, "SSIM": 0.7205573012017542, "LPIPS": 0.2516122131039285, "latency_sec": 124.12338769531252, "logical_nfe": 9, "physical_dit_calls": 18, "valid_occurrences": 32},
+    {"arm": "order", "Ev": 0.23114519213928228, "PSNR": 20.539247858303565, "SSIM": 0.6732395244532345, "LPIPS": 0.31189894399686174, "latency_sec": 125.30580688476563, "logical_nfe": 9, "physical_dit_calls": 18, "valid_occurrences": 32},
+    {"arm": "structured", "Ev": 0.11787654984765118, "PSNR": 24.413386231587253, "SSIM": 0.7724879275961423, "LPIPS": 0.17877489127172733, "latency_sec": 124.41760839843751, "logical_nfe": 9, "physical_dit_calls": 18, "valid_occurrences": 32},
+    {"arm": "structured_state", "Ev": 0.11787654984765118, "PSNR": 24.389846550829617, "SSIM": 0.7767554809005908, "LPIPS": 0.1602676519089275, "latency_sec": 123.98092651367188, "logical_nfe": 9, "physical_dit_calls": 18, "valid_occurrences": 32}
+  ]
+}

@@ -1,0 +1,969 @@
+\section{Method}
+\label{sec:method}
+
+
+\subsection{Sampling formulation}
+\label{sec:sampling-formulation}
+
+Let $x_s$ denote the latent at sampling step $s$, and let
+$v_s=F_\theta(x_s,t_s,c)$ denote the velocity obtained from the pretrained
+model with timestep $t_s$, conditioning $c$, and the configured guidance.
+We write the native sampling update as
+\begin{equation}
+  (x_{s+1},\xi_{s+1})
+  =\Psi_s(x_s,\xi_s,w_s),
+  \qquad s=0,\ldots,S-1,
+  \label{eq:vf-sampler}
+\end{equation}
+where $\xi_s$ contains any internal solver history and $w_s$ is the
+velocity supplied to the solver. This notation includes both single-step
+and multistep solvers.
+
+An anchor set $\mathcal A_B$ specifies $B$ exact evaluation steps.
+At $s\in\mathcal A_B$, we use $w_s=v_s$. Otherwise, we use a predicted
+velocity $w_s=\widehat v_s$. Exact velocities are evaluated at the
+current accelerated latent, rather than taken from a separate reference
+trajectory. Only these exact observations enter the predictor history.
+The native solver still updates its own state at every sampling step.
+
+The budget $B$ counts exact evaluation steps with the configured
+guidance. It need not equal the number of physical transformer calls.
+Appendix~\ref{app:execution} specifies this distinction for each backbone.
+
+\subsection{Velocity-change prediction}
+\label{sec:velocity-proposal}
+
+At a skipped sampling step, we predict the change relative to
+the latest exact velocity using recent velocity observations.
+Let $a_0<a_1<a_2<s$ be the three most recent exact evaluation
+steps, with velocities $\nu_i=v_{a_i}$.
+
+Let $\zeta_s$ denote an increasing coordinate along the sampling
+trajectory, such as the sampling-step index or normalized noise
+progress. We distinguish the extrapolation distance in this
+coordinate from the number of elapsed sampling steps:
+\begin{equation}
+  d_s=\max(\zeta_s-\zeta_{a_2},0),
+  \qquad
+  \tau_s=s-a_2.
+  \label{eq:vf-native-horizon}
+\end{equation}
+The predictor uses $d_s$ to extrapolate velocity changes,
+whereas the reliability control uses $\tau_s$ to attenuate
+long-horizon corrections.
+
+We estimate the recent trend from consecutive exact observations.
+Define the coordinate intervals and secant slopes as
+\begin{align}
+  g_1&=\max(\zeta_{a_2}-\zeta_{a_1},
+           \varepsilon_{\mathrm{fd}}),
+  &
+  g_0&=\max(\zeta_{a_1}-\zeta_{a_0},
+           \varepsilon_{\mathrm{fd}}),\\
+  m_1&=\frac{\nu_2-\nu_1}{g_1},
+  &
+  m_0&=\frac{\nu_1-\nu_0}{g_0},
+  \label{eq:vf-prediction-slopes}
+\end{align}
+where $\varepsilon_{\mathrm{fd}}$ protects small coordinate
+intervals.
+
+The latest slope gives the trend proposal, while the change
+between successive slopes supplies a curvature correction:
+\begin{equation}
+  T_s=d_s m_1,
+  \qquad
+  C_s=\frac{d_s^2}{2\ell_a}(m_1-m_0).
+  \label{eq:vf-prediction-increments}
+\end{equation}
+Here $\ell_a$ is the interval used to normalize the slope
+difference. The evaluated implementations use either the mean
+of the two observation intervals or the latest interval:
+\begin{equation}
+  \ell_a=
+  \begin{cases}
+    (g_0+g_1)/2,
+      & \text{mean-interval normalization},\\
+    g_1,
+      & \text{latest-interval normalization}.
+  \end{cases}
+  \label{eq:vf-curvature-interval}
+\end{equation}
+The prediction coordinate and normalization convention are fixed
+for each implementation. Their definitions and the settings used
+in each experiment are specified in
+Appendix~\ref{app:vf-backbone-details}.
+
+The resulting velocity proposal is
+\begin{equation}
+  \widetilde v_s=\nu_2+T_s+C_s.
+  \label{eq:vf-proposal}
+\end{equation}
+The trend and curvature terms extrapolate recent changes
+between exact velocities in the chosen trajectory coordinate.
+For a fixed anchor history, their magnitudes scale linearly
+and quadratically with the extrapolation distance, respectively.
+Structured admission regulates these increments before they
+are used in the native solver update.
+
+With one exact observation, the predictor holds its velocity.
+With two observations, it constructs only the trend proposal.
+Curvature is included once three observations are available.
+Predicted velocities are never inserted into the exact-anchor
+history.
+
+\subsection{Structured reliability control}
+\label{sec:structured-control}
+
+Long extrapolation intervals can amplify errors in the estimated
+velocity change. For fixed anchor observations, the trend and curvature
+proposals depend linearly and quadratically on their prediction
+distance, respectively. Applying a shared gain to the trend and curvature increments scales both by the same factor. We instead
+control their magnitudes separately and reduce the curvature gain
+as the native sampling-step horizon increases.
+
+For a positive relative radius $r$, radial limiting has the form
+\begin{equation}
+  \mathcal C_r(\delta;b)=
+  \begin{cases}
+    0, & \|\delta\|_2=0,\\[1mm]
+    \displaystyle
+    \delta\min\!\left(1,\frac{r\|b\|_2}{\|\delta\|_2}\right),
+      & \|\delta\|_2>0.
+  \end{cases}
+  \label{eq:vf-cap}
+\end{equation}
+Here $\delta$ is the proposed velocity increment and $b$ is the
+reference velocity.
+The operator rescales $\delta$ only when its norm exceeds
+$r\|b\|_2$.
+For the core predictor, the norm is computed over the entire
+velocity tensor.
+Numerical safeguards omitted from this expression are detailed
+in Appendix~\ref{app:vf-feedback}, together with the norm
+reductions used in the feedback modules.
+
+The two increments are controlled sequentially:
+\begin{align}
+  \delta_s^T
+    &=\mathcal C_{r_T}(\alpha_T T_s;\nu_2),
+  &
+  v_s^T&=\nu_2+\delta_s^T,\\
+  \delta_s^C
+    &=\mathcal C_{r_C}\!\left(
+      \frac{\alpha_C}{1+\tau_s/H_C}C_s;v_s^T
+    \right),
+  &
+  v_s^{\mathrm{core}}&=v_s^T+\delta_s^C.
+  \label{eq:vf-control}
+\end{align}
+The gains $\alpha_T$ and $\alpha_C$ determine the contributions of
+the two orders. The horizon scale $H_C$ controls the attenuation
+of the curvature gain, while $r_T$ and $r_C$ bound the increments
+relative to the velocities they modify. In particular, the curvature
+cap uses $v_s^T$, which already includes the bounded trend. The admission rule combines order-specific gains, horizon
+attenuation, and relative-norm bounds to regulate the two
+increments without additional model evaluations.
+
+Equations~\ref{eq:vf-proposal} and~\ref{eq:vf-control}
+define proposal construction and update admission, respectively.
+Hyperparameter values are provided in
+Appendix~\ref{app:vf-parameters}.
+
+\subsection{Practical extensions}
+\label{sec:vf-extensions}
+
+\paragraph{Residual calibration.}
+An exact evaluation reveals the error of a forecast constructed
+from earlier observations. At an exact step $a$, we reconstruct
+$v_a^{\mathrm{core},-}$ from the old anchor history, before inserting
+the new velocity. This prediction includes the structured control
+but excludes residual and state feedback. Its residual is
+$e_a=v_a-v_a^{\mathrm{core},-}$.
+
+We maintain an exponentially weighted average of capped residuals,
+$\bar e_a$, together with an alignment weight $\rho_a$.
+A new residual is incorporated into the average when its cosine
+similarity with the previous average is at least a prescribed
+threshold. The alignment weight summarizes this directional
+agreement and scales the residual correction at subsequent
+skipped steps. At a skipped step $s$, let $a$ denote the most recent exact
+evaluation step. The residual-corrected velocity is
+\begin{equation}
+  v_s^{\mathrm{base}}
+  =v_s^{\mathrm{core}}+
+  \mathcal C_{r_R}\!\left(
+    \frac{\alpha_R\rho_a}{1+(s-a)/H_R}\bar e_a;
+    v_s^{\mathrm{core}}
+  \right).
+  \label{eq:vf-residual-main}
+\end{equation}
+Only exact evaluations update these statistics. At the first valid
+residual update, we initialize
+\[
+\bar e_a=\widetilde e_a,\qquad
+\rho_a=\rho_{\mathrm{init}},
+\]
+where $\rho_{\mathrm{init}}$ is a configured scalar. No cosine similarity
+is computed against a nonexistent previous residual average. The value
+used in the reported experiments is listed in
+Table~\ref{tab:vf-feedback-params}.
+
+\paragraph{State feedback.}
+Velocity history alone does not contain the current accelerated latent.
+We therefore form a clean-latent record at eligible exact evaluations,
+\begin{equation}
+  \chi_a=x_a-\sigma_a v_a .
+  \label{eq:vf-clean-record}
+\end{equation}
+This follows the flow-velocity convention
+$x_\sigma=(1-\sigma)x_{\mathrm{clean}}+\sigma\epsilon$ and
+$v=\epsilon-x_{\mathrm{clean}}$. Since the model velocity is learned,
+$\chi_a$ is an estimate rather than an observed clean latent.
+
+At a skipped step, we use the two most recent clean-latent records
+$(\sigma_0,\chi_0)$ and $(\sigma_1,\chi_1)$, ordered by evaluation time,
+to construct
+\begin{equation}
+  \widehat{\chi}_s =
+  \begin{cases}
+  \displaystyle
+  \chi_1+
+  \frac{\sigma_s-\sigma_1}{\sigma_1-\sigma_0}
+  (\chi_1-\chi_0),
+  & |\sigma_1-\sigma_0|>\varepsilon_{\Delta\sigma},\\[6pt]
+  \chi_1,
+  & |\sigma_1-\sigma_0|\leq\varepsilon_{\Delta\sigma}.
+  \end{cases}
+  \label{eq:vf-clean-extrapolation-main}
+\end{equation}
+With one available record, we hold that record; with no record, the
+state-feedback branch is bypassed. The branch is also bypassed when
+$\sigma_s\leq\varepsilon_{\sigma,b}$, where $b$ denotes the backbone.
+The state-derived velocity is
+\begin{equation}
+  v_s^{\mathrm{state}}
+  =
+  \frac{x_s-\widehat{\chi}_s}
+       {\max(\sigma_s,\varepsilon_{\sigma,b})}.
+  \label{eq:vf-state-main}
+\end{equation}
+
+We do not add this correction directly. First, we form and cap the
+proposed state correction:
+\begin{align}
+  \lambda_s
+  &=\alpha_X\,\operatorname{clip}(1-\sigma_s,0,1),\\
+  \Delta_s^{\mathrm{prop}}
+  &=\lambda_s
+    \left(v_s^{\mathrm{state}}-v_s^{\mathrm{base}}\right),\\
+  \Delta_s^{\mathrm{cap}}
+  &=\mathcal C_{r_X}^{(b)}
+    \left(\Delta_s^{\mathrm{prop}};v_s^{\mathrm{base}}\right).
+  \label{eq:vf-state-precap-main}
+\end{align}
+Here $\mathcal C_{r_X}^{(b)}$ is the radial cap in Eq.~(8), using the
+backbone-specific norm reduction described in Appendix~\ref{app:vf-feedback}.
+
+We then apply corrected gain adaptation (CGA). For a batch of $N$
+samples, define
+\begin{equation}
+  n_b=\frac{1}{N}\sum_{j=1}^{N}
+  \max\!\left(\|v_{s,j}^{\mathrm{base}}\|_2,\varepsilon_{\mathrm{CGA}}\right),
+  \qquad
+  n_\Delta=\frac{1}{N}\sum_{j=1}^{N}
+  \|\Delta_{s,j}^{\mathrm{cap}}\|_2,
+\end{equation}
+\begin{equation}
+  \eta_s=\frac{n_\Delta}{n_b},
+  \qquad
+  q_s=\operatorname{clip}\!\left(\frac{\eta_s}{r_X},0,1\right).
+  \label{eq:vf-cga-stat-main}
+\end{equation}
+Let $a_s^{-}$ be the latest exact anchor and let $a_s^{+}$ be the next
+exact anchor when it exists. The phase variable is
+\begin{equation}
+  \phi_s=
+  \begin{cases}
+  \displaystyle
+  \frac{s-a_s^{-}}{a_s^{+}-a_s^{-}},
+  & a_s^{+}\text{ exists},\\[6pt]
+  \displaystyle
+  \min\!\left(\frac{s-a_s^{-}}{H_{\mathrm{tail}}},1\right),
+  & \text{otherwise}.
+  \end{cases}
+\end{equation}
+The adaptive gain and final state correction are
+\begin{align}
+  \gamma_s
+  &=\operatorname{clip}\!\left(
+      1+g_{+}(1-q_s)-g_{-}\phi_s q_s,
+      \gamma_{\min},\gamma_{\max}
+    \right),\\
+  \Delta_s'
+  &=\gamma_s\Delta_s^{\mathrm{cap}},\\
+  \eta_s'
+  &=\frac{1}{N}\sum_{j=1}^{N}
+    \frac{\|\Delta_{s,j}'\|_2}{n_b},\\
+  \Delta_s^{\mathrm{final}}
+  &=
+  \Delta_s'
+  \min\!\left(1,\frac{r_F}
+  {\max(\eta_s',\varepsilon_{\mathrm{CGA}})}\right),\\
+  \widehat v_s
+  &=v_s^{\mathrm{base}}+\Delta_s^{\mathrm{final}}.
+  \label{eq:vf-state-final-main}
+\end{align}
+The CGA statistics use batch-mean norms, so the gain and final correction
+scale are shared across samples in a batch. Consequently, the current
+implementation is deterministic for a fixed batch but is not invariant
+to batch size or batch composition. All state-feedback parameters and numerical safeguards
+are listed in Tables~\ref{tab:vf-state-parameters}
+and~\ref{tab:vf-numerical-settings}.
+
+\paragraph{Evaluation-step allocation.}
+We use a noise-progress-based allocation strategy to select
+$B$ exact evaluation steps before sampling.
+After reserving the initial consecutive anchors, we map
+evenly spaced midpoint targets in logarithmic cumulative
+noise progress to sampling steps.
+The resulting anchor set is prompt independent and remains
+unchanged during generation.
+Appendix~\ref{app:vf-schedules} provides the allocation
+procedure and the schedules used in the experiments.
+
+\paragraph{Computational cost.}
+Let $D$ denote the number of elements in a velocity tensor.
+The method stores a fixed number of previously computed exact
+velocities and clean-state latent estimates, together with a
+running average of prediction residuals.
+Prediction and feedback use elementwise arithmetic and norm
+reductions, requiring $O(D)$ operations per sampling step and
+$O(D)$ additional memory.
+At skipped steps, the predicted velocity is passed to the
+native sampler without evaluating the denoiser.
+
+\section{Experiments}
+\label{sec:protocol}
+\label{sec:results}
+
+We evaluate \method{} on image and video generation and study
+the effects of its prediction and feedback components.
+Our primary comparisons use locally reproduced Spectrum
+results~\citep{han2026spectrum}.
+For additional context, we include previously reported baselines
+in separate groups within the main tables.
+These groups retain their original evaluation protocols and
+timing references.
+
+
+% Required packages:
+% \usepackage{booktabs,graphicx,float}
+% \usepackage[table]{xcolor}
+
+% Required packages:
+% \usepackage{booktabs,graphicx,float}
+% \usepackage[table]{xcolor}
+
+\begin{table}[H]
+\centering
+\caption{
+\textbf{Image-generation results on DrawBench200.}
+Baseline results are reported by Spectrum~\citep{han2026spectrum}.
+VeloForesight results use our evaluation protocol.
+VeloForesight CLIP scores are displayed as
+$100\times$ cosine similarity.
+}
+\label{tab:image_main}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}l*{14}{r}@{}}
+\toprule
+
+& \multicolumn{7}{c}{\textbf{FLUX.1-dev}}
+& \multicolumn{7}{c}{\textbf{SD3.5 Large}} \\
+\cmidrule(lr){2-8}
+\cmidrule(l){9-15}
+
+& \multicolumn{2}{c}{Acceleration}
+& \multicolumn{3}{c}{Quality}
+& \shortstack{Image\\Reward$\uparrow$}
+& CLIP$\uparrow$
+& \multicolumn{2}{c}{Acceleration}
+& \multicolumn{3}{c}{Quality}
+& \shortstack{Image\\Reward$\uparrow$}
+& CLIP$\uparrow$ \\
+\cmidrule(lr){2-3}
+\cmidrule(lr){4-6}
+\cmidrule(lr){9-10}
+\cmidrule(lr){11-13}
+
+Method
+& Latency (s)$\downarrow$ & Speedup$\uparrow$
+& PSNR$\uparrow$ & SSIM$\uparrow$ & LPIPS$\downarrow$
+& &
+& Latency (s)$\downarrow$ & Speedup$\uparrow$
+& PSNR$\uparrow$ & SSIM$\uparrow$ & LPIPS$\downarrow$
+& & \\
+\midrule
+
+50 steps
+& 26.03 & $1.00\times$
+& -- & -- & -- & 1.00 & 27.49
+& 25.05 & $1.00\times$
+& -- & -- & -- & 1.05 & 28.66 \\
+\midrule
+
+FORA ($\mathcal N=4$)
+& 8.40 & $3.19\times$
+& 15.15 & 0.651 & 0.454 & 0.97 & 27.55
+& 8.63 & $2.90\times$
+& 9.54 & 0.437 & 0.606 & 0.27 & 27.03 \\
+
+ToCa ($\mathcal N=4,\mathcal R=0.9$)
+& 16.93 & $1.58\times$
+& 17.18 & 0.724 & 0.362 & 1.03 & 27.63
+& 17.27 & $1.45\times$
+& 10.55 & 0.483 & 0.557 & 0.51 & 27.19 \\
+
+TeaCache ($\delta=0.4$)
+& 10.66 & $2.44\times$
+& 18.70 & 0.762 & 0.311 & 1.03 & 27.68
+& 10.75 & $2.33\times$
+& 11.89 & 0.527 & 0.512 & 0.78 & 27.46 \\
+
+TaylorSeer ($\mathcal N=4,\mathcal O=1$)
+& 8.55 & $3.13\times$
+& 22.31 & 0.841 & 0.215 & 0.99 & 27.60
+& 8.75 & $2.86\times$
+& 13.13 & 0.605 & 0.428 & 0.82 & 27.91 \\
+
+TaylorSeer ($\mathcal N=4,\mathcal O=2$)
+& 8.59 & $3.03\times$
+& 20.76 & 0.812 & 0.247 & 1.02 & 27.61
+& 8.88 & $2.82\times$
+& 11.12 & 0.513 & 0.529 & 0.44 & 27.24 \\
+
+Spectrum ($\alpha=0.75$)
+& 7.73 & $3.47\times$
+& 24.32 & 0.854 & 0.217 & 0.99 & 27.65
+& 7.82 & $3.21\times$
+& 17.83 & 0.743 & 0.305 & 0.97 & 28.61 \\
+
+\rowcolor{gray!12}
+\textbf{VeloForesight} (NFE14)
+& 4.62 & $3.44\times$
+& 25.85 & 0.874 & 0.119 & 0.97 & 27.41
+& 4.05 & $3.49\times$
+& 17.83 & 0.754 & 0.246 & 0.99 & 28.39 \\
+\midrule
+
+FORA ($\mathcal N=6$)
+& 6.49 & $4.13\times$
+& 14.33 & 0.613 & 0.505 & 0.85 & 27.30
+& 6.73 & $3.72\times$
+& 9.05 & 0.389 & 0.687 & 0.02 & 26.19 \\
+
+ToCa ($\mathcal N=6,\mathcal R=0.9$)
+& 13.38 & $1.95\times$
+& 16.49 & 0.666 & 0.439 & 0.99 & 27.61
+& 13.99 & $1.79\times$
+& 9.53 & 0.446 & 0.611 & 0.17 & 26.33 \\
+
+TeaCache ($\delta=0.8$)
+& 6.75 & $3.85\times$
+& 16.71 & 0.695 & 0.406 & 1.00 & 27.63
+& 7.17 & $3.49\times$
+& 10.04 & 0.472 & 0.589 & 0.39 & 27.08 \\
+
+TaylorSeer ($\mathcal N=6,\mathcal O=1$)
+& 6.48 & $4.14\times$
+& 20.24 & 0.785 & 0.294 & 1.00 & 27.60
+& 6.78 & $3.69\times$
+& 11.18 & 0.505 & 0.535 & 0.32 & 27.27 \\
+
+TaylorSeer ($\mathcal N=6,\mathcal O=2$)
+& 6.52 & $3.99\times$
+& 17.41 & 0.708 & 0.389 & 0.99 & 27.39
+& 6.76 & $3.71\times$
+& 9.36 & 0.429 & 0.636 & 0.10 & 25.90 \\
+
+Spectrum ($\alpha=3.0$)
+& 5.60 & $4.79\times$
+& 22.21 & 0.788 & 0.261 & 1.00 & 27.64
+& 5.81 & $4.32\times$
+& 15.68 & 0.620 & 0.430 & 0.82 & 28.00 \\
+
+\rowcolor{gray!12}
+\textbf{VeloForesight} (NFE10)
+& 3.35 & $4.73\times$
+& 23.00 & 0.808 & 0.199 & 0.98 & 27.56
+& 2.97 & $4.76\times$
+& 14.99 & 0.647 & 0.369 & 0.85 & 27.85 \\
+
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\paragraph{Experimental setup.}
+In this section, we evaluate FLUX.1-dev and SD3.5 Large on the 200 prompts
+of DrawBench.
+Both \method{} and Spectrum use 10 or 14 exact evaluation steps.
+PSNR, SSIM, and LPIPS measure fidelity to the corresponding
+50-step outputs from the same backbone.
+We also report runtime and speedup relative to 50-step sampling.
+Table~\ref{tab:image_main} presents our results alongside
+published operating points for FORA, ToCa, TeaCache,
+TaylorSeer, and Spectrum.
+
+\paragraph{Results.}
+On FLUX.1-dev, \method{} improves PSNR and SSIM at both budgets
+and reduces runtime, reaching $4.74\times$ speedup at
+10 evaluations.
+LPIPS is slightly higher at both operating points.
+On SD3.5 Large, the 10-evaluation configuration improves
+all three fidelity metrics and achieves $4.76\times$ speedup.
+At 14 evaluations, SSIM and LPIPS improve, while PSNR decreases
+slightly, from $17.890$ to $17.827$ dB.
+The image experiments demonstrate that velocity forecasting
+transfers to both backbones, although the fidelity trade-off
+depends on the model and evaluation budget.
+
+
+\subsection{Video generation}
+\label{sec:video-results}
+
+
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Video-generation results on VBench.}}
+\label{tab:video_main}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{\textbf{Wan2.1-14B}}
+& \multicolumn{5}{c}{\textbf{HunyuanVideo}} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+
+& Acceleration
+& \multicolumn{3}{c}{Quality}
+& VBench
+& Acceleration
+& \multicolumn{3}{c}{Quality}
+& VBench \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-5}
+\cmidrule(lr){7-7}\cmidrule(lr){8-10}
+
+Method
+& Speedup$\uparrow$
+& PSNR$\uparrow$ & SSIM$\uparrow$ & LPIPS$\downarrow$
+& Quality$\uparrow$
+& Speedup$\uparrow$
+& PSNR$\uparrow$ & SSIM$\uparrow$ & LPIPS$\downarrow$
+& Quality$\uparrow$ \\
+\midrule
+
+50 steps
+& 1.00$\times$ & -- & -- & -- & 83.15
+& 1.00$\times$ & -- & -- & -- & 84.61 \\
+\midrule
+
+FORA ($\mathcal{N}=4$)
+& 3.12$\times$ & 14.47 & 0.426 & 0.532 & 80.53
+& 3.09$\times$ & 18.24 & 0.663 & 0.427 & 83.34 \\
+
+ToCa ($\mathcal{N}=4,\mathcal{R}=0.9$)
+& 1.55$\times$ & 16.88 & 0.537 & 0.410 & 82.18
+& 1.53$\times$ & 21.26 & 0.732 & 0.357 & 83.79 \\
+
+TeaCache ($\delta=0.2$)
+& 2.95$\times$ & 19.13 & 0.628 & 0.347 & 82.59
+& 2.90$\times$ & 23.88 & 0.783 & 0.270 & 84.08 \\
+
+TaylorSeer ($\mathcal{N}=4,\mathcal{O}=1$)
+& 3.01$\times$ & 19.46 & 0.660 & 0.299 & 82.74
+& 2.96$\times$ & 24.73 & 0.805 & 0.243 & 84.03 \\
+
+\textit{Spectrum} ($\alpha=0.75$)
+& 3.40$\times$ & 22.78 & 0.749 & 0.222 & 82.80
+& 3.36$\times$ & 27.77 & 0.842 & 0.209 & 84.11 \\
+
+\rowcolor{gray!12}
+\textbf{VeloForesight} (NFE13)
+& 3.685$\times$ & 23.853 & 0.7820 & 0.1345 & 82.867
+& 3.603$\times$ & 27.563 & 0.8716 & 0.1116 & 84.050 \\
+\midrule
+
+FORA ($\mathcal{N}=6$)
+& 4.02$\times$ & 13.02 & 0.353 & 0.598 & 80.82
+& 3.95$\times$ & 17.29 & 0.594 & 0.475 & 83.35 \\
+
+ToCa ($\mathcal{N}=6,\mathcal{R}=0.9$)
+& 1.94$\times$ & 15.10 & 0.488 & 0.453 & 81.14
+& 1.90$\times$ & 19.48 & 0.656 & 0.438 & 83.62 \\
+
+TeaCache ($\delta=0.25$)
+& 3.81$\times$ & 16.53 & 0.557 & 0.390 & 81.85
+& 3.69$\times$ & 21.42 & 0.725 & 0.334 & 83.68 \\
+
+TaylorSeer ($\mathcal{N}=6,\mathcal{O}=1$)
+& 3.94$\times$ & 17.24 & 0.585 & 0.367 & 81.38
+& 3.86$\times$ & 22.27 & 0.740 & 0.303 & 83.40 \\
+
+\textit{Spectrum} ($\alpha=3.0$)
+& 4.67$\times$ & 21.24 & 0.694 & 0.265 & 82.21
+& 4.56$\times$ & 25.39 & 0.779 & 0.273 & 83.89 \\
+
+\rowcolor{gray!12}
+\textbf{VeloForesight} (NFE9)
+& 5.178$\times$ & 22.187 & 0.7279 & 0.1903 & 82.437
+& 5.038$\times$ & 25.030 & 0.8215 & 0.1783 & 83.528 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig_qualitative_wan_hunyuan_threeframe}
+  \caption{Qualitative three-frame comparison on HunyuanVideo for the prompt
+  ``A 3D model of a 1800s victorian house.'' All rows use the same video
+  occurrence and the same three temporal positions. The accelerated methods
+  use one fewer exact network evaluation than the 50-step reference. The
+  reported speedups are relative to 50-step sampling.}
+  \label{fig:qualitative_wan_hunyuan_threeframe}
+\end{figure}
+
+\paragraph{Experimental setup.}
+We evaluate \method{} on Wan2.1-14B and HunyuanVideo using
+946 prompt occurrences from VBench~\citep{huang2023vbench},
+with 50-step sampling as the reference.
+We consider two configurations with 9 and 13 exact model
+evaluations and conduct our timing measurements on NVIDIA
+RTX PRO 6000 GPUs.
+Alongside PSNR, SSIM, and LPIPS, we report a VBench-based
+quality score (\%) to assess video quality.
+The baseline results in Table~\ref{tab:video_main} are taken
+from Spectrum~\citep{han2026spectrum} under its original
+evaluation settings.
+
+\paragraph{Results.}
+Table~\ref{tab:video_main} presents the video-generation results.
+With only nine exact evaluations, \method{} achieves
+$5.18\times$ speedup on Wan2.1-14B and $5.04\times$ on
+HunyuanVideo.
+Increasing the budget to 13 evaluations improves all three
+fidelity metrics on both backbones, while retaining speedups
+of $3.69\times$ and $3.60\times$, respectively.
+At this setting, PSNR reaches 23.85 dB on Wan2.1-14B and
+27.56 dB on HunyuanVideo, compared with 22.19 dB and
+25.03 dB at nine evaluations.
+These results demonstrate a consistent trade-off between
+sampling efficiency and reference fidelity across the two
+video models.
+
+
+
+
+\subsection{Ablation studies}
+\label{sec:ablation}
+\label{sec:mechanism}
+
+\paragraph{Structured reliability control.}
+We evaluate the control rule in
+Section~\ref{sec:structured-control}
+on 32 Wan prompts at nine exact sampling steps
+(logical NFE9).
+All variants use the normalized scheduler-noise progress
+coordinate and mean-interval curvature normalization
+of the primary Wan experiment.
+Horizon attenuation remains a function of the elapsed
+sampling-step count.
+
+The variants differ in how they control the trend and
+curvature increments before feedback.
+Raw proposal applies neither shrinkage nor norm bounds.
+Uniform shrinkage applies the same gain to both terms,
+while Horizon-only additionally decreases this shared
+gain with the prediction horizon.
+Order-only assigns separate gains to trend and curvature
+but applies neither horizon attenuation nor norm bounds.
+Structured control uses the complete rule in
+Eq.~\ref{eq:vf-control}.
+The final variant additionally enables state feedback
+and gain modulation from
+Section~\ref{sec:vf-extensions}.
+All variants use the same exact evaluation schedule
+and retain the same residual-calibration rule.
+
+We measure prediction accuracy at shared donor latent
+states and with shared exact-anchor histories.
+At each skipped step, an additional model evaluation
+provides the exact guided velocity
+$v_s^\star=F_\theta(x_s,t_s,c)$.
+For each variant, $\widehat v_s$ denotes its final
+scheduler-facing velocity, including residual calibration
+and any enabled state feedback and gain modulation.
+We define
+\begin{equation}
+  E_v(s)=
+  \frac{\|\widehat v_s-v_s^\star\|_2}
+       {\max(\|v_s^\star\|_2,10^{-8})}.
+  \label{eq:ablation-velocity-error}
+\end{equation}
+The diagnostic covers all 41 skipped steps per prompt,
+giving 1,312 shared prompt--step targets.
+Neither the diagnostic evaluations nor the shadow
+predictions update the donor trajectory.
+We average errors over skipped steps within each prompt
+and then equally across the 32 prompts.
+Separately, each variant generates videos along its own
+trajectory, yielding 192 videos in total.
+PSNR, SSIM, and LPIPS are computed against the corresponding
+50-step references.
+Full settings are provided in
+Appendix~\ref{app:experiment-a}.
+
+Table~\ref{tab:mechanism} shows that uniform shrinkage
+substantially improves upon the raw proposal.
+Compared with uniform shrinkage, structured control
+reduces $E_v$ from 0.2116 to 0.1181 and increases
+PSNR from 21.08 to 24.41 dB.
+It also improves all four reported metrics over
+the tested horizon-only and order-only controls.
+Adding state feedback and gain modulation further
+improves SSIM and LPIPS.
+
+\begin{table}[H]
+\centering
+\caption{
+\textbf{Control and feedback study on Wan at NFE9.}
+Results are averaged over 32 prompts.
+All variants use the primary Wan prediction coordinate
+and curvature normalization.
+$E_v$ measures the final velocity error after all enabled
+feedback at shared donor states.
+PSNR, SSIM, and LPIPS measure closed-loop fidelity
+to the 50-step references.
+All rows retain residual calibration.
+The final row additionally enables state feedback
+and gain modulation.
+}
+\label{tab:mechanism}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Variant
+& $E_v\downarrow$
+& PSNR$\uparrow$
+& SSIM$\uparrow$
+& LPIPS$\downarrow$ \\
+\midrule
+Raw proposal
+& 0.5560 & 12.23 & 0.4008 & 0.6059 \\
+Uniform shrinkage
+& 0.2116 & 21.08 & 0.6888 & 0.2887 \\
+Horizon-only
+& 0.1618 & 22.29 & 0.7206 & 0.2516 \\
+Order-only
+& 0.2313 & 20.54 & 0.6732 & 0.3119 \\
+\rowcolor{gray!12}
+Structured control
+& \textbf{0.1181} & \textbf{24.41}
+& 0.7725 & 0.1788 \\
+\rowcolor{gray!12}
++ State feedback
+& 0.1262 & 24.39
+& \textbf{0.7768} & \textbf{0.1603} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\paragraph{Controlled predictor swap.}
+We next isolate the effect of the velocity proposal on Wan2.1-14B.
+For each of 200 paired videos at NFE = 10, \method{} and
+Hold-last use the same exact anchor schedule, scheduler, controller,
+prompts, seeds, and Full50 reference. Residual calibration, state
+feedback, gain modulation, and relative-norm bounds are kept unchanged.
+The two runs differ only in the velocity proposal. \method{} uses the
+structured trend--curvature proposal. Hold-last is a zero-order velocity
+predictor: it reuses the most recent exact guided velocity at every
+skipped step, while omitting the trend--curvature extrapolation. Hold-last obtains a higher PSNR than \method{}
+(22.959968 versus 22.400957, a difference of 0.559010 dB).
+The paired bootstrap analysis supports this PSNR difference.
+In contrast, \method{} obtains a lower LPIPS
+(0.174781 versus 0.190372), and the paired bootstrap analysis
+also supports this LPIPS advantage. The SSIM values are close
+(0.756832 versus 0.758340), with no clear difference in the
+paired analysis.
+
+The official
+VBench Quality score is slightly higher for \method{} than for Hold-last
+(80.860 versus 80.634). The official VBench Quality score uses the seven canonical quality
+dimensions. 
+
+The same-state diagnostic provides a separate view of the proposal. On Wan,
+the cosine similarity between the predicted and target velocity changes
+remains negative over the tested horizons, and Hold-last also achieves a lower same-state relative velocity error
+than the structured proposal (0.12194 versus 0.13392 for the
+VeloForesight donor).
+
+This diagnostic uses the common step-coordinate observer kernel, whereas
+the primary Wan pipeline uses normalized scheduler-noise progress. It
+measures proposal alignment at a fixed donor state and therefore does not
+by itself determine the quality of the final closed-loop trajectory. These results indicate that the trend and curvature terms should be
+interpreted as scheduler-coordinate proposals rather than exact
+instantaneous derivatives.
+
+The predictor swap therefore reveals a fidelity trade-off rather than a
+uniform ranking. Hold-last is closer to the Full50 reference in PSNR,
+whereas \method{} produces lower LPIPS and a slightly higher VBench Quality
+score under the same evaluation budget. This experiment isolates the effect
+of the velocity proposal under a fixed admission controller. It does not
+establish that higher-order extrapolation is universally superior to
+zeroth-order holding. The main comparison with Spectrum should therefore be
+interpreted as an evaluation of the complete proposal-and-admission pipeline
+at its specified operating points.
+
+\begin{table}[H]
+\centering
+\caption{
+\textbf{Controlled predictor swap on Wan2.1-14B.}
+Both predictors use the same exact anchor schedule, controller, scheduler,
+seeds, prompts, and Full50 references and only the velocity proposal is
+replaced. Hold-last reuses the most recent exact velocity at each skipped
+step, without trend or curvature extrapolation. Results are computed over
+200 paired occurrences at logical NFE10 with 20 physical forward calls per occurrence. Because Wan2.1 evaluates the conditional and unconditional branches
+separately for classifier-free guidance (CFG), each exact logical
+evaluation corresponds to two physical DiT forward calls. Thus, the
+logical NFE10 configuration uses 20 physical DiT forward calls per
+occurrence.
+guidance branches separately, each logical evaluation corresponds to two
+physical model forwards. VBench Quality denotes the reported normalized seven-dimension
+quality aggregate and unavailable auxiliary-information dimensions are omitted.
+}
+\label{tab:holdlast-swap}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Predictor
+& PSNR$\uparrow$
+& SSIM$\uparrow$
+& LPIPS$\downarrow$
+& VBench Quality$\uparrow$
+& Latency$\downarrow$ \\
+\midrule
+\method{}
+& 22.400957
+& 0.756832
+& 0.174781
+& 80.860
+& 136.9886 \\
+Hold-last
+& 22.959968
+& 0.758340
+& 0.190372
+& 80.634
+& 136.9158 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Robustness to initial noise.}
+We further evaluate 32 prompts with seeds 0, 1, and 2
+on both video backbones.
+Results are averaged over seeds within each prompt,
+and 95\% intervals are estimated using 10,000 paired
+prompt-bootstrap replicates.
+The prompt set is shared with the controlled study,
+while the additional seeds test sensitivity to initial noise.
+
+At 13 evaluations, all six intervals favor \method{},
+supporting the fidelity improvements across the tested
+initial-noise realizations.
+At 9 evaluations, SSIM remains favorable on both backbones,
+while the PSNR and LPIPS intervals include zero.
+The robustness study therefore provides stronger support
+for the 13-evaluation operating point.
+
+\begin{table}[H]
+\centering
+\caption{
+\textbf{Robustness across three initial-noise seeds.}
+Differences are \method{} minus locally reproduced Spectrum,
+averaged over 32 prompts after averaging seeds within each prompt.
+Each cell shows the mean difference above its 95\% paired
+prompt-bootstrap confidence interval.
+Bold values indicate intervals entirely on the favorable side of zero.
+}
+\label{tab:multiseed}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+% Mean difference on the first line; confidence interval below.
+\newcommand{\vfCIcell}[2]{%
+  \begin{tabular}[c]{@{}c@{}}%
+    $#1$\\[-1pt]
+    {\fontsize{8}{10}\selectfont $#2$}%
+  \end{tabular}%
+}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+\multicolumn{2}{c}{Exact evaluations (NFE)}
+& \multicolumn{3}{c}{Difference from Spectrum} \\
+\cmidrule(lr){1-2}\cmidrule(l){3-5}
+
+\method{} & Spectrum
+& $\Delta$PSNR$\uparrow$
+& $\Delta$SSIM$\uparrow$
+& $\Delta$LPIPS$\downarrow$ \\
+\midrule
+
+\multicolumn{5}{@{}l}{\textbf{Wan2.1-14B}} \\
+\addlinespace[2pt]
+
+9 & 10
+& \vfCIcell{+0.172}{[-0.175,+0.564]}
+& \vfCIcell{\mathbf{+0.0333}}{[+0.0206,+0.0495]}
+& \vfCIcell{-0.008508}{[-0.018206,+0.000032]} \\
+\addlinespace[3pt]
+
+13 & 14
+& \vfCIcell{\mathbf{+0.898}}{[+0.470,+1.405]}
+& \vfCIcell{\mathbf{+0.0278}}{[+0.0137,+0.0497]}
+& \vfCIcell{\mathbf{-0.0177}}{[-0.0267,-0.0100]} \\
+\midrule
+
+\multicolumn{5}{@{}l}{\textbf{HunyuanVideo}} \\
+\addlinespace[2pt]
+
+9 & 10
+& \vfCIcell{+0.008}{[-0.392,+0.435]}
+& \vfCIcell{\mathbf{+0.0225}}{[+0.0121,+0.0337]}
+& \vfCIcell{+0.0004}{[-0.0075,+0.0085]} \\
+\addlinespace[3pt]
+
+13 & 14
+& \vfCIcell{\mathbf{+0.577}}{[+0.259,+0.894]}
+& \vfCIcell{\mathbf{+0.0241}}{[+0.0158,+0.0335]}
+& \vfCIcell{\mathbf{-0.0132}}{[-0.0204,-0.0065]} \\
+
+\bottomrule
+\end{tabular*}
+\end{table}
+

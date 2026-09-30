@@ -1,0 +1,12 @@
+\begin{tabular}{llrrrr}
+\toprule
+Variant & Intervention & $E_v\downarrow$ & PSNR$\uparrow$ & SSIM$\uparrow$ & LPIPS$\downarrow$ \\
+\midrule
+Raw proposal & T,C; no admission & 0.7260 & 12.386 & 0.4283 & 0.5587 \\
+Uniform shrinkage & shared fixed gain & 0.2758 & 19.360 & 0.6679 & 0.3007 \\
+Horizon-only & horizon; no order split & 0.2107 & 20.668 & 0.7008 & 0.2686 \\
+Order-only & order; no horizon decay & 0.3021 & 18.810 & 0.6508 & 0.3182 \\
+Fully structured & order+horizon+caps & 0.1462 & 22.249 & 0.7351 & 0.2191 \\
++ Auxiliary feedback & structured+state/gain & 0.1536 & 22.173 & 0.7381 & 0.2036 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,1043 @@
+{
+  "schema": "wan.six_arm.Ev_final.same_state.v1",
+  "occurrence_id": 16,
+  "prompt": "In a still frame, parking lot",
+  "seed": 42,
+  "anchors": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    15,
+    27,
+    42
+  ],
+  "target_steps": [
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "target_count": 41,
+  "rows": [
+    {
+      "step": 5,
+      "scheduler_timestep": 963.0,
+      "sigma_coordinate": 0.03792381294045353,
+      "is_anchor": false,
+      "exact_target_sha256": "5352ab6c5a8caa24d07e086641f1b3f6433e95c106091fc4e704ab714c5e6656",
+      "Ev_core_replay": {
+        "raw": 0.24016617238521576,
+        "uniform": 0.15732868015766144,
+        "horizon": 0.15596888959407806,
+        "order": 0.1590261608362198,
+        "structured": 0.15237000584602356,
+        "structured_state": 0.15237000584602356
+      },
+      "Ev_final": {
+        "raw": 0.24032849073410034,
+        "uniform": 0.15717875957489014,
+        "horizon": 0.15581707656383514,
+        "order": 0.15887658298015594,
+        "structured": 0.15223446488380432,
+        "structured_state": 0.15234431624412537
+      }
+    },
+    {
+      "step": 6,
+      "scheduler_timestep": 956.0,
+      "sigma_coordinate": 0.0461678505052104,
+      "is_anchor": false,
+      "exact_target_sha256": "1a42e8b6936ba3d5f5c8b3256b4847429229418fd392ea60dc5df7d0dfa12e47",
+      "Ev_core_replay": {
+        "raw": 0.6196534037590027,
+        "uniform": 0.2784363627433777,
+        "horizon": 0.26370009779930115,
+        "order": 0.29063281416893005,
+        "structured": 0.2307962328195572,
+        "structured_state": 0.2307962328195572
+      },
+      "Ev_final": {
+        "raw": 0.6197951436042786,
+        "uniform": 0.2782220244407654,
+        "horizon": 0.2634766697883606,
+        "order": 0.2904050648212433,
+        "structured": 0.23075462877750397,
+        "structured_state": 0.23192164301872253
+      }
+    },
+    {
+      "step": 8,
+      "scheduler_timestep": 939.0,
+      "sigma_coordinate": 0.06339400028277307,
+      "is_anchor": false,
+      "exact_target_sha256": "a6b9948bb6f120c0a3775962e9613508b8b99296e5832c5c888bb723d3d77e66",
+      "Ev_core_replay": {
+        "raw": 0.23206232488155365,
+        "uniform": 0.17716370522975922,
+        "horizon": 0.1756943166255951,
+        "order": 0.1778791844844818,
+        "structured": 0.17689503729343414,
+        "structured_state": 0.17689503729343414
+      },
+      "Ev_final": {
+        "raw": 0.23266644775867462,
+        "uniform": 0.17787861824035645,
+        "horizon": 0.17647041380405426,
+        "order": 0.17858338356018066,
+        "structured": 0.17779795825481415,
+        "structured_state": 0.17855426669120789
+      }
+    },
+    {
+      "step": 9,
+      "scheduler_timestep": 931.0,
+      "sigma_coordinate": 0.07239838444380976,
+      "is_anchor": false,
+      "exact_target_sha256": "f73b0141ed5582ee63235522a3facbcf48940290f5899d50fb1a0454e8669f4b",
+      "Ev_core_replay": {
+        "raw": 0.4064686894416809,
+        "uniform": 0.22358965873718262,
+        "horizon": 0.21453000605106354,
+        "order": 0.22839555144309998,
+        "structured": 0.20515216886997223,
+        "structured_state": 0.20515216886997223
+      },
+      "Ev_final": {
+        "raw": 0.4072614312171936,
+        "uniform": 0.22446800768375397,
+        "horizon": 0.2154219150543213,
+        "order": 0.22924332320690155,
+        "structured": 0.20604485273361206,
+        "structured_state": 0.20869271457195282
+      }
+    },
+    {
+      "step": 10,
+      "scheduler_timestep": 922.0,
+      "sigma_coordinate": 0.08167977596096804,
+      "is_anchor": false,
+      "exact_target_sha256": "8eea8be678ffe895bba6b3a74193bc610d28cf5047fc1276e28308fda375f07f",
+      "Ev_core_replay": {
+        "raw": 0.6823051571846008,
+        "uniform": 0.2924550771713257,
+        "horizon": 0.2636357545852661,
+        "order": 0.307209849357605,
+        "structured": 0.22939012944698334,
+        "structured_state": 0.22939012944698334
+      },
+      "Ev_final": {
+        "raw": 0.6832602024078369,
+        "uniform": 0.2934451103210449,
+        "horizon": 0.2646164000034332,
+        "order": 0.3081786334514618,
+        "structured": 0.23024378716945648,
+        "structured_state": 0.23552632331848145
+      }
+    },
+    {
+      "step": 11,
+      "scheduler_timestep": 913.0,
+      "sigma_coordinate": 0.09125108244060896,
+      "is_anchor": false,
+      "exact_target_sha256": "a838786a0ffb6ac4a3676bcc1db7faee46149d991c049cddc9e14099f66fda94",
+      "Ev_core_replay": {
+        "raw": 1.0754729509353638,
+        "uniform": 0.3939213454723358,
+        "horizon": 0.3265577256679535,
+        "order": 0.42585641145706177,
+        "structured": 0.24815529584884644,
+        "structured_state": 0.24815529584884644
+      },
+      "Ev_final": {
+        "raw": 1.0764150619506836,
+        "uniform": 0.3949281573295593,
+        "horizon": 0.3275434970855713,
+        "order": 0.42681366205215454,
+        "structured": 0.248976930975914,
+        "structured_state": 0.2578184902667999
+      }
+    },
+    {
+      "step": 12,
+      "scheduler_timestep": 904.0,
+      "sigma_coordinate": 0.10112609730521646,
+      "is_anchor": false,
+      "exact_target_sha256": "b8302d1e4b7ebeebb01cd6cd522578c33bc1a768f888166ef09bec09928c7dc1",
+      "Ev_core_replay": {
+        "raw": 1.5933938026428223,
+        "uniform": 0.5415868163108826,
+        "horizon": 0.4154912829399109,
+        "order": 0.5968961119651794,
+        "structured": 0.26305317878723145,
+        "structured_state": 0.26305317878723145
+      },
+      "Ev_final": {
+        "raw": 1.5944229364395142,
+        "uniform": 0.5426150560379028,
+        "horizon": 0.41647928953170776,
+        "order": 0.5978783369064331,
+        "structured": 0.26388558745384216,
+        "structured_state": 0.2768656313419342
+      }
+    },
+    {
+      "step": 13,
+      "scheduler_timestep": 894.0,
+      "sigma_coordinate": 0.11131956306597743,
+      "is_anchor": false,
+      "exact_target_sha256": "6b4be0779e09764f5feba9a2c4a805555651a3ecd5844c8aca81b55929665a76",
+      "Ev_core_replay": {
+        "raw": 2.2407455444335938,
+        "uniform": 0.728954553604126,
+        "horizon": 0.5195947885513306,
+        "order": 0.8142606019973755,
+        "structured": 0.2643924355506897,
+        "structured_state": 0.2643924355506897
+      },
+      "Ev_final": {
+        "raw": 2.241610050201416,
+        "uniform": 0.7299004197120667,
+        "horizon": 0.520540177822113,
+        "order": 0.8153010606765747,
+        "structured": 0.26519614458084106,
+        "structured_state": 0.28264692425727844
+      }
+    },
+    {
+      "step": 14,
+      "scheduler_timestep": 884.0,
+      "sigma_coordinate": 0.12184710805020162,
+      "is_anchor": false,
+      "exact_target_sha256": "b2774907e45496a1d1a76ae46169826379ab1ef996857ea6ade186b007eeb13a",
+      "Ev_core_replay": {
+        "raw": 3.0333290100097656,
+        "uniform": 0.9618024826049805,
+        "horizon": 0.641568660736084,
+        "order": 1.0842608213424683,
+        "structured": 0.2693046033382416,
+        "structured_state": 0.2693046033382416
+      },
+      "Ev_final": {
+        "raw": 3.034313440322876,
+        "uniform": 0.9627330899238586,
+        "horizon": 0.6424798369407654,
+        "order": 1.0852901935577393,
+        "structured": 0.2700572609901428,
+        "structured_state": 0.291575163602829
+      }
+    },
+    {
+      "step": 16,
+      "scheduler_timestep": 864.0,
+      "sigma_coordinate": 0.1439722638950155,
+      "is_anchor": false,
+      "exact_target_sha256": "68ebe69b593d54516c869be9046d8f206b5982803a89dc231c181c99d2136f27",
+      "Ev_core_replay": {
+        "raw": 0.06966477632522583,
+        "uniform": 0.059261664748191833,
+        "horizon": 0.059078194200992584,
+        "order": 0.05935868248343468,
+        "structured": 0.05929861217737198,
+        "structured_state": 0.05929861217737198
+      },
+      "Ev_final": {
+        "raw": 0.06978301703929901,
+        "uniform": 0.05939001962542534,
+        "horizon": 0.05919919162988663,
+        "order": 0.05949942395091057,
+        "structured": 0.059344805777072906,
+        "structured_state": 0.059514958411455154
+      }
+    },
+    {
+      "step": 17,
+      "scheduler_timestep": 853.0,
+      "sigma_coordinate": 0.1556068259424428,
+      "is_anchor": false,
+      "exact_target_sha256": "6c8cfe9b19709a8f2d55adc5a976dba74b931ab6ec9a5101261a97320bdbd1e8",
+      "Ev_core_replay": {
+        "raw": 0.13049979507923126,
+        "uniform": 0.08392857015132904,
+        "horizon": 0.08216102421283722,
+        "order": 0.08496849238872528,
+        "structured": 0.08234113454818726,
+        "structured_state": 0.08234113454818726
+      },
+      "Ev_final": {
+        "raw": 0.13042999804019928,
+        "uniform": 0.08386614173650742,
+        "horizon": 0.0821012556552887,
+        "order": 0.08488363027572632,
+        "structured": 0.08220474421977997,
+        "structured_state": 0.08317670226097107
+      }
+    },
+    {
+      "step": 18,
+      "scheduler_timestep": 841.0,
+      "sigma_coordinate": 0.16764943285958872,
+      "is_anchor": false,
+      "exact_target_sha256": "94416a8d5fa3fb42e2771aa8dd8074a92adbcc89a4df7f108d7d60a934d67d55",
+      "Ev_core_replay": {
+        "raw": 0.2193969190120697,
+        "uniform": 0.10726312547922134,
+        "horizon": 0.10048175603151321,
+        "order": 0.11095794290304184,
+        "structured": 0.09530392289161682,
+        "structured_state": 0.09530392289161682
+      },
+      "Ev_final": {
+        "raw": 0.21924705803394318,
+        "uniform": 0.10704265534877777,
+        "horizon": 0.10028159618377686,
+        "order": 0.11073173582553864,
+        "structured": 0.09515780210494995,
+        "structured_state": 0.09747423231601715
+      }
+    },
+    {
+      "step": 19,
+      "scheduler_timestep": 829.0,
+      "sigma_coordinate": 0.18012197695920293,
+      "is_anchor": false,
+      "exact_target_sha256": "0b826cebc16f69b9753e1e183dc50d62f1f8415670c53fae65e8e0389eaa2341",
+      "Ev_core_replay": {
+        "raw": 0.3439667820930481,
+        "uniform": 0.13760541379451752,
+        "horizon": 0.120195671916008,
+        "order": 0.14641545712947845,
+        "structured": 0.10430167615413666,
+        "structured_state": 0.10430167615413666
+      },
+      "Ev_final": {
+        "raw": 0.34379976987838745,
+        "uniform": 0.13727493584156036,
+        "horizon": 0.11985525488853455,
+        "order": 0.14607951045036316,
+        "structured": 0.10411138832569122,
+        "structured_state": 0.10805820673704147
+      }
+    },
+    {
+      "step": 20,
+      "scheduler_timestep": 817.0,
+      "sigma_coordinate": 0.19304780582337971,
+      "is_anchor": false,
+      "exact_target_sha256": "4feb2e6cdda1d37cd754ff68bbeb0f87ca31255b1402875d0699ae20afa892df",
+      "Ev_core_replay": {
+        "raw": 0.5102185010910034,
+        "uniform": 0.1804269254207611,
+        "horizon": 0.14487245678901672,
+        "order": 0.1968129426240921,
+        "structured": 0.11268465220928192,
+        "structured_state": 0.11268465220928192
+      },
+      "Ev_final": {
+        "raw": 0.5100786685943604,
+        "uniform": 0.18007047474384308,
+        "horizon": 0.14451302587985992,
+        "order": 0.19645287096500397,
+        "structured": 0.11251391470432281,
+        "structured_state": 0.11847357451915741
+      }
+    },
+    {
+      "step": 21,
+      "scheduler_timestep": 805.0,
+      "sigma_coordinate": 0.20645216521161944,
+      "is_anchor": false,
+      "exact_target_sha256": "8786016d44309c369332e28a888ee41eae083ba114873d0f5765f5833a803e4e",
+      "Ev_core_replay": {
+        "raw": 0.7226768732070923,
+        "uniform": 0.23961009085178375,
+        "horizon": 0.17726020514965057,
+        "order": 0.26601049304008484,
+        "structured": 0.12204873561859131,
+        "structured_state": 0.12204873561859131
+      },
+      "Ev_final": {
+        "raw": 0.7224279642105103,
+        "uniform": 0.23919130861759186,
+        "horizon": 0.1768486201763153,
+        "order": 0.2655673325061798,
+        "structured": 0.12184847891330719,
+        "structured_state": 0.13017819821834564
+      }
+    },
+    {
+      "step": 22,
+      "scheduler_timestep": 792.0,
+      "sigma_coordinate": 0.22036207251566808,
+      "is_anchor": false,
+      "exact_target_sha256": "514a63e0e3326825c99a1c759270bec0e4842673f172c5c41116c1f3581af109",
+      "Ev_core_replay": {
+        "raw": 0.984778642654419,
+        "uniform": 0.3143104314804077,
+        "horizon": 0.2154487669467926,
+        "order": 0.35311952233314514,
+        "structured": 0.13125452399253845,
+        "structured_state": 0.13125452399253845
+      },
+      "Ev_final": {
+        "raw": 0.9844564199447632,
+        "uniform": 0.3138774037361145,
+        "horizon": 0.21503129601478577,
+        "order": 0.35272347927093506,
+        "structured": 0.1311185210943222,
+        "structured_state": 0.1421373039484024
+      }
+    },
+    {
+      "step": 23,
+      "scheduler_timestep": 778.0,
+      "sigma_coordinate": 0.23480675966757866,
+      "is_anchor": false,
+      "exact_target_sha256": "81c6dbe8ab148a6e55dec442c5deaff11f3b78628a17ab2e90bb5c4c533e69b2",
+      "Ev_core_replay": {
+        "raw": 1.3008103370666504,
+        "uniform": 0.40601783990859985,
+        "horizon": 0.2595875561237335,
+        "order": 0.46000343561172485,
+        "structured": 0.14054198563098907,
+        "structured_state": 0.14054198563098907
+      },
+      "Ev_final": {
+        "raw": 1.3009840250015259,
+        "uniform": 0.40575194358825684,
+        "horizon": 0.2592472434043884,
+        "order": 0.45972245931625366,
+        "structured": 0.14038459956645966,
+        "structured_state": 0.15459038317203522
+      }
+    },
+    {
+      "step": 24,
+      "scheduler_timestep": 764.0,
+      "sigma_coordinate": 0.2498176098671311,
+      "is_anchor": false,
+      "exact_target_sha256": "27043924ca74e011b4c76a457f7055dcbb08dd9087dd43b0aa6644c237b4e554",
+      "Ev_core_replay": {
+        "raw": 1.6777713298797607,
+        "uniform": 0.5162978768348694,
+        "horizon": 0.3098316788673401,
+        "order": 0.5883947610855103,
+        "structured": 0.14980478584766388,
+        "structured_state": 0.14980478584766388
+      },
+      "Ev_final": {
+        "raw": 1.6776618957519531,
+        "uniform": 0.5159443020820618,
+        "horizon": 0.3094414174556732,
+        "order": 0.5879780650138855,
+        "structured": 0.14963845908641815,
+        "structured_state": 0.16707441210746765
+      }
+    },
+    {
+      "step": 25,
+      "scheduler_timestep": 749.0,
+      "sigma_coordinate": 0.2654286637624737,
+      "is_anchor": false,
+      "exact_target_sha256": "acb114c83f8ec1f6a943712d5c63e942ce8db8a17d4d8e1755e8f9b03b6da454",
+      "Ev_core_replay": {
+        "raw": 2.120295286178589,
+        "uniform": 0.6473240256309509,
+        "horizon": 0.3669883906841278,
+        "order": 0.740595281124115,
+        "structured": 0.159480482339859,
+        "structured_state": 0.159480482339859
+      },
+      "Ev_final": {
+        "raw": 2.11983585357666,
+        "uniform": 0.6468715071678162,
+        "horizon": 0.36653944849967957,
+        "order": 0.7401366829872131,
+        "structured": 0.15924161672592163,
+        "structured_state": 0.17993612587451935
+      }
+    },
+    {
+      "step": 26,
+      "scheduler_timestep": 734.0,
+      "sigma_coordinate": 0.2816764929049628,
+      "is_anchor": false,
+      "exact_target_sha256": "aae16ca24607ecbad663e20356410072e8acfc7d431c3f61b877f04ba7a6004b",
+      "Ev_core_replay": {
+        "raw": 2.6392879486083984,
+        "uniform": 0.8014452457427979,
+        "horizon": 0.4308955669403076,
+        "order": 0.9194170832633972,
+        "structured": 0.16885405778884888,
+        "structured_state": 0.16885405778884888
+      },
+      "Ev_final": {
+        "raw": 2.63896107673645,
+        "uniform": 0.8010119199752808,
+        "horizon": 0.4304741322994232,
+        "order": 0.9192864298820496,
+        "structured": 0.1686287522315979,
+        "structured_state": 0.19242316484451294
+      }
+    },
+    {
+      "step": 28,
+      "scheduler_timestep": 701.0,
+      "sigma_coordinate": 0.3162452772802389,
+      "is_anchor": false,
+      "exact_target_sha256": "86a903c3bb6c2c7e25dae155f81ae58a7023812a33e7d232b198b5cf6cbb9574",
+      "Ev_core_replay": {
+        "raw": 0.05278961360454559,
+        "uniform": 0.04982498288154602,
+        "horizon": 0.049747612327337265,
+        "order": 0.04978221654891968,
+        "structured": 0.049776311963796616,
+        "structured_state": 0.049776311963796616
+      },
+      "Ev_final": {
+        "raw": 0.05316909775137901,
+        "uniform": 0.05020568519830704,
+        "horizon": 0.050170205533504486,
+        "order": 0.05022227764129639,
+        "structured": 0.05030865967273712,
+        "structured_state": 0.05044239014387131
+      }
+    },
+    {
+      "step": 29,
+      "scheduler_timestep": 684.0,
+      "sigma_coordinate": 0.33465633266723255,
+      "is_anchor": false,
+      "exact_target_sha256": "6a637fdee114de2a11dd6dbae960d6ee1f440f52ac0c29b477567532eb40bb29",
+      "Ev_core_replay": {
+        "raw": 0.0719996765255928,
+        "uniform": 0.062226925045251846,
+        "horizon": 0.0618576817214489,
+        "order": 0.0623246394097805,
+        "structured": 0.06220925226807594,
+        "structured_state": 0.06220925226807594
+      },
+      "Ev_final": {
+        "raw": 0.07230397313833237,
+        "uniform": 0.0625048279762268,
+        "horizon": 0.06216437369585037,
+        "order": 0.06261609494686127,
+        "structured": 0.06264936178922653,
+        "structured_state": 0.06357019394636154
+      }
+    },
+    {
+      "step": 30,
+      "scheduler_timestep": 666.0,
+      "sigma_coordinate": 0.35388518615332887,
+      "is_anchor": false,
+      "exact_target_sha256": "77bb2867bf5da10437c53b87ba36b803ab73aaf0570238740211228087e399fc",
+      "Ev_core_replay": {
+        "raw": 0.09376440942287445,
+        "uniform": 0.07076365500688553,
+        "horizon": 0.06956951320171356,
+        "order": 0.07119773328304291,
+        "structured": 0.0706399604678154,
+        "structured_state": 0.0706399604678154
+      },
+      "Ev_final": {
+        "raw": 0.09414877742528915,
+        "uniform": 0.07105475664138794,
+        "horizon": 0.06987578421831131,
+        "order": 0.0714675560593605,
+        "structured": 0.07109390199184418,
+        "structured_state": 0.07313443720340729
+      }
+    },
+    {
+      "step": 31,
+      "scheduler_timestep": 647.0,
+      "sigma_coordinate": 0.37398758088168527,
+      "is_anchor": false,
+      "exact_target_sha256": "54393eda0f6f22b7ee641d82996ede8cb380b925bbd5844c9d7d61a18302e0b4",
+      "Ev_core_replay": {
+        "raw": 0.12336722016334534,
+        "uniform": 0.07958342880010605,
+        "horizon": 0.07667922228574753,
+        "order": 0.08066508919000626,
+        "structured": 0.07782310247421265,
+        "structured_state": 0.07782310247421265
+      },
+      "Ev_final": {
+        "raw": 0.12376922369003296,
+        "uniform": 0.0799151360988617,
+        "horizon": 0.07702220231294632,
+        "order": 0.08100222051143646,
+        "structured": 0.07829613238573074,
+        "structured_state": 0.08182977885007858
+      }
+    },
+    {
+      "step": 32,
+      "scheduler_timestep": 627.0,
+      "sigma_coordinate": 0.3950243850744555,
+      "is_anchor": false,
+      "exact_target_sha256": "9ce0112117bbe5df1584a64ba56dc108a4f864329dd97bcb2515a7fcfc5f60bc",
+      "Ev_core_replay": {
+        "raw": 0.16408279538154602,
+        "uniform": 0.09088599681854248,
+        "horizon": 0.08490227162837982,
+        "order": 0.0931808277964592,
+        "structured": 0.08458378911018372,
+        "structured_state": 0.08458378911018372
+      },
+      "Ev_final": {
+        "raw": 0.16450892388820648,
+        "uniform": 0.09126733988523483,
+        "horizon": 0.08526313304901123,
+        "order": 0.09357021749019623,
+        "structured": 0.08502361178398132,
+        "structured_state": 0.09062538295984268
+      }
+    },
+    {
+      "step": 33,
+      "scheduler_timestep": 606.0,
+      "sigma_coordinate": 0.4170624145763321,
+      "is_anchor": false,
+      "exact_target_sha256": "90984fe083b1498be26e4e8fdea8a008bfcd7f6eac9eedbc825d9d77db716042",
+      "Ev_core_replay": {
+        "raw": 0.2158018797636032,
+        "uniform": 0.10332772135734558,
+        "horizon": 0.0922376736998558,
+        "order": 0.1075931116938591,
+        "structured": 0.08947321027517319,
+        "structured_state": 0.08947321027517319
+      },
+      "Ev_final": {
+        "raw": 0.21622513234615326,
+        "uniform": 0.10374603420495987,
+        "horizon": 0.09262314438819885,
+        "order": 0.10802292823791504,
+        "structured": 0.08988766372203827,
+        "structured_state": 0.09804871678352356
+      }
+    },
+    {
+      "step": 34,
+      "scheduler_timestep": 585.0,
+      "sigma_coordinate": 0.4401747492174477,
+      "is_anchor": false,
+      "exact_target_sha256": "3e56f85c813a25c19d0fd6eb39a80a3e6159d70cf921560f1c6398c9a1b8106c",
+      "Ev_core_replay": {
+        "raw": 0.2813590168952942,
+        "uniform": 0.11964789777994156,
+        "horizon": 0.1008790135383606,
+        "order": 0.12678390741348267,
+        "structured": 0.09455722570419312,
+        "structured_state": 0.09455722570419312
+      },
+      "Ev_final": {
+        "raw": 0.28181129693984985,
+        "uniform": 0.12010698020458221,
+        "horizon": 0.1012909859418869,
+        "order": 0.12719005346298218,
+        "structured": 0.09489507228136063,
+        "structured_state": 0.10606877505779266
+      }
+    },
+    {
+      "step": 35,
+      "scheduler_timestep": 562.0,
+      "sigma_coordinate": 0.46444199826497884,
+      "is_anchor": false,
+      "exact_target_sha256": "96800bac3271366efeb468fc3669e98e0de4d7ff3e8c1e6f6d42b2cda85dba8c",
+      "Ev_core_replay": {
+        "raw": 0.36260396242141724,
+        "uniform": 0.14017674326896667,
+        "horizon": 0.11042144149541855,
+        "order": 0.1510397344827652,
+        "structured": 0.09893342107534409,
+        "structured_state": 0.09893342107534409
+      },
+      "Ev_final": {
+        "raw": 0.36304154992103577,
+        "uniform": 0.14065004885196686,
+        "horizon": 0.11084435880184174,
+        "order": 0.15151666104793549,
+        "structured": 0.09929392486810684,
+        "structured_state": 0.1139138787984848
+      }
+    },
+    {
+      "step": 36,
+      "scheduler_timestep": 538.0,
+      "sigma_coordinate": 0.48995293314894806,
+      "is_anchor": false,
+      "exact_target_sha256": "e7138f6e2e1986365a4f7589aede0083b780774269d2cfcd763ad16cac271269",
+      "Ev_core_replay": {
+        "raw": 0.46180805563926697,
+        "uniform": 0.16661804914474487,
+        "horizon": 0.12210169434547424,
+        "order": 0.1822064220905304,
+        "structured": 0.10400492697954178,
+        "structured_state": 0.10400492697954178
+      },
+      "Ev_final": {
+        "raw": 0.46216344833374023,
+        "uniform": 0.1670939326286316,
+        "horizon": 0.12253021448850632,
+        "order": 0.18270015716552734,
+        "structured": 0.10436508804559708,
+        "structured_state": 0.12276002019643784
+      }
+    },
+    {
+      "step": 37,
+      "scheduler_timestep": 512.0,
+      "sigma_coordinate": 0.5168056896412476,
+      "is_anchor": false,
+      "exact_target_sha256": "46d2e6ec0e81e74d01f85500da20512e29b56b4331f7bc85fe86e48cbb2153d3",
+      "Ev_core_replay": {
+        "raw": 0.5815187096595764,
+        "uniform": 0.20003929734230042,
+        "horizon": 0.13653318583965302,
+        "order": 0.2214684933423996,
+        "structured": 0.11023404449224472,
+        "structured_state": 0.11023404449224472
+      },
+      "Ev_final": {
+        "raw": 0.5817736983299255,
+        "uniform": 0.20049434900283813,
+        "horizon": 0.13695572316646576,
+        "order": 0.2218695431947708,
+        "structured": 0.11050784587860107,
+        "structured_state": 0.13249346613883972
+      }
+    },
+    {
+      "step": 38,
+      "scheduler_timestep": 486.0,
+      "sigma_coordinate": 0.5451089383983735,
+      "is_anchor": false,
+      "exact_target_sha256": "c67b275df4d7bfc7638360c7ce7bc5474826a78effed6f213ed3cfc4617d5f05",
+      "Ev_core_replay": {
+        "raw": 0.723849892616272,
+        "uniform": 0.24043114483356476,
+        "horizon": 0.15290111303329468,
+        "order": 0.26875579357147217,
+        "structured": 0.11625105887651443,
+        "structured_state": 0.11625105887651443
+      },
+      "Ev_final": {
+        "raw": 0.7242224216461182,
+        "uniform": 0.24088850617408752,
+        "horizon": 0.15335001051425934,
+        "order": 0.2692137658596039,
+        "structured": 0.11655959486961365,
+        "structured_state": 0.14116480946540833
+      }
+    },
+    {
+      "step": 39,
+      "scheduler_timestep": 458.0,
+      "sigma_coordinate": 0.5749835300485102,
+      "is_anchor": false,
+      "exact_target_sha256": "5dc25d88314f6aa77744759e699de4f1927fd39fc19b311a3648e7b793910ef3",
+      "Ev_core_replay": {
+        "raw": 0.8929622173309326,
+        "uniform": 0.2891559600830078,
+        "horizon": 0.1718936264514923,
+        "order": 0.32578906416893005,
+        "structured": 0.12284187972545624,
+        "structured_state": 0.12284187972545624
+      },
+      "Ev_final": {
+        "raw": 0.8931830525398254,
+        "uniform": 0.28959134221076965,
+        "horizon": 0.17232538759708405,
+        "order": 0.32616984844207764,
+        "structured": 0.12307649105787277,
+        "structured_state": 0.14805497229099274
+      }
+    },
+    {
+      "step": 40,
+      "scheduler_timestep": 428.0,
+      "sigma_coordinate": 0.6065639820971658,
+      "is_anchor": false,
+      "exact_target_sha256": "2b7cbca306f9e09a8d812545b7164dc3fb51ce06cdc2daa2ce37bb4912e97bc8",
+      "Ev_core_replay": {
+        "raw": 1.091757893562317,
+        "uniform": 0.34722110629081726,
+        "horizon": 0.19393469393253326,
+        "order": 0.3934696316719055,
+        "structured": 0.13019149005413055,
+        "structured_state": 0.13019149005413055
+      },
+      "Ev_final": {
+        "raw": 1.0918153524398804,
+        "uniform": 0.3475882112979889,
+        "horizon": 0.19433507323265076,
+        "order": 0.39385390281677246,
+        "structured": 0.13045799732208252,
+        "structured_state": 0.15491706132888794
+      }
+    },
+    {
+      "step": 41,
+      "scheduler_timestep": 396.0,
+      "sigma_coordinate": 0.6400007567400592,
+      "is_anchor": false,
+      "exact_target_sha256": "e468eaf7f991554e0cf6522c0d533f46ef00c3049f9fdc96a97a56aec7be31cd",
+      "Ev_core_replay": {
+        "raw": 1.3246774673461914,
+        "uniform": 0.41570231318473816,
+        "horizon": 0.21902471780776978,
+        "order": 0.4733654856681824,
+        "structured": 0.13806891441345215,
+        "structured_state": 0.13806891441345215
+      },
+      "Ev_final": {
+        "raw": 1.3247812986373901,
+        "uniform": 0.4160860478878021,
+        "horizon": 0.2194376289844513,
+        "order": 0.4737306833267212,
+        "structured": 0.13833869993686676,
+        "structured_state": 0.16221953928470612
+      }
+    },
+    {
+      "step": 43,
+      "scheduler_timestep": 327.0,
+      "sigma_coordinate": 0.7131387660101328,
+      "is_anchor": false,
+      "exact_target_sha256": "4a4a342852a1900c4a51bdb3de36fe0cd83d20467a152b980986ad0bd2560a42",
+      "Ev_core_replay": {
+        "raw": 0.07190213352441788,
+        "uniform": 0.06928030401468277,
+        "horizon": 0.06919928640127182,
+        "order": 0.06922920793294907,
+        "structured": 0.06922532618045807,
+        "structured_state": 0.06922532618045807
+      },
+      "Ev_final": {
+        "raw": 0.07210002094507217,
+        "uniform": 0.06944555789232254,
+        "horizon": 0.06937353312969208,
+        "order": 0.06946050375699997,
+        "structured": 0.06939703226089478,
+        "structured_state": 0.06954839080572128
+      }
+    },
+    {
+      "step": 44,
+      "scheduler_timestep": 290.0,
+      "sigma_coordinate": 0.7532438695167384,
+      "is_anchor": false,
+      "exact_target_sha256": "b0142c464db9a30f6753afb9bda9fd60e365bcb3464d1e79114b8a46085c2561",
+      "Ev_core_replay": {
+        "raw": 0.08686723560094833,
+        "uniform": 0.07983151823282242,
+        "horizon": 0.07954563200473785,
+        "order": 0.07983644306659698,
+        "structured": 0.07975977659225464,
+        "structured_state": 0.07975977659225464
+      },
+      "Ev_final": {
+        "raw": 0.08692561089992523,
+        "uniform": 0.07987683266401291,
+        "horizon": 0.07958955317735672,
+        "order": 0.07994191348552704,
+        "structured": 0.07982928305864334,
+        "structured_state": 0.0849432423710823
+      }
+    },
+    {
+      "step": 45,
+      "scheduler_timestep": 249.0,
+      "sigma_coordinate": 0.7960204204501709,
+      "is_anchor": false,
+      "exact_target_sha256": "b50ef5d75e5aa0100658587a1beb5b978554ee9d23179a24bba326fe4227f0f4",
+      "Ev_core_replay": {
+        "raw": 0.11013815551996231,
+        "uniform": 0.09598089754581451,
+        "horizon": 0.09527800977230072,
+        "order": 0.0961800068616867,
+        "structured": 0.09590668231248856,
+        "structured_state": 0.09590668231248856
+      },
+      "Ev_final": {
+        "raw": 0.11010582000017166,
+        "uniform": 0.09599997103214264,
+        "horizon": 0.09528747200965881,
+        "order": 0.0961923822760582,
+        "structured": 0.09587040543556213,
+        "structured_state": 0.10570885241031647
+      }
+    },
+    {
+      "step": 46,
+      "scheduler_timestep": 206.0,
+      "sigma_coordinate": 0.8417445403504291,
+      "is_anchor": false,
+      "exact_target_sha256": "f81c0db7fc5bfcb2c12abb54f2d07eec1450e314e839b1df8bdc417054a825ef",
+      "Ev_core_replay": {
+        "raw": 0.13879279792308807,
+        "uniform": 0.11440891772508621,
+        "horizon": 0.11304084211587906,
+        "order": 0.11487139016389847,
+        "structured": 0.1141119971871376,
+        "structured_state": 0.1141119971871376
+      },
+      "Ev_final": {
+        "raw": 0.13875527679920197,
+        "uniform": 0.11437497287988663,
+        "horizon": 0.11299683898687363,
+        "order": 0.11481545120477676,
+        "structured": 0.1140071377158165,
+        "structured_state": 0.1281096190214157
+      }
+    },
+    {
+      "step": 47,
+      "scheduler_timestep": 160.0,
+      "sigma_coordinate": 0.8907317379386871,
+      "is_anchor": false,
+      "exact_target_sha256": "82a1ee6198a390a6c86861b14e12991b6d67bc78702165cc1d4427596d613b9d",
+      "Ev_core_replay": {
+        "raw": 0.18081973493099213,
+        "uniform": 0.14298559725284576,
+        "horizon": 0.1406904011964798,
+        "order": 0.14384599030017853,
+        "structured": 0.14131516218185425,
+        "structured_state": 0.14131516218185425
+      },
+      "Ev_final": {
+        "raw": 0.18075798451900482,
+        "uniform": 0.14293882250785828,
+        "horizon": 0.14063438773155212,
+        "order": 0.14377185702323914,
+        "structured": 0.14120732247829437,
+        "structured_state": 0.15472537279129028
+      }
+    },
+    {
+      "step": 48,
+      "scheduler_timestep": 111.0,
+      "sigma_coordinate": 0.9433442566456703,
+      "is_anchor": false,
+      "exact_target_sha256": "65e959c4de6a3d83cfe98139e6a0dea2bdb2ae37d03eccc45c20c011651db6f9",
+      "Ev_core_replay": {
+        "raw": 0.24882151186466217,
+        "uniform": 0.19612565636634827,
+        "horizon": 0.19278095662593842,
+        "order": 0.19744308292865753,
+        "structured": 0.19243183732032776,
+        "structured_state": 0.19243183732032776
+      },
+      "Ev_final": {
+        "raw": 0.2487194985151291,
+        "uniform": 0.19605237245559692,
+        "horizon": 0.19270607829093933,
+        "order": 0.19737398624420166,
+        "structured": 0.19234170019626617,
+        "structured_state": 0.20367470383644104
+      }
+    },
+    {
+      "step": 49,
+      "scheduler_timestep": 57.0,
+      "sigma_coordinate": 1.0,
+      "is_anchor": false,
+      "exact_target_sha256": "5e576689e9c6c761255e23f698f1c98ddc173e01831b0b8a209708c30f61db3f",
+      "Ev_core_replay": {
+        "raw": 0.4038371741771698,
+        "uniform": 0.3464316427707672,
+        "horizon": 0.3428843319416046,
+        "order": 0.34796202182769775,
+        "structured": 0.3418009281158447,
+        "structured_state": 0.3418009281158447
+      },
+      "Ev_final": {
+        "raw": 0.4037272334098816,
+        "uniform": 0.3463730216026306,
+        "horizon": 0.3428261876106262,
+        "order": 0.3478884696960449,
+        "structured": 0.34173065423965454,
+        "structured_state": 0.34830519556999207
+      }
+    }
+  ],
+  "per_arm_mean": {
+    "raw": 0.6959938449648823,
+    "uniform": 0.26043699036647633,
+    "horizon": 0.19336536672057175,
+    "order": 0.28478591062310266,
+    "structured": 0.14045176291611136,
+    "structured_state": 0.15081076914580857
+  },
+  "per_arm_core_replay_mean": {
+    "raw": 0.6957679463595878,
+    "uniform": 0.26022877189807775,
+    "horizon": 0.1931620905312096,
+    "order": 0.2845722413281115,
+    "structured": 0.14023326718952597,
+    "structured_state": 0.14023326718952597
+  },
+  "old_observer_prompt0_step5_core_golden_pass": false,
+  "donor_source": "isolated native-scheduler Full50 trajectory; same prompt and seed",
+  "scheduler_coordinate_mode": "sigma",
+  "donor_initial_latent_sha256": "c5704a08eba8d6aeba469c9cdc8e271cab0830526aa63ef0d850dae6f6ce9b84",
+  "shadow_states_independent": true,
+  "shadow_outputs_written_to_donor": false,
+  "donor_cond_dit_calls": 50,
+  "donor_uncond_dit_calls": 50,
+  "donor_physical_dit_calls": 100,
+  "additional_observer_dit_calls": 0,
+  "shadow_predictor_dit_calls": 0,
+  "elapsed_sec": 660.482748746872,
+  "source_hashes": {
+    "replay_sha256": "18c7464aa01500282de3b48ec64b667a0da063b060ecb2cf40bf7fd4fc227bc4",
+    "pipeline_sha256": "08332a26cfa2902fa576b581e9b8a1770f24bf541e3e13960efc392b09a3d571",
+    "manifest_sha256": "2e7550cbded7c43aa051ccceabb9e87d6807e34987b0e22a52e6c23fccee355e",
+    "prompt_file_sha256": "c6f69aa456e51218e9ab73e2a9a7bfceb637d02e9f190fa8df89b37263ad97b0",
+    "full50_pair_map_sha256": "93e830c47d8af50dbea45a5fd579252dee2173194cfd1da3c18c63f7f4f72921",
+    "observer_port_identity": "six-arm formula migration on cloned pre-ablation Wan pipeline"
+  },
+  "status": "PASS"
+}

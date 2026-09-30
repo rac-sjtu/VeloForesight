@@ -1,0 +1,34 @@
+{
+  "schema": "wan.Ev_final.smoke.freeze.v1",
+  "status": "PASS",
+  "timestamp_unix": 1790143439.364015,
+  "smoke_occurrence": 0,
+  "smoke_receipt_sha256": "5a9ed1afe1fbaa6a8ee288066880ac7fb3fb915fddaad2ff0b8f0522313dffc0",
+  "target_count": 41,
+  "donor_cond_dit_calls": 50,
+  "donor_uncond_dit_calls": 50,
+  "additional_observer_dit_calls": 0,
+  "old_core_golden_pass": true,
+  "scheduler_coordinate": "sigma",
+  "initial_latent_sha256": "c5704a08eba8d6aeba469c9cdc8e271cab0830526aa63ef0d850dae6f6ce9b84",
+  "code_sha256": {
+    "wan_ev_final_replay.py": "18c7464aa01500282de3b48ec64b667a0da063b060ecb2cf40bf7fd4fc227bc4",
+    "wan_ev_final_summarize.py": "7d4663dfda5c1756855d51856981b1e8f9fac244033ec14e27bf96473518b0b6",
+    "wan_ev_final_supervisor.py": "5755be82c4c9cef31410f7aa697dcc6bd3357b1b5c028c8452cefb92cccf8bd6",
+    "run_wan_ev_final.sh": "41637d92565f4feabc91077f9e986f7f45a5b358d3eda3c6cb896401f13a5a22"
+  },
+  "manifest_sha256": "2e7550cbded7c43aa051ccceabb9e87d6807e34987b0e22a52e6c23fccee355e",
+  "model_integrity": {
+    "schema": "wan.ev_final.model_transfer_integrity.v1",
+    "status": "PASS",
+    "model_snapshot": "38ec498cb3208fb688890f8cc7e94ede2cbd7f68",
+    "file_count": 41,
+    "total_bytes": 80413684649,
+    "bad": [],
+    "hash_map_sha256": "657a27b76a5e44bdaaf1a0e2bb0b52be668bf8892a33e37e14027ca4f72c7172",
+    "elapsed_sec": 59.2882866859436
+  },
+  "persistent_disk_free_bytes": 1794633728,
+  "deletion_performed": false,
+  "reason_no_deletion": "checkpoint is active in /dev/shm; receipts and summary are small enough for persistent free space"
+}

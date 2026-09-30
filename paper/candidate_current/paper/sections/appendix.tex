@@ -1,0 +1,1336 @@
+\section{Execution details}
+\label{app:execution}
+
+\paragraph{Exact evaluation counts.}
+Throughout the paper, NFE counts exact sampling steps with the
+configured guidance. Wan evaluates the conditional and unconditional
+branches separately, so an NFE-$B$ run uses $2B$ physical DiT calls.
+Hunyuan uses $B$ transformer calls. Thus the primary NFE9/13 settings
+correspond to 18/26 physical calls on Wan and 9/13 calls on Hunyuan.
+Prediction and feedback do not introduce additional transformer calls.
+Observer calls used in diagnostics are additional experimental
+computations and are excluded only from the deployed sampler's NFE.
+
+\paragraph{Executed schedules and output identity.}
+The primary schedules are listed in
+Appendix~\ref{app:vf-schedules}. Each completed FULL946 arm associates
+946 occurrence indices with seed 42, the prompt manifest, executed
+anchors, evaluation counts, output hashes, and the source/configuration
+identities covered by its execution records. The older NFE10
+nonuniform schedule is not attributed to the formal SPGS allocation.
+
+\paragraph{Causal state.}
+Skipped forecasts do not update the exact-velocity history, residual
+statistics, or exact-anchor clean-latent records. The native solver
+nevertheless updates its latent and internal solver history at every
+sampling step. State feedback receives the raw runtime sigma.
+Its post-final-anchor phase uses the scale $H_{\mathrm{tail}}$
+defined in Table~\ref{tab:vf-state-parameters}; this phase calculation
+does not add an anchor or stop clean-latent extrapolation.
+
+\begin{table}[t]
+\centering
+\caption{Primary-generation configuration. Checkpoint revisions and
+evaluator source identities are retained in the supplement.
+Timing is measured separately from multi-GPU generation.}
+\label{tab:configuration}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+Setting & Wan2.1-14B & HunyuanVideo \\
+\midrule
+Checkpoint
+& Wan2.1-T2V-14B-Diffusers
+& HunyuanVideo community checkpoint \\
+Native scheduler
+& UniPC, flow prediction
+& FlowMatchEulerDiscreteScheduler \\
+Precision & bfloat16 & bfloat16 \\
+Resolution & $832\times480$ & $960\times544$ \\
+Frames / fps & 81 / 16 & 61 / 24 \\
+Guidance scale & 5.0 & 6.0 \\
+Native steps / seed & 50 / 42 & 50 / 42 \\
+Generation hardware
+& $3\times$ RTX PRO 6000
+& $3\times$ RTX PRO 6000 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{DrawBench200 image-generation configuration.}
+The image runs use the original ordered 200-prompt manifest, not the
+video-generation manifest. The frozen image manifest records seed 42 for
+each of its 200 occurrences; this is a checked image setting, not an
+assumption transferred from video. All four locally run arms per
+backbone use the same pinned checkpoint, native Diffusers pipeline,
+initial-latent path, text encoders, VAE, and 50 scheduler updates as
+the corresponding archived Full50 images. Table~\ref{tab:image-configuration}
+records the image-specific settings. The full revision IDs, prompt
+hash, and scheduler-grid hashes are retained in
+\texttt{IMAGE\_BASELINES\_DRAWBENCH200/FREEZE.json} and the per-image
+\texttt{stats.json} files.
+
+\begin{table}[t]
+\centering
+\caption{Pinned DrawBench200 generation protocol. The archived
+Full50, Spectrum, and VeloForesight records and the new TaylorSeer
+and VDE receipts agree on the recorded checkpoint, prompt, seed,
+scheduler, precision, guidance, and output settings. The new arms
+also audit the native latent preparation and scheduler grid directly.}
+\label{tab:image-configuration}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Setting & FLUX.1-dev & SD3.5 Large \\
+\midrule
+Repository
+& \texttt{black-forest-labs/FLUX.1-dev}
+& \texttt{stabilityai/stable-diffusion-3.5-large} \\
+Checkpoint revision
+& \texttt{3de623fc3c33e44ffbe2bad470d0f45bccf2eb21}
+& \texttt{ceddf0a7fdf2064ea28e2213e3b84e4afa170a0f} \\
+Pipeline & \texttt{FluxPipeline} & \texttt{StableDiffusion3Pipeline} \\
+Checkpoint loading
+& local safetensors, bfloat16
+& local safetensors \texttt{fp16} variant, loaded as bfloat16 \\
+Text encoding & CLIP + T5 & two CLIP encoders + T5 \\
+VAE & checkpoint \texttt{AutoencoderKL} & checkpoint \texttt{AutoencoderKL} \\
+Scheduler & FlowMatchEulerDiscreteScheduler & FlowMatchEulerDiscreteScheduler \\
+Scheduler shift / dynamic shifting & $3.0$ / true & $3.0$ / false \\
+Native updates / precision & $50$ / bfloat16 & $50$ / bfloat16 \\
+Guidance scale & $3.5$ & $7.0$ \\
+Guidance execution & native guidance embedding & native classifier-free guidance \\
+Resolution / image count & $1024\times1024$ / $200$ & $1024\times1024$ / $200$ \\
+Seed / latent preparation
+& CPU \texttt{torch.Generator} seeded $42$; native \texttt{prepare\_latents}
+& CPU \texttt{torch.Generator} seeded $42$; native \texttt{prepare\_latents} \\
+Initial-latent shape & $1\times4096\times64$ & $1\times16\times128\times128$ \\
+Output & decoded PIL image, PNG & decoded PIL image, PNG \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+The image-specific method budgets differ from the primary video
+NFE9/13 comparison. The image VeloForesight and adapted VDE arms use
+the verified NFE10/14 lists in Appendix~\ref{app:vf-schedules}; the
+image Spectrum runs also execute 10/14 exact steps, with its archived
+settings $w=0.5$, $\lambda=0.1$, $m=4$, five startup steps, and
+window size 2; its flex-window values are $3.0/0.75$ for NFE10/14.
+The image VeloForesight
+core uses its recorded scheduler-normalized coordinate and frozen
+image configuration; its named trend, curvature, residual, and state
+gains and caps agree with the corresponding primary-video values in
+Tables~\ref{tab:vf-hyperparameters}--\ref{tab:vf-state-parameters}.
+This does not transfer the video backbone interfaces or numerical
+guards to images. TaylorSeer uses $(N,O,W)=(4,1,5)$ or $(6,1,5)$,
+with 16 or 12 full block refreshes and 50 scheduler updates; each
+image resets its feature cache before sampling.
+On FLUX the wrapper still enters the outer transformer 50 times while
+only 16/12 full block computations occur; on adapted SD3.5 the
+physical transformer forward counts are 16/12. The image guidance,
+latent shapes, scheduler grids, and caching locations therefore must
+not be read from the Wan or Hunyuan video configurations. In
+particular, the video Wan count of two separate conditional and
+unconditional DiT calls per exact step is not an image forward-count
+rule: FLUX uses its native guidance embedding, while SD3.5 performs
+its native classifier-free guidance within the pipeline call.
+The adapted VDE arms retain VDE decomposition, coefficient prediction,
+direction reuse, and history updates without the VF predictor or its
+feedback and clipping controls.
+
+\paragraph{Image timing protocol.}
+Table~\ref{tab:image-timing-protocol} separates the archived
+full-200 generation records from the independent matched timing run.
+The archived FLUX and SD3.5 runs came from ports 38012 and 37583;
+the independent TaylorSeer/VDE timing was measured on port 24928.
+All three machines used NVIDIA RTX PRO 6000 Blackwell Server
+Edition GPUs. Each generation worker loaded one pipeline once onto
+one GPU with no CPU offload; concurrent workers processed disjoint
+occurrences. The 24928 matched benchmark loaded a pipeline once per
+backbone, then timed Full50 and the four new arms sequentially, with
+one untimed first image for each arm. A CUDA
+event starts immediately before the pipeline call and ends after
+decoded image return, followed by GPU synchronization. It therefore
+includes text encoding, denoising, and VAE decoding, but excludes
+checkpoint loading, PNG saving, and metric evaluation. The new
+24928 benchmark additionally synchronizes immediately before the
+start event. GPU counts in the table describe concurrent generation
+workers; the independent matched benchmark uses one GPU and runs the
+methods sequentially.
+
+\begin{table}[t]
+\centering
+\caption{Audited image-generation timing sources. ``Archived'' means
+the original full-200 per-image records; ``matched'' means a separate
+single-GPU run over the same first ten prompts in three rounds. All
+timed regions are pipeline-call-to-decoded-image CUDA events, with no
+offload. The Full50 column is a directly measured mean from the
+indicated run, not a value derived from NFE or a reported speedup.}
+\label{tab:image-timing-protocol}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lllcllr@{}}
+\toprule
+Backbone & Method and timing source & GPU use / parallelism
+& Warmup rule & Region & Prompts / repeats (timed $n$) & Full50 mean (s) \\
+\midrule
+FLUX & Full50, archived & $4\times1$-GPU shards
+& first per shard excluded & call--decode & $200\times1$ ($196$) & $15.87794$ \\
+FLUX & VF NFE10/14, archived & $1$ GPU per arm; concurrent
+& first per arm excluded & call--decode & $200\times1$ ($199$/arm) & $15.87794^{*}$ \\
+FLUX & Spectrum NFE10/14, archived & $1$ GPU per arm; concurrent
+& first per arm excluded & call--decode & $200\times1$ ($199$/arm) & $15.87794^{*}$ \\
+FLUX & Full50, matched & $1$ GPU; sequential
+& one untimed image & call--decode & $10\times3$ ($30$) & $15.68031$ \\
+FLUX & TaylorSeer N4/N6, matched & $1$/arm; $3$ concurrent output, $1$ timing
+& one untimed image/arm & call--decode & $10\times3$ ($30$/arm) & $15.68031$ \\
+FLUX & VDE NFE10/14, matched & $1$/arm; $3$ concurrent output, $1$ timing
+& one untimed image/arm & call--decode & $10\times3$ ($30$/arm) & $15.68031$ \\
+\midrule
+SD3.5 & Full50, archived & $3\times1$-GPU shards
+& first per shard excluded & call--decode & $200\times1$ ($197$) & $14.13133$ \\
+SD3.5 & VF NFE10/14, archived & $1$ GPU per arm; other jobs concurrent
+& first per arm excluded & call--decode & $200\times1$ ($199$/arm) & $14.13133^{*}$ \\
+SD3.5 & Spectrum NFE10/14, archived & NFE10: $1$; NFE14: $2$ shards
+& index 0 excluded in archive & call--decode & $200\times1$ ($199$/arm) & $14.13133^{*}$ \\
+SD3.5 & Full50, matched & $1$ GPU; sequential
+& one untimed image & call--decode & $10\times3$ ($30$) & $13.78798$ \\
+SD3.5 & TaylorSeer N4/N6, matched & $1$/arm; $3$ concurrent output, $1$ timing
+& one untimed image/arm & call--decode & $10\times3$ ($30$/arm) & $13.78798$ \\
+SD3.5 & VDE NFE10/14, matched & $1$/arm; $3$ concurrent output, $1$ timing
+& one untimed image/arm & call--decode & $10\times3$ ($30$/arm) & $13.78798$ \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\parbox{\linewidth}{\scriptsize $^{*}$Same original hardware and
+DrawBench200 run, but the archived accelerated-arm steady subset
+($199$ images) is not identical to the Full50 steady subset
+($196$ FLUX or $197$ SD3.5 images). These are measured original
+Full50 means, not strictly paired ten-prompt benchmark means.
+For the two-shard SD3.5 Spectrum NFE14 run, the archived aggregate
+records only index 0 as excluded; it does not document an additional
+second-shard warmup exclusion.}
+\end{table}
+
+The new TaylorSeer/VDE full-200 output metadata separately records
+one generation time per image, including the first image from each
+loaded worker; those 200-image means are not the 30-sample matched
+timing means used for speedup. The archived VF/Spectrum timing uses
+the original steady subset described above and has no corresponding
+24928 ten-prompt, three-round benchmark. Its source is the original
+\texttt{FLUX\_DRAWBENCH200\_RESULTS.json} or
+\texttt{SD35\_DRAWBENCH200\_RESULTS.json}, the preserved runner and
+launch manifests; the independent new benchmark is
+\texttt{BENCHMARK/\{FLUX,SD35\}/MATCHED\_10X3.json}. These local
+records do not replace the separately reported published operating
+points in Table~\ref{tab:image_main}.
+
+
+\section{Prediction coordinates and implementation variants}
+\label{app:vf-backbone-details}
+
+\paragraph{Wan coordinate construction.}
+The prediction helper reads the first $S$ entries of
+\texttt{scheduler.sigmas}, where $S$ is the number of sampling
+timesteps. It converts them to a one-dimensional float64 sequence
+for coordinate construction. A terminal sigma at index $S$ is
+excluded. Coordinate entry $s$ is used with sampling-loop index $s$;
+the numerical value of the timestep is not used as an array index.
+
+For $S>1$ and a finite, nondegenerate sigma sequence,
+we construct the prediction coordinate as
+\begin{equation}
+  \widetilde\zeta_s=
+  \operatorname{clip}\!\left(
+    \frac{\sigma_s-\sigma_0}
+         {\sigma_{S-1}-\sigma_0},0,1
+  \right),
+  \qquad
+  \zeta_s=\max_{0\leq j\leq s}\widetilde\zeta_j.
+  \label{eq:vf-wan-coordinate}
+\end{equation}
+The cumulative maximum makes the coordinate nondecreasing.
+The endpoints are explicitly set to
+$\zeta_0=0$ and $\zeta_{S-1}=1$.
+A decreasing sigma sequence already gives increasing progress
+through the signed endpoint normalization;
+no additional reversal is applied.
+
+An empty timestep sequence raises an error. A single timestep
+receives coordinate zero. If the absolute endpoint span is at most
+$\varepsilon_{\mathrm{coord}}$, the helper returns the uniform
+coordinate $s/(S-1)$. If sigma is unavailable, too short, or
+nonfinite, the helper attempts the same normalization using the
+timesteps. If that sequence is also unavailable, it uses uniform
+index progress.
+
+\paragraph{Velocity history and small coordinate intervals.}
+The Wan history stores triples $(a,\zeta_a,v_a)$ in execution order
+and retains the latest three exact observations. The stored
+velocity includes the configured guidance and is evaluated on the
+accelerated trajectory. Calibration is performed before the new
+observation is appended.
+
+With one observation the predictor holds its velocity; with two,
+it uses the controlled trend. With three, the configured curvature
+predictor adds the curvature term. The Wan helper returns no
+prediction for an empty history, and its skipped-step caller
+raises an error in that case. The initial exact steps prevent this
+case in the reported schedules.
+
+Small Wan coordinate intervals are floored individually as in
+Eq.~\ref{eq:vf-prediction-slopes}. They do not trigger an automatic
+lower-order fallback. In particular, the mean interval is formed
+from the already-floored consecutive intervals. If the target
+coordinate does not exceed the latest anchor coordinate, $d_s=0$
+and both proposal increments vanish.
+
+The formal low-frequency ratio is one, for which the corresponding
+helper returns its input unchanged. Consequently, no additional
+spatial filtering is hidden between the proposals and their caps
+in the reported core predictor.
+
+\paragraph{Hunyuan curvature convention.}
+For Hunyuan, we use sampling-step coordinates,
+$\zeta_s=s$, and latest-interval normalization,
+$\ell_a=g_1$.
+Let $h_1=a_2-a_1$ and $h_0=a_1-a_0$.
+The curvature proposal in
+Eq.~\ref{eq:vf-prediction-increments}
+can equivalently be written as
+\begin{equation}
+  C_s^{\mathrm{legacy}}
+  =\frac12\left(\frac{\tau_s}{h_1}\right)^2
+  \left[
+    (\nu_2-\nu_1)
+    -\frac{h_1}{h_0}(\nu_1-\nu_0)
+  \right].
+  \label{eq:vf-hy-legacy-expanded}
+\end{equation}
+A mean-interval predictor in the same sampling-step coordinate
+would instead produce
+\begin{equation}
+  C_s^{\mathrm{mean}}
+  =\frac{\tau_s^2}{h_0+h_1}(m_1-m_0).
+\end{equation}
+The relationship is
+\begin{equation}
+  C_s^{\mathrm{legacy}}
+  =\frac{h_0+h_1}{2h_1}C_s^{\mathrm{mean}}.
+  \label{eq:vf-curvature-relation}
+\end{equation}
+The expressions agree for equal consecutive anchor intervals,
+but generally differ for nonuniform intervals. Neither the
+mean-interval proposal nor the legacy proposal is claimed to be
+an exact quadratic interpolant through all three observations.
+
+\begin{table}[t]
+\centering
+\caption{Predictor implementations used in different studies.
+The shared control structure does not imply identical prediction
+coordinates or curvature normalization.}
+\label{tab:vf-implementation-variants}
+\small
+\begin{tabular}{@{}p{0.43\linewidth}p{0.24\linewidth}p{0.23\linewidth}@{}}
+\toprule
+Study & Prediction coordinate & Curvature normalization \\
+\midrule
+FULL946 Wan NFE9/13
+& Normalized sigma progress
+& Mean interval \\
+FULL946 Hunyuan NFE9/13
+& Sampling step
+& Latest interval, legacy \\
+Experiment A, Wan
+& Normalized sigma progress
+& Mean interval \\
+Unified same-state diagnostic, both backbones
+& Sampling step
+& Mean interval \\
+Wan 72-occurrence predictor swap
+& Sampling step
+& Mean interval \\
+Hunyuan 72-occurrence predictor swap
+& Sampling step
+& Latest interval, legacy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scope of the implementation records.}
+The primary formulas follow the recovered generation entrypoints
+and their bound prediction routines. The Wan path resolves to the
+scheduler-coordinate predictor, although its original source
+manifest did not include the coordinate helper; the subsequently
+recovered local and remote helper copies agree. The Hunyuan
+entrypoint and pipeline resolve to the step-based legacy branch,
+but the output metadata do not directly record a per-step branch
+trace. The historical predictor-swap source identity was recorded
+after its smoke stage rather than independently after every formal
+output. These distinctions concern historical execution evidence;
+they do not change the mathematical definitions above.
+
+Experiment A evaluates control choices using the same
+normalized scheduler-noise progress coordinate and
+mean-interval curvature normalization as the primary
+Wan experiment.
+The separate unified same-state diagnostic uses a common
+sampling-step, mean-interval kernel.
+The historical 72-occurrence predictor swaps retain
+the implementations listed in the table.
+
+
+\section{Predictor and feedback parameters}
+\label{app:vf-parameters}
+
+Tables~\ref{tab:vf-hyperparameters}
+and~\ref{tab:vf-state-parameters} give the recovered scalar settings
+for the primary Wan and Hunyuan video configurations. Structural
+constants in the equations, such as the factor $1/2$, are not
+independent tuning parameters.
+
+\begin{table}[t]
+\centering
+\caption{Shared primary-video settings for the structured predictor
+and residual calibration. Horizon scales are measured in native
+sampling steps.}
+\label{tab:vf-hyperparameters}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Role & Value \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Structured predictor}}\\
+$\alpha_T$ & Trend gain & $0.30$ \\
+$\alpha_C$ & Curvature gain & $0.35$ \\
+$H_C$ & Curvature attenuation scale & $12$ \\
+$r_T$ & Relative trend radius & $0.12$ \\
+$r_C$ & Relative curvature radius & $0.012$ \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Residual calibration}}\\
+$\alpha_R$ & Residual correction gain & $0.28$ \\
+$\beta_R$ & EMA retention coefficient & $0.82$ \\
+$H_R$ & Residual attenuation scale & $8$ \\
+$r_R$ & Relative residual correction radius & $0.018$ \\
+$\kappa_R$ & Pre-EMA cap factor & $0.75$ \\
+$\theta_R$ & Minimum residual alignment & $-0.05$ \\
+$\rho_{\mathrm{init}}$ & Initial alignment state & $0.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Shared primary-video settings for state correction and
+gain modulation. The two uses of $r_X$ read the same configuration
+variable, \texttt{VELO\_STATECONS\_CLIP}.}
+\label{tab:vf-state-parameters}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Role & Value \\
+\midrule
+$\alpha_X$ & State correction coefficient & $0.35$ \\
+$r_X$ & Pre-gain radius and magnitude scale & $0.05$ \\
+$r_F$ & Final relative correction radius & $0.065$ \\
+$g_+$ & Small-correction gain coefficient & $0.45$ \\
+$g_-$ & Phase-dependent gain coefficient & $0.35$ \\
+$\gamma_{\min}$ & Lower modulation bound & $0.65$ \\
+$\gamma_{\max}$ & Upper modulation bound & $1.40$ \\
+$H_{\mathrm{tail}}$ & Post-final-anchor phase scale & $4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Recovered numerical safeguards and schedule settings.
+Each safeguard is associated with a specific operation; equal
+values do not imply a shared configuration variable. The Wan
+core-helper guards are not asserted to be universal guards for
+all other cap implementations.}
+\label{tab:vf-numerical-settings}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Operation & Value \\
+\midrule
+$\varepsilon_{\mathrm{coord}}$
+& Wan endpoint-span test & $10^{-12}$ \\
+$\varepsilon_{\mathrm{fd}}$
+& Wan coordinate-difference floor & $10^{-8}$ \\
+$\varepsilon_{\mathrm{decay}}$
+& Wan curvature-scale floor & $10^{-6}$ \\
+$\varepsilon_{\mathrm{base},W}$
+& Wan core reference-norm floor & $10^{-6}$ \\
+$\varepsilon_{\mathrm{ratio},W}$
+& Wan core clipping-ratio floor & $10^{-8}$ \\
+$\varepsilon_{\Delta\sigma}$
+& Clean-record interval test, both backbones & $10^{-8}$ \\
+$\varepsilon_{\sigma,W}$
+& Wan state bypass and denominator floor & $10^{-7}$ \\
+$\varepsilon_{\sigma,H}$
+& Hunyuan state bypass and denominator floor & $10^{-5}$ \\
+$\varepsilon_{\mathrm{CGA}}$
+& CGA norm and ratio safeguard, both backbones & $10^{-8}$ \\
+$K_0$ & Initial consecutive exact steps & $5$ \\
+$S$ & Primary native sampling steps & $50$ \\
+$B$ & Primary exact evaluation budgets & $9,13$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Parameter roles and selection records.}
+The trend and curvature gains set the relative contributions of
+the two proposal components. Their radii limit the corresponding
+increments, while $H_C$ controls how quickly the curvature gain
+decreases with the elapsed sampling-step horizon. Residual and
+state parameters affect the auxiliary correction paths rather
+than the construction of $T_s$ and $C_s$.
+
+The pre-EMA radius $r_R/(\alpha_R\kappa_R)$ is derived from the
+listed residual parameters and is not an additional independent
+hyperparameter. Likewise, $1-\beta_R$ is the EMA update weight,
+and $r_X$ is shared between state pre-capping and CGA magnitude
+normalization. The formal final radius $r_F=0.065$ comes from the
+bound launch configuration; it should not be replaced by a
+different source-code default.
+
+The retained records establish the final settings but do not
+recover the original parameter-selection search space, objective,
+or prompt list. We therefore do not claim a verified five-prompt
+selection procedure or independence between an undocumented tuning
+set and the evaluation prompts. Existing local sensitivity results
+are separate from the original selection history. Experiment A
+compares the tested control configurations; it does not establish
+that every component is independently necessary or that the full
+rule outperforms an optimally tuned scalar shrinkage control.
+
+
+\section{Feedback and numerical execution rules}
+\label{app:vf-feedback}
+
+Let $\operatorname{clip}(z,l,u)=\min(u,\max(l,z))$.
+The radial notation in Eq.~\ref{eq:vf-cap} expresses the common
+control operation above numerical safeguard thresholds. The
+norm reductions and the recovered exact numerical branches
+are distinguished below.
+
+\paragraph{Wan core cap.}
+For the recovered Wan core helper, define
+\begin{equation}
+  R_W(\delta;b)
+  =\frac{\|\delta\|_2}
+         {\max(\|b\|_2,\varepsilon_{\mathrm{base},W})}.
+\end{equation}
+Its exact scalar branch is
+\begin{equation}
+  \mathcal C^W_r(\delta;b)=
+  \begin{cases}
+    \delta,
+      & r\leq0\ \text{or}\ R_W(\delta;b)\leq r,\\[1mm]
+    \displaystyle
+    \delta\frac{r}
+      {\max(R_W(\delta;b),\varepsilon_{\mathrm{ratio},W})},
+      & \text{otherwise}.
+  \end{cases}
+  \label{eq:vf-wan-exact-cap}
+\end{equation}
+Norms are evaluated on float32 tensors over all dimensions,
+including the batch dimension. A nonpositive cap setting disables
+this helper's clipping; it does not force the increment to zero.
+The primary radii are positive.
+
+For Wan, Eq.~\ref{eq:vf-control} uses this guarded operation.
+Its curvature attenuation evaluates the horizon scale as
+$\max(H_C,\varepsilon_{\mathrm{decay}})$, which equals $H_C$
+under the reported setting. These recovered numerical branches
+are not used to infer unrecorded safeguards in other helpers.
+
+\paragraph{Norm reductions across modules.}
+The core predictor and residual calibration use whole-tensor
+L2 norms. The initial StateCons cap uses a whole-tensor norm
+on Wan and an independent norm for each video on Hunyuan.
+For a batch indexed by $j$, the latter reduces all non-batch
+dimensions of each video tensor. On video latents, these
+dimensions include channels, frames, height, and width.
+
+Denote the initial state cap by $\mathcal C^b_{X,r}$.
+Its mathematical action is the radial operation in
+Eq.~\ref{eq:vf-cap}, applied globally for Wan and per video
+for Hunyuan:
+\begin{equation}
+  [\mathcal C^H_{X,r}(\delta;b)]_j
+  =\mathcal C_r(\delta_j;b_j).
+\end{equation}
+CGA uses a different reduction, specified explicitly below.
+The reduction axes alone do not establish that the underlying
+helpers share the same numerical floors.
+
+\paragraph{Residual observations and initialization.}
+At an exact step $a$, let $v_a^{\mathrm{core},-}$ be the core
+prediction reconstructed from the old exact-anchor history.
+It includes trend and curvature control but excludes the
+historical residual correction, StateCons, and CGA.
+The exact model output $v_a$ is evaluated on the current
+accelerated latent.
+
+The observed and pre-capped residuals are
+\begin{equation}
+  e_a=v_a-v_a^{\mathrm{core},-},
+  \qquad
+  \widetilde e_a=
+  \mathcal C_{r_R/(\alpha_R\kappa_R)}(e_a;v_a).
+  \label{eq:vf-residual-observation}
+\end{equation}
+The first exact evaluation has no prediction history and does
+not update the residual. Under the reported consecutive startup
+schedule, the first update occurs at sampling step one.
+At this first valid update, initialize
+\begin{equation}
+  \bar e_a=\widetilde e_a,
+  \qquad
+  \rho_a=\rho_{\mathrm{init}}.
+\end{equation}
+
+
+\paragraph{Residual updates.}
+For subsequent exact evaluations, let
+\begin{equation}
+  d_a=\operatorname{cos}_0(\widetilde e_a,\bar e_{a^-}),
+\end{equation}
+where $\operatorname{cos}_0$ denotes cosine alignment with
+zero-vector alignment defined as zero. Once a residual average
+exists, a zero residual is not treated as perfectly aligned.
+
+If $d_a\geq\theta_R$, update
+\begin{align}
+  \bar e_a
+    &=\beta_R\bar e_{a^-}
+      +(1-\beta_R)\widetilde e_a,\\
+  \rho_a
+    &=\beta_R\rho_{a^-}
+      +(1-\beta_R)
+       \operatorname{clip}\!\left(\frac{d_a+1}{2},0,1\right).
+  \label{eq:vf-residual-update}
+\end{align}
+Otherwise,
+\begin{equation}
+  \bar e_a=\bar e_{a^-},
+  \qquad
+  \rho_a=\beta_R\rho_{a^-}.
+\end{equation}
+The new exact velocity is appended to the anchor history only
+after this calibration. At skipped steps,
+Eq.~\ref{eq:vf-residual-main} uses the latest residual state
+without updating it. Before a valid residual exists, the residual
+correction is zero. The alignment state is an auxiliary
+deterministic statistic, not a calibrated probability.
+
+\paragraph{Clean-latent records.}
+At an eligible exact evaluation, record
+$(\sigma_a,\chi_a)$ using Eq.~\ref{eq:vf-clean-record}.
+Wan skips both record creation and state correction when
+$\sigma\leq\varepsilon_{\sigma,W}$. Hunyuan's exact-record
+branch does not contain the same low-sigma guard; its skipped-step
+correction requires a nonempty record history and
+$\sigma>\varepsilon_{\sigma,H}$.
+
+For two available records $(\sigma_0,\chi_0)$ and
+$(\sigma_1,\chi_1)$, ordered by evaluation time, define
+\begin{equation}
+  \widehat\chi_s=
+  \begin{cases}
+    \displaystyle
+    \chi_1+
+    \frac{\sigma_s-\sigma_1}{\sigma_1-\sigma_0}
+    (\chi_1-\chi_0),
+      & |\sigma_1-\sigma_0|>\varepsilon_{\Delta\sigma},\\[2mm]
+    \chi_1,
+      & |\sigma_1-\sigma_0|\leq\varepsilon_{\Delta\sigma}.
+  \end{cases}
+  \label{eq:vf-clean-extrapolation}
+\end{equation}
+With only one record, use that record. With no record, leave
+$v_s^{\mathrm{base}}$ unchanged.
+
+The state velocity is given by Eq.~\ref{eq:vf-state-main}.
+Its denominator is $\max(\sigma_s,\varepsilon_{\sigma,b})$,
+not $\max(|\sigma_s|,\varepsilon_{\sigma,b})$.
+The interval test in Eq.~\ref{eq:vf-clean-extrapolation}
+retains the signed sigma difference when extrapolating; it
+does not replace the difference by a positive floor.
+After the final exact anchor, the same extrapolate-or-hold
+rule continues to use the latest records.
+
+\paragraph{Initial state correction.}
+When the correction branch is active, define
+\begin{align}
+  \lambda_s
+    &=\alpha_X\operatorname{clip}(1-\sigma_s,0,1),\\
+  \Delta_s^{\mathrm{prop}}
+    &=\lambda_s
+      (v_s^{\mathrm{state}}-v_s^{\mathrm{base}}),\\
+  \Delta_s^{\mathrm{cap}}
+    &=\mathcal C^b_{X,r_X}
+      (\Delta_s^{\mathrm{prop}};v_s^{\mathrm{base}}).
+  \label{eq:vf-state-precap}
+\end{align}
+The reference velocity is the residual-corrected velocity before
+StateCons. The per-video and whole-tensor reductions for this
+initial cap are specified above.
+
+\paragraph{CGA magnitude statistic.}
+Let $N$ be the batch size. Both backbones compute
+\begin{equation}
+  n_b=
+  \frac1N\sum_{j=1}^{N}
+  \max\!\left(
+    \|v_{s,j}^{\mathrm{base}}\|_2,\varepsilon_{\mathrm{CGA}}
+  \right),
+  \qquad
+  n_\Delta=
+  \frac1N\sum_{j=1}^{N}
+  \|\Delta_{s,j}^{\mathrm{cap}}\|_2.
+  \label{eq:vf-cga-norms}
+\end{equation}
+Each norm reduces all non-batch dimensions. The reference-norm
+floor is applied separately to each video before averaging.
+The relative magnitude and its normalized value are
+\begin{equation}
+  \eta_s=\frac{n_\Delta}{n_b},
+  \qquad
+  q_s=\operatorname{clip}(\eta_s/r_X,0,1).
+  \label{eq:vf-cga-ratio}
+\end{equation}
+This is a ratio of mean norms, not a mean of per-video ratios.
+The normalization scale $r_X$ and the StateCons pre-cap radius
+are the same configuration variable.
+
+\paragraph{Phase and gain.}
+Let $a_s^-$ be the latest exact anchor and, when it exists,
+let $a_s^+$ be the next exact anchor. At a skipped step, define
+\begin{equation}
+  \phi_s=
+  \begin{cases}
+    \displaystyle
+    \frac{s-a_s^-}{a_s^+-a_s^-},
+      & a_s^+\ \text{exists},\\[2mm]
+    \displaystyle
+    \min\!\left(\frac{s-a_s^-}{H_{\mathrm{tail}}},1\right),
+      & \text{otherwise}.
+  \end{cases}
+  \label{eq:vf-phase}
+\end{equation}
+For the first branch, $a_s^-<s<a_s^+$ ensures a positive
+denominator and a phase between zero and one.
+
+The gain is
+\begin{equation}
+  \gamma_s=
+  \operatorname{clip}\!\left(
+    1+g_+(1-q_s)-g_-\phi_s q_s,
+    \gamma_{\min},\gamma_{\max}
+  \right).
+  \label{eq:vf-cga-gain}
+\end{equation}
+It acts only on the state-derived correction:
+$\Delta'_s=\gamma_s\Delta_s^{\mathrm{cap}}$.
+
+\paragraph{Final state cap.}
+After applying the gain, recompute
+\begin{equation}
+  \eta'_s=
+  \frac{\frac1N\sum_{j=1}^{N}\|\Delta'_{s,j}\|_2}{n_b}.
+\end{equation}
+Then
+\begin{equation}
+  \Delta_s^{\mathrm{final}}=
+  \begin{cases}
+    \Delta'_s, & \eta'_s\leq r_F,\\[1mm]
+    \displaystyle
+    \Delta'_s
+    \frac{r_F}{\max(\eta'_s,\varepsilon_{\mathrm{CGA}})},
+      & \eta'_s>r_F,
+  \end{cases}
+  \qquad
+  \widehat v_s=
+  v_s^{\mathrm{base}}+\Delta_s^{\mathrm{final}}.
+  \label{eq:vf-state-final}
+\end{equation}
+The same scalar rescales the entire correction tensor.
+This operation is neither an independent cap for each video
+nor a whole-batch L2 cap. Its reference remains
+$v_s^{\mathrm{base}}$ throughout.
+
+\begin{algorithm}[t]
+\caption{Exact-budget \method{} sampling}
+\label{alg:execution}
+\begin{minipage}{0.97\linewidth}
+\small
+\textbf{Input:} initial latent $x_0$, native solver,
+anchor set $\mathcal A_B$, and empty exact-velocity,
+residual, and clean-latent records.
+
+For $s=0,\ldots,S-1$:
+\begin{enumerate}
+  \item If $s\in\mathcal A_B$, evaluate the pretrained model
+  with the configured guidance to obtain $v_s$.
+  When old velocity history exists, reconstruct
+  $v_s^{\mathrm{core},-}$, update the residual state,
+  and then append the new exact observation.
+  Update the clean-latent record when its recording condition
+  is satisfied. Set $w_s=v_s$.
+
+  \item Otherwise, construct the backbone-specific trend and
+  curvature proposals, apply Eq.~\ref{eq:vf-control},
+  add residual correction, and apply the eligible state-feedback
+  path. Set $w_s=\widehat v_s$.
+  Leave all exact-anchor and residual records unchanged.
+
+  \item Apply the native update
+  $(x_{s+1},\xi_{s+1})=\Psi_s(x_s,\xi_s,w_s)$.
+\end{enumerate}
+
+\textbf{Output:} $x_S$.
+The number of exact evaluation steps is $|\mathcal A_B|=B$.
+\end{minipage}
+\end{algorithm}
+
+
+\section{Evaluation-step allocation}
+\label{app:vf-schedules}
+
+SPGS constructs the anchor set before generation from the
+scheduler's noise sequence. The generator uses the first $S$
+runtime sigma values and excludes any terminal sigma after
+the final model-evaluation timestep.
+
+\paragraph{Cumulative noise progress.}
+Define
+\begin{equation}
+  D_\sigma=
+  \sum_{j=1}^{S-1}|\sigma_j-\sigma_{j-1}|,
+  \qquad
+  p_s=
+  \frac{\sum_{j=1}^{s}|\sigma_j-\sigma_{j-1}|}{D_\sigma},
+  \qquad p_0=0.
+  \label{eq:vf-noise-progress}
+\end{equation}
+The generator requires $D_\sigma>0$ and explicitly sets
+$p_{S-1}=1$. This cumulative-variation definition is distinct
+from the prediction helper in Eq.~\ref{eq:vf-wan-coordinate}.
+The two can agree numerically on monotone sigma trajectories,
+but serve different purposes.
+
+\paragraph{Midpoint targets.}
+Reserve the initial anchors
+\begin{equation}
+  \mathcal A_{\mathrm{start}}=\{0,\ldots,K_0-1\}.
+\end{equation}
+The remaining candidates are
+$\mathcal V=\{K_0,\ldots,S-1\}$.
+Require $0<p_{K_0}<1$, and define
+\begin{equation}
+  z_s=\ln\frac{p_s}{p_{K_0}},
+  \quad s\in\mathcal V,
+  \qquad
+  z_{\max}=\ln\frac1{p_{K_0}}.
+\end{equation}
+For $K=B-K_0$ remaining anchors, the targets are
+\begin{equation}
+  t_k=\frac{k+\tfrac12}{K}z_{\max},
+  \qquad k=0,\ldots,K-1.
+  \label{eq:vf-spgs-targets}
+\end{equation}
+These are interval midpoints in natural-log progress.
+There is no additional logarithmic offset or temperature.
+
+\paragraph{Discrete mapping and duplicate handling.}
+For each target, the initial candidate is
+\begin{equation}
+  a_k^{\mathrm{raw}}
+  =\underset{s\in\mathcal V}{\operatorname{argmin}}
+    \bigl(|z_s-t_k|,s\bigr),
+  \label{eq:vf-spgs-mapping}
+\end{equation}
+where the pair is ordered lexicographically, so equal distances
+favor the smaller step.
+
+Targets are processed in increasing order. An unused candidate
+later than the previously selected anchor is accepted.
+Otherwise, the generator selects the nearest unused candidate
+that is later than the preceding selection, using the same
+tie-breaking rule. If no later unused candidate exists, it
+selects the nearest remaining unused candidate. Exhausting
+all unused candidates raises an error.
+
+After mapping, the generator checks that the selected indices
+are strictly increasing and unique. It then prepends the
+startup anchors and checks that the final set contains exactly
+$B$ distinct steps. Failure raises an error; the generator does
+not silently sort an invalid result or truncate excess anchors.
+Thus a successful allocation satisfies the budget and ordering
+requirements, without claiming successful allocation for every
+arbitrary budget.
+
+\paragraph{Executed settings.}
+The archived generator processes budgets $9,10,13,14$ with
+$S=50$ and $K_0=5$. The primary video experiments use the four
+sets in Table~\ref{tab:vf-schedules}. Existing CPU verification
+reproduces these sets from the archived sigma sequences.
+None of these four sets requires duplicate repair.
+The last anchor follows from the last midpoint target;
+there is no separate forced late-refresh operation.
+
+\begin{table}[t]
+\centering
+\caption{Executed exact evaluation steps for the primary video
+experiments. Indices are zero based.}
+\label{tab:vf-schedules}
+\small
+\begin{tabular}{@{}llp{0.72\linewidth}@{}}
+\toprule
+Backbone & NFE & Exact evaluation steps \\
+\midrule
+Wan & 9
+& $[0,1,2,3,4,7,15,27,42]$ \\
+Wan & 13
+& $[0,1,2,3,4,6,9,12,17,23,30,38,45]$ \\
+Hunyuan & 9
+& $[0,1,2,3,4,8,18,32,45]$ \\
+Hunyuan & 13
+& $[0,1,2,3,4,6,10,15,21,28,35,42,47]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Executed DrawBench200 image anchors.}
+The image NFE10/14 anchors in Table~\ref{tab:image-anchors} were read
+from the archived VeloForesight per-image
+\texttt{actual\_forward\_indices} and the adapted VDE per-image
+\texttt{trace.full\_refresh\_indices}. Each of the 200 occurrences
+in each backbone--budget arm records the same list; this is an
+executed-step check, not a schedule inferred from the budget.
+The VDE comparison changes only its exact-step allocation to these
+VF image lists and is labeled ``VDE-core + VF image anchors, adapted
+budget-matched comparison,'' not a native VDE schedule. The video
+NFE9/13 lists above are not used for these images.
+
+\begin{table}[t]
+\centering
+\caption{Executed zero-based exact steps in the DrawBench200 image
+arms. Each row applies to both FLUX.1-dev and SD3.5 Large and was
+constant over 200 images per backbone and budget.}
+\label{tab:image-anchors}
+\small
+\begin{tabular}{@{}lp{0.77\linewidth}@{}}
+\toprule
+Logical NFE & Exact evaluation steps \\
+\midrule
+10 & $[0,1,2,3,4,6,11,19,30,44]$ \\
+14 & $[0,1,2,3,4,6,8,11,15,20,25,31,38,46]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Metric identity and aggregation}
+\label{app:metrics}
+
+
+
+\paragraph{Normalized VBench Quality.}
+The normalized aggregate denoted $Q_7$ in the archived files
+uses the VBench Quality normalization constants and dimension
+weights:
+\begin{equation}
+  Q_7=
+  100\,
+  \frac{
+    \sum_{d\in\mathcal D}
+      w_d\,
+      \operatorname{clip}\!\left(
+        \frac{m_d-l_d}{u_d-l_d},0,1
+      \right)
+  }{
+    \sum_{d\in\mathcal D}w_d
+  },
+  \label{eq:vf-quality}
+\end{equation}
+where $m_d$ is a dimension mean and $l_d,u_d$ are the published
+normalization constants. Dynamic Degree has weight $0.5$;
+the other six dimensions have weight one.
+
+The archived implementation additionally clips normalized means
+to $[0,1]$. None of the 70 dimension means underlying the ten
+reported rows triggers clipping, so these values coincide
+numerically with the official seven-dimension Quality aggregation.
+This score is distinct from the VBench Total Score.
+
+
+
+
+
+
+
+
+\section{Experiment A inference details}
+\label{app:experiment-a}
+
+Experiment A uses 32 prompts with seed 42.
+All six variants use the normalized scheduler-noise
+progress coordinate and mean-interval curvature
+normalization of the primary Wan experiment.
+The zero-based exact-anchor schedule is
+\[
+  [0,1,2,3,4,7,15,27,42].
+\]
+Each generated video uses nine exact sampling steps.
+Because Wan evaluates the conditional and unconditional
+classifier-free guidance branches separately, this
+corresponds to 18 physical DiT forward calls per video.
+
+The same-state diagnostic contains 1,312 shared
+prompt--step targets and 7,872 variant--target pairs.
+At each skipped step, the variants share the donor
+latent, timestep, exact-anchor history, and diagnostic
+exact guided velocity.
+Each variant applies its configured control and feedback
+rules to produce the final scheduler-facing velocity
+used in Eq.~\ref{eq:ablation-velocity-error}.
+Diagnostic evaluations and shadow predictions do not
+modify the donor trajectory or its stored histories.
+Their additional model evaluations are excluded from
+the generation NFE and latency measurements.
+
+Closed-loop evaluation contains 192 videos:
+one video per prompt for each of the six variants.
+Each variant maintains its own sampling trajectory
+and histories.
+Output fidelity is measured against the corresponding
+Full50 reference for the same prompt and seed.
+Same-state errors are first averaged over the 41
+skipped steps within each prompt and then equally
+across prompts.
+Paired confidence intervals are computed by resampling
+the 32 prompts as clusters.
+
+
+
+\begin{table}[t]
+\centering
+\caption{
+Experiment A intervention matrix.
+All six variants use seed 42, the same 32 prompts,
+and the same Wan NFE9 exact-anchor schedule.
+Prediction uses the normalized scheduler-noise progress
+coordinate and mean-interval curvature normalization
+of the primary Wan experiment.
+The horizon $\tau_s$ is measured in elapsed sampling steps.
+The displayed expressions are increments before the
+trend and curvature caps and the structured variants
+apply these two caps sequentially.
+All variants retain residual calibration.
+The final variant additionally enables state feedback
+and gain modulation.
+}
+\label{tab:intervention-matrix}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Arm & Pre-cap change & Trend/curvature caps
+& Residual & State feedback \\
+\midrule
+Raw
+& $T_s+C_s$
+& none & yes & no \\
+Uniform
+& $\alpha_T(T_s+C_s)$
+& none & yes & no \\
+Horizon-only
+& $\dfrac{\alpha_T}{1+\tau_s/H_C}(T_s+C_s)$
+& none & yes & no \\
+Order-only
+& $\alpha_TT_s+\alpha_CC_s$
+& none & yes & no \\
+Structured
+& $\alpha_TT_s+\dfrac{\alpha_C}{1+\tau_s/H_C}C_s$
+& $r_T/r_C$ & yes & no \\
+Structured + feedback
+& $\alpha_TT_s+\dfrac{\alpha_C}{1+\tau_s/H_C}C_s$
+& $r_T/r_C$ & yes & yes \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+The values of $\alpha_T,\alpha_C,H_C,r_T,r_C$ are listed in
+Table~\ref{tab:vf-hyperparameters}.
+These comparisons evaluate complete control configurations.
+The transition from order-only to structured control
+introduces both horizon attenuation and norm bounds,
+so their individual contributions are not separately identified.
+
+\begin{table}[t]
+\centering
+\small
+\caption{
+Wan normalized-coordinate NFE9 ablation.
+Differences are Structured control (without state feedback)
+minus each comparison arm.
+Entries report paired mean differences and
+95\% prompt-bootstrap confidence intervals.
+}
+\label{tab:wan_normalized_structured_paired}
+\begin{tabular}{lccc}
+\toprule
+Comparison arm
+& $\Delta$ PSNR (dB) $\uparrow$
+& $\Delta$ SSIM $\uparrow$
+& $\Delta$ LPIPS $\downarrow$ \\
+\midrule
+Raw proposal
+& $+12.181\;[+11.087,\,+13.296]$
+& $+0.3717\;[+0.3468,\,+0.3969]$
+& $-0.4271\;[-0.4587,\,-0.3950]$ \\
+Uniform shrinkage
+& $+3.330\;[+2.689,\,+3.993]$
+& $+0.0837\;[+0.0689,\,+0.0990]$
+& $-0.1099\;[-0.1294,\,-0.0912]$ \\
+Horizon-only
+& $+2.120\;[+1.595,\,+2.693]$
+& $+0.0519\;[+0.0412,\,+0.0634]$
+& $-0.0728\;[-0.0856,\,-0.0604]$ \\
+Order-only
+& $+3.874\;[+3.193,\,+4.588]$
+& $+0.0992\;[+0.0838,\,+0.1150]$
+& $-0.1331\;[-0.1546,\,-0.1127]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Confidence intervals are estimated using 10,000 paired
+prompt-bootstrap resamples over the 32 prompts
+(bootstrap seed: 20260923).
+The same resampling indices are used for all comparisons.
+
+
+\section{Controlled predictor diagnostics}
+\label{app:predictors}
+
+\paragraph{Common-state protocol.}
+This diagnostic is separate from the normalized-coordinate
+ablation in Appendix~\ref{app:experiment-a}.
+The unified same-state diagnostic uses a sampling-step
+coordinate and mean-interval curvature on both backbones.
+Its common NFE13 schedule is
+$[0,1,2,3,4,6,8,11,15,20,26,33,41]$.
+This is a diagnostic implementation, distinct from the
+primary-generation implementations in
+Table~\ref{tab:vf-implementation-variants}.
+
+For a donor latent $x_s$ at a skipped step, the observer
+evaluates the exact target
+$v_s^\star=F_\theta(x_s,t_s,c)$ without writing it into the
+donor trajectory. We report
+\begin{equation}
+  E_v(s)=
+  \frac{\|\widehat v_s-v_s^\star\|_2}
+       {\max(\|v_s^\star\|_2,10^{-8})}.
+  \label{eq:vf-diagnostic-error}
+\end{equation}
+Each prompt is first averaged over its 37 skipped steps,
+and prompts are then weighted equally. Observer calls
+are absent from deployment and do not update the latent,
+solver history, residual state, or anchor history.
+
+Shared exact-anchor history applies to the common-state
+diagnostic. In closed-loop generation, each method obtains
+its own exact observations along its own trajectory.
+
+\begin{table}[t]
+\centering
+\caption{Selected same-state relative velocity errors.
+Each cell contains eight prompts and 296 prompt--step
+observations. The structured row uses the common step-coordinate,
+mean-interval diagnostic predictor. Adapted baselines are
+evaluated at the same velocity interface and are not official
+end-to-end implementations.}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Predictor & Wan-Spec & Wan-VF & HY-Spec & HY-VF \\
+\midrule
+FastFlow Eq. adaptation
+& 0.18005 & 0.17802 & 0.04942 & 0.04587 \\
+VDE Eq. adaptation
+& 0.18458 & 0.18603 & 0.08773 & 0.08923 \\
+Structured (diagnostic)
+& 0.13583 & 0.13392 & 0.03836 & 0.03589 \\
+Hold-last
+& \textbf{0.12481} & \textbf{0.12194} & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No predictor dominates these local errors across all settings.
+Figure~\ref{fig:horizon-diagnostic} shows the corresponding
+same-state, horizon-binned error and change-direction measurements.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../figures/fig_horizon_diagnostic.pdf}
+  \caption{Same-state horizon diagnostic in the common step-coordinate
+  NFE13 setting. Columns show Wan2.1-14B and HunyuanVideo; rows show
+  relative velocity error against the exact guided velocity at the
+  same donor state and cosine of the predicted versus exact velocity
+  change from the latest exact anchor. Points are prompt-equal means
+  over eight prompts for each of the Spectrum and VeloForesight donors,
+  grouped by elapsed steps since that anchor. Lines connect the three
+  observed bucket means without interpolation. The $\geq 6$ bucket
+  has higher error here, but does not establish a sharp six-step
+  threshold or a general closed-loop video-quality benefit.}
+  \label{fig:horizon-diagnostic}
+\end{figure}
+\FloatBarrier
+
+
+\paragraph{Closed-loop predictor swap.}
+A separate NFE13 study compares three predictors on 72 paired
+occurrences containing 53 distinct prompt texts.
+The structured predictor uses sampling-step coordinates
+on both backbones, with mean-interval curvature on Wan
+and legacy curvature on Hunyuan. These implementations
+are distinct from the unified diagnostic kernel and from
+the primary Wan sigma-coordinate predictor.
+
+\begin{table}[t]
+\centering
+\caption{NFE13 closed-loop predictor swap on 72 paired
+occurrences containing 53 distinct prompt texts.
+Predictors use a common configured sampling and feedback
+wrapper within each backbone. Runtime records support
+the schedules and residual/StateCons applications;
+complete historical binding of the CGA switch and
+coefficients is unavailable for this swap study.
+Lower LPIPS is better.}
+\label{tab:predictor-swap}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Backbone & Predictor & PSNR & SSIM & LPIPS \\
+\midrule
+\multirow{3}{*}{Wan}
+& Structured & 21.9487 & 0.72416 & 0.14994 \\
+& Shrunk first-order & 21.9532 & 0.72405 & 0.15226 \\
+& Hold-last & 21.9662 & 0.72155 & 0.16611 \\
+\midrule
+\multirow{3}{*}{Hunyuan}
+& Structured & 25.9311 & 0.82549 & 0.13713 \\
+& Shrunk first-order & 25.9186 & 0.82399 & 0.13764 \\
+& Hold-last & 25.3395 & 0.81214 & 0.15485 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+The structured proposal has lower LPIPS than Hold-last on Wan
+and improves all three listed fidelity metrics over Hold-last on
+Hunyuan. The retained first-order variant does not dominate the
+structured proposal across backbones. These results do not
+establish universal superiority of the structured proposal over
+every simpler velocity proposal.
+
+The archived Wan references contain 16 trace entries
+identified through a historical no-cache counter fallback
+and 56 entries with a recorded count of 50. All 72 Hunyuan
+references have a recorded count of 50. These reference
+limitations apply to this historical swap study and do
+not redefine the FULL946 reference protocol.
+
+\section{Additional qualitative comparisons}
+\label{app:qualitative}
+
+Before inspecting any frame, we select one Wan NFE13
+occurrence closest to the median standardized three-metric
+outcome and the worst Hunyuan NFE9 occurrence under the
+same PSNR/SSIM/LPIPS score. We then extract the midpoint
+frame from the paired Full50, Spectrum, and \method{}
+videos. The occurrence IDs, prompts, deltas, selection
+code, and source hashes are included in the supplement.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig_qualitative.png}
+  \caption{Outcome-declared paired cases from FULL946.
+  The first row is a median Wan NFE13 outcome; the second
+  is the worst Hunyuan NFE9 outcome under a deterministic
+  standardized three-metric rule. Selection precedes
+  frame inspection, and no frame is synthesized,
+  enhanced, or retouched.}
+  \label{fig:qualitative}
+\end{figure}
+
+
+
+
+
+\section{Transfer boundaries}
+\label{app:transfer}
+
+The compatibility studies below retain their separately
+archived generation configurations. The primary-video
+implementation mapping in
+Table~\ref{tab:vf-implementation-variants} is not used
+to assign an unverified implementation to these runs.
+
+
+
+An SDXL smoke study failed its preregistered expansion
+rule, so no full transfer result is reported.
+On HunyuanVideo-1.5 distilled~\citep{wu2025hunyuan15},
+the frozen 64-prompt primary NFE8 setting reaches
+PSNR 31.525, SSIM 0.9279, LPIPS 0.0380, and
+$1.411\times$ speedup versus Distilled12.
+The more aggressive NFE6 arm fails its Dynamic Degree
+gate. The official 300-sample distilled protocol was
+unavailable, so this remains a compatibility study.
+Sanitized aggregate tables, protocol receipts, and hashes
+are included in the supplement.
+
+
+\section{Wan NFE9 result identity}
+\label{app:provenance}
+
+The Wan NFE9 FULL946 record contains 946 outputs at seed 42
+and nine exact evaluation steps with anchors
+$[0,1,2,3,4,7,15,27,42]$.
+Each exact step evaluates conditional and unconditional
+branches, giving 18 physical DiT calls per output.
+
+Its PSNR, SSIM, and LPIPS occurrence rows were independently
+recomputed against the paired Full50 references.
+A conflicting older prose summary has no recoverable
+prompt, evaluator, output, or execution identity; it is
+retained only as an unverified historical note, and none
+of its values appears in this paper.
+The anonymous supplement includes the sanitized occurrence
+ledger, execution records, recomputation code, and hashes.
+
+
+\section{Reproducibility Statement}
+\label{app:repro}
+
+The appendices document the backbone configurations,
+prediction coordinates, hyperparameters, numerical
+safeguards, and exact evaluation schedules.
+Evaluation protocols and paired statistical procedures
+are described in the experimental sections and appendices.

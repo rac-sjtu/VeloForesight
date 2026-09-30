@@ -1,0 +1,72 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Paired FULL946 comparison}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Paired FULL946 comparison.} PSNR/SSIM/LPIPS are arithmetic means over all 946 occurrence IDs, recomputed from occurrence-matched videos and the same Full50 references. Raw7 (\%) averages seven canonical dimension subsets totaling 567 occurrences and is not official VBench Quality. \method{} uses one fewer true DiT evaluation than Spectrum. Timing ratios use separate matched subsets: Wan $n{=}56$; Hunyuan $n{=}4$ after warm-up.}
+\label{tab:full946}
+\small
+\resizebox{\linewidth}{!}{\input{generated/table_full946.tex}}
+\end{table}
+
+At NFE13, \method{} changes Wan PSNR/SSIM/LPIPS by $+0.798$ dB/$+0.0269$/$-0.0233$ versus Spectrum14 and Hunyuan by $+0.696$ dB/$+0.0236$/$-0.0122$. Raw7 is essentially tied ($-0.035$ Wan and $-0.004$ Hunyuan). The matched timing ratios are $1.083\times$ for Wan and $1.073\times$ for Hunyuan. At NFE9, Wan favors \method{} on all three fidelity metrics and Raw7, with a $1.116\times$ matched timing ratio. Hunyuan is mixed: SSIM and Raw7 improve, while PSNR changes by $-0.023$ dB and LPIPS worsens by $+0.0065$; its matched timing ratio is $1.102\times$.
+
+All FULL946 point estimates weight the 946 benchmark occurrences equally. These occurrences contain 944 exact, case-sensitive prompt-text clusters because two texts each occur twice. For uncertainty, Table~\ref{tab:full946-bootstrap} resamples the 944 prompt clusters, retains every occurrence in each selected cluster, and recomputes the occurrence-weighted paired difference in every replicate.
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{FULL946 paired uncertainty.} Point estimates weight all 946 occurrences equally. Brackets are 95\% percentile intervals from 10,000 exact-text prompt-cluster bootstrap replicates (seed 42); every selected cluster contributes all of its occurrences before the occurrence-weighted difference is recomputed. PSNR/SSIM gains are \method{} minus Spectrum; LPIPS reduction is Spectrum minus \method{}, so positive is favorable throughout.}
+  \label{tab:full946-bootstrap}
+  \scriptsize
+  \resizebox{\linewidth}{!}{\input{generated/table_full946_bootstrap.tex}}
+\end{table}
+\FloatBarrier
+
+\subsection{Robustness across initial noise}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Three-seed confirmation.} Deltas are \method{} minus Spectrum after averaging seeds within each of 32 prompt clusters; brackets give prompt-cluster bootstrap 95\% intervals. Lower LPIPS is favorable. $\dagger$The Wan NFE9 LPIPS interval narrowly crosses zero.}
+\label{tab:multiseed}
+\small
+\resizebox{\linewidth}{!}{\input{generated/table_multiseed.tex}}
+\end{table}
+
+Table~\ref{tab:multiseed} confirms the NFE13 endpoint across both backbones: every fidelity interval is favorable, with Wan prompt wins of 26/32, 27/32, and 26/32 and Hunyuan wins of 23/32, 30/32, and 28/32 for PSNR, SSIM, and LPIPS. Every NFE13 metric is favorable in all three seeds. NFE9 is weaker: SSIM remains favorable on both backbones and all seeds, but PSNR and LPIPS intervals cross zero; Hunyuan LPIPS is slightly worse on average and favorable in only one of three seeds. This smaller study is a robustness confirmation, not a replacement for FULL946.
+
+\subsection{Controlled mechanism study on Wan}
+\label{sec:mechanism}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Wan mechanism study at NFE9.} Same-state $E_v$ and closed-loop fidelity are prompt means over 32 fixed prompts. Every row uses the same frozen residual calibration. ``Fully structured'' adds order-specific gains, curvature horizon decay, and relative-norm caps; the last row additionally enables the StateCons/gain path.}
+\label{tab:mechanism}
+\small
+\resizebox{\linewidth}{!}{\input{generated/table_experiment_a.tex}}
+\end{table}
+
+The raw trend/curvature proposal strongly over-extrapolates. Uniform shrinkage reduces mean $E_v$ from $0.7260$ to $0.2758$, but the complete structured bundle reaches $0.1462$. Relative to uniform, it improves PSNR by $+2.888$ dB (95\% CI $[2.253,3.551]$), SSIM by $+0.0672$ ($[0.0485,0.0865]$), and LPIPS by $-0.0816$ ($[-0.1016,-0.0620]$); the same-state $E_v$ difference is $-0.1296$ ($[-0.1478,-0.1123]$). It also improves all three endpoint metrics over horizon-only and order-only controls.
+
+The intervention does not fully identify the source within the bundle: no registered arm combines order and horizon structure while removing both radial caps. It therefore supports \emph{structured bounded admission as a complete rule}, not the independent necessity of any one gain, decay term, or cap. Adding StateCons/gain raises $E_v$ by $0.00734$ yet improves SSIM by $0.00306$ and LPIPS by $0.01548$, while reducing PSNR by $0.0751$ dB.
+
+\subsection{Relation to published operating points}
+
+Spectrum remains the only full pipeline we reproduced locally. FastFlow, SCOPE, and VDE appear only as controlled predictor adaptations in Appendix~\ref{app:predictors}; their local errors cannot substitute for closed-loop quality. For protocol context, Appendix~\ref{app:reported-context} reproduces operating points reported by Spectrum under its original protocol and keeps them visually and inferentially separate from the matched results above.
+
+\section{Understanding the operating regime}
+\label{sec:analysis}
+
+The three studies answer complementary questions. FULL946 measures the frozen endpoint against the locally reproduced Spectrum pipeline, while Experiment B tests whether directions persist across initial noise with seeds nested within 32 prompt clusters. Experiment A compares common-state counterfactuals with closed-loop endpoints; the former diagnose the predictor, whereas only the latter establish generation behavior.
+
+Uniform scaling already removes much of the raw extrapolation error, but the complete order-specific gain, curvature-decay, and relative-cap rule improves further over uniform, horizon-only, and order-only controls. Because there is no order-plus-horizon/no-cap arm, the evidence supports this structured rule as a bundle rather than assigning its gain uniquely to factorization, decay, or clipping.
+
+Operating at the scheduler interface makes the forecasted quantity and exact-forward budget explicit: the complete velocity is consumed directly by $\Psi_s$, whereas feature errors may pass through remaining network blocks. This does not establish universal output-space superiority, and the FastFlow, SCOPE, and VDE rows in Appendix~\ref{app:predictors} are controlled adaptations rather than official end-to-end reproductions. The implementation also keeps coordinates distinct: native step for velocity differences, raw sigma for clean-state feedback, and normalized noise progress only for anchor allocation.
+
+The replayable three-seed evidence supports NFE13 on both backbones, with all six fidelity intervals favorable; FULL946 aggregate means point in the same direction while Raw7 is tied. NFE9 is favorable on Wan but mixed on Hunyuan, whose PSNR/LPIPS seed-cluster intervals cross zero. Auxiliary feedback is also metric dependent: on Wan it improves SSIM and LPIPS while slightly worsening instantaneous velocity error and PSNR.
+
+\section{Limitations}
+\label{sec:limitations}
+
+FULL946 uses one seed, while the three-seed confirmation covers 32 prompts. Spectrum is the only matched local full-pipeline baseline, and the Wan-only intervention lacks an order-plus-horizon/no-cap bridge arm. Timing uses smaller matched subsets---especially Hunyuan ($n{=}4$ after warm-up)---and Raw7 is not official VBench Quality. Hunyuan NFE9 is mixed, the controlled predictor comparisons do not yield a universal winner, and an SDXL gate did not support expansion.
