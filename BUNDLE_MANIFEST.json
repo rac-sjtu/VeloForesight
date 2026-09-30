@@ -1,0 +1,18 @@
+{
+  "bundle_sha256": "013de9b4694c6f7e666da134016097a2e607aa2b2d6dc6049e3c68ae89d7a952",
+  "bundle_bytes": 26864132,
+  "branch": "candidate/local-archive",
+  "parts": [
+    {
+      "name": "candidate-local-archive.part01.bin",
+      "bytes": 18000000,
+      "sha256": "78be8c06ed95ebce0d4fa7f83948a9cc0e5429a9dcd5f69cc04909214448099d"
+    },
+    {
+      "name": "candidate-local-archive.part02.bin",
+      "bytes": 8864132,
+      "sha256": "2db30d625c656cd39018f53aa03c7a552b536d1c192ee195e89e907e44e11f0f"
+    }
+  ],
+  "submission_verified": false
+}
