@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETE",
+  "count_videos": 192,
+  "observer_prompt_count": 32,
+  "observer_targets": 1312,
+  "gpu_evaluated_pairs": 192,
+  "logical_nfe": 9,
+  "physical_dit_calls": 18,
+  "manifest_sha256": "89960867b0e40541a0637152e7fd01200db2205527e22fc38fd0fc812d7a4c36",
+  "summary_files": [
+    "TABLE3_METRICS.csv",
+    "TABLE3_METRICS.json",
+    "APPENDIX_TABLE11_INTERVENTION_MATRIX.json",
+    "APPENDIX_TABLE12_PAIRED_ENDPOINT_DIFFERENCES.json"
+  ],
+  "created_at": 1790124047.9079282
+}

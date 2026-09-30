@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-09-22T21:21:18.614863+00:00",
+  "reason": "Two 65-character transcription errors in SHA256 fields; payload and prompt bytes unchanged.",
+  "original_manifest_sha256": "d2b3449a941a22274eec1f89e05b1daac6f2788b7f7cb2b2139e212cc76e1764",
+  "corrected_manifest_sha256": "89960867b0e40541a0637152e7fd01200db2205527e22fc38fd0fc812d7a4c36",
+  "original_manifest_copy": "/root/autodl-tmp/vf_ablation_wan_normalized_sigma_nfe9_20260923_formula_v2/FROZEN_FORMULA_MANIFEST.pre_hash_correction.json",
+  "corrections": {
+    "prompt_file_sha256": {
+      "before": "c6f69aa456e51218e9ab73e2a9a7bfceb637d02e9f190fa8df89bb37263ad97b0",
+      "after": "c6f69aa456e51218e9ab73e2a9a7bfceb637d02e9f190fa8df89b37263ad97b0"
+    },
+    "full50_pair_map_sha256": {
+      "before": "93e830c47d8af50dbea45a5fd579252dee2173194cfd1da3cc18c63f7f4f72921",
+      "after": "93e830c47d8af50dbea45a5fd579252dee2173194cfd1da3c18c63f7f4f72921"
+    }
+  },
+  "protected_prompt_manifest": "/root/autodl-tmp/HOLDLAST_WAN_20260920/manifests/HOLDLAST_WAN_32_MANIFEST.json",
+  "pair_map": "/root/autodl-tmp/HOLDLAST_WAN_20260920/evaluation32_v5/evaluation32_manifest.json",
+  "generated_outputs_modified": false
+}

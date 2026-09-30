@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-09-22T21:27:26.765393+00:00",
+  "failure": "inherited exact Wan forward calls feature cache update and requires method dispatcher",
+  "scope": "observer only; all 50 steps force exact, cache predictions never used",
+  "old_sha256": "bdf5cb0e6d902e92a668d49da7467564b4ab92a85682c6c81eb5af8f5d397ced",
+  "new_sha256": "5feb2cc853a6272619102e844af8dc02990253c2c72d4ea929a391c3cf26c531",
+  "backup": "/root/autodl-tmp/vf_ablation_wan_normalized_sigma_nfe9_20260923_formula_v2/same_state_observer.pre_cache_method_fix.py",
+  "fix": "initialize inherited cache dispatcher to spectrum; no skip or predictor use"
+}

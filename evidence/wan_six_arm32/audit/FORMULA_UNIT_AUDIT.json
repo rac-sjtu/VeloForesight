@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "alpha_t": 0.3,
+  "alpha_c": 0.35,
+  "h_c": 12.0,
+  "rows": [
+    {
+      "arm": "raw",
+      "max_abs_error_to_formula": 8.881784197001252e-16,
+      "core_caps_enabled": false,
+      "tau": 8,
+      "formula": "T + C"
+    },
+    {
+      "arm": "uniform",
+      "max_abs_error_to_formula": 0.0,
+      "core_caps_enabled": false,
+      "tau": 8,
+      "formula": "alpha_T * (T + C)"
+    },
+    {
+      "arm": "horizon",
+      "max_abs_error_to_formula": 0.0,
+      "core_caps_enabled": false,
+      "tau": 8,
+      "formula": "alpha_T / (1 + tau/H_C) * (T + C)"
+    },
+    {
+      "arm": "order",
+      "max_abs_error_to_formula": 0.0,
+      "core_caps_enabled": false,
+      "tau": 8,
+      "formula": "alpha_T*T + alpha_C*C"
+    },
+    {
+      "arm": "structured",
+      "core_caps_enabled": true,
+      "curvature_cap_reference": "trend_updated_velocity",
+      "tau": 8,
+      "formula": "sequential trend admission; curvature-only horizon attenuation and cap after trend"
+    },
+    {
+      "arm": "structured_state",
+      "core_caps_enabled": true,
+      "curvature_cap_reference": "trend_updated_velocity",
+      "tau": 8,
+      "formula": "sequential trend admission; curvature-only horizon attenuation and cap after trend"
+    }
+  ]
+}

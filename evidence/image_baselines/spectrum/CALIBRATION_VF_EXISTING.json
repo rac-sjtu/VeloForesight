@@ -1,0 +1,47 @@
+{
+  "utc": "2026-09-25T12:17:40.079031+00:00",
+  "status": "PASS",
+  "purpose": "check same semantic evaluator against four preexisting VF image-table arms",
+  "rows": {
+    "FLUX_NFE14": {
+      "count": 200,
+      "image_reward": 0.974424721240066,
+      "clip_score_100cosine": 27.411257699131966,
+      "previous_paper_display": [
+        0.97,
+        27.41
+      ],
+      "display_match": true
+    },
+    "FLUX_NFE10": {
+      "count": 200,
+      "image_reward": 0.9755197807610966,
+      "clip_score_100cosine": 27.55807690694928,
+      "previous_paper_display": [
+        0.98,
+        27.56
+      ],
+      "display_match": true
+    },
+    "SD35_NFE14": {
+      "count": 200,
+      "image_reward": 0.9894260475039482,
+      "clip_score_100cosine": 28.38893410563469,
+      "previous_paper_display": [
+        0.99,
+        28.39
+      ],
+      "display_match": true
+    },
+    "SD35_NFE10": {
+      "count": 200,
+      "image_reward": 0.8450386503961635,
+      "clip_score_100cosine": 27.845923990011215,
+      "previous_paper_display": [
+        0.85,
+        27.85
+      ],
+      "display_match": true
+    }
+  }
+}

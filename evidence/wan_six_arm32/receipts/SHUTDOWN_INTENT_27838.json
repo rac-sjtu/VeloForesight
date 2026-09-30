@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-09-23T00:44:27.109822+00:00",
+  "host_port": 27838,
+  "reason": "Wan normalized-sigma six-arm ablation complete; 192 videos, 32 observer receipts, 1312 targets, six GPU metric files, paired integrity pass, results reported to user",
+  "only_this_host": true,
+  "taylorseer_hosts_untouched": true
+}

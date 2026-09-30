@@ -1,0 +1,1 @@
+{"status":"LAUNCH_ATTEMPT_FAILED_BEFORE_PROCESS_START","utc":"2026-09-22T17:38:55Z","supersedes_receipt":"SMOKE_LAUNCH_RECEIPT.json","reason":"supervisor log directory was absent; neither supervisor process started; no GPU computation or video output occurred"}

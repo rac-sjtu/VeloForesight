@@ -1,0 +1,35 @@
+{
+  "audit_status": "INSUFFICIENT_EVIDENCE_FOR_DIRECT_ARCHIVED_FULL50_LATENT_HASH",
+  "backbone": "Wan2.1-14B",
+  "scope": "32 six-arm occurrences vs frozen Full50",
+  "initial_latent_expected": {
+    "shape": [
+      1,
+      16,
+      21,
+      60,
+      104
+    ],
+    "dtype": "float32",
+    "seed": 42,
+    "generator": "CPU torch.Generator",
+    "sha256": "d58dda95871619b9a739a5fd138a6a45ecacdfc6329feb27179411e336bee985b"
+  },
+  "scheduler_expected": {
+    "name": "UniPCMultistepScheduler",
+    "steps": 50,
+    "flow_shift": 3.0,
+    "timesteps_sha256": "aa37823b17348df5593345b7cc5432f4cdf12691e5e28ac8f575f1b4ee553444e",
+    "sigmas_sha256": "b696521c020d5bfeebc218ad3a585f35e86567ddb59cade2865babf8376bb8759"
+  },
+  "sampling_protocol": {
+    "guidance_scale": 5.0,
+    "frames": 81,
+    "height": 480,
+    "width": 832,
+    "fps": 16
+  },
+  "direct_archived_full50_latent_hash": "NOT_RECORDED",
+  "basis": "deterministic reconstruction from frozen seed, shape, dtype, Diffusers prepare_latents implementation and scheduler settings; not a direct hash read from archived Full50",
+  "created_at": 1790107886.6057472
+}

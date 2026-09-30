@@ -1,0 +1,306 @@
+{
+  "schema": "wan.ablation.normalized_sigma.formula_v2.table12",
+  "rows": [
+    {
+      "arm": "raw",
+      "reference_arm": "structured_state",
+      "metric": "Ev",
+      "arm_minus_reference_mean": 0.4378950786578083,
+      "paired_bootstrap_95CI": [
+        0.3788633035676889,
+        0.5012959263218629
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    },
+    {
+      "arm": "raw",
+      "reference_arm": "structured_state",
+      "metric": "PSNR",
+      "arm_minus_reference_mean": -12.156972196367052,
+      "paired_bootstrap_95CI": [
+        -13.301071070990078,
+        -11.098328352425202
+      ],
+      "n": 32,
+      "better_direction": "higher"
+    },
+    {
+      "arm": "raw",
+      "reference_arm": "structured_state",
+      "metric": "SSIM",
+      "arm_minus_reference_mean": -0.3759763913436069,
+      "paired_bootstrap_95CI": [
+        -0.3996930257493435,
+        -0.3521309117782275
+      ],
+      "n": 32,
+      "better_direction": "higher"
+    },
+    {
+      "arm": "raw",
+      "reference_arm": "structured_state",
+      "metric": "LPIPS",
+      "arm_minus_reference_mean": 0.44559789551307016,
+      "paired_bootstrap_95CI": [
+        0.4180558864314707,
+        0.4734297116093746
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    },
+    {
+      "arm": "raw",
+      "reference_arm": "structured_state",
+      "metric": "latency_sec",
+      "arm_minus_reference_mean": 1.3251442871093735,
+      "paired_bootstrap_95CI": [
+        0.7952003845214817,
+        1.920875354003905
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    },
+    {
+      "arm": "uniform",
+      "reference_arm": "structured_state",
+      "metric": "Ev",
+      "arm_minus_reference_mean": 0.09354235546197742,
+      "paired_bootstrap_95CI": [
+        0.07893521568429848,
+        0.10947008531422797
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    },
+    {
+      "arm": "uniform",
+      "reference_arm": "structured_state",
+      "metric": "PSNR",
+      "arm_minus_reference_mean": -3.306606451670329,
+      "paired_bootstrap_95CI": [
+        -3.9729541697987805,
+        -2.6942978831536974
+      ],
+      "n": 32,
+      "better_direction": "higher"
+    },
+    {
+      "arm": "uniform",
+      "reference_arm": "structured_state",
+      "metric": "SSIM",
+      "arm_minus_reference_mean": -0.08793145574537324,
+      "paired_bootstrap_95CI": [
+        -0.10292502206198319,
+        -0.07423968015664062
+      ],
+      "n": 32,
+      "better_direction": "higher"
+    },
+    {
+      "arm": "uniform",
+      "reference_arm": "structured_state",
+      "metric": "LPIPS",
+      "arm_minus_reference_mean": 0.1284359841130352,
+      "paired_bootstrap_95CI": [
+        0.11102719249837617,
+        0.1452340580010643
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    },
+    {
+      "arm": "uniform",
+      "reference_arm": "structured_state",
+      "metric": "latency_sec",
+      "arm_minus_reference_mean": 0.5199357910156253,
+      "paired_bootstrap_95CI": [
+        0.20181902465820192,
+        1.0853732116699222
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    },
+    {
+      "arm": "horizon",
+      "reference_arm": "structured_state",
+      "metric": "Ev",
+      "arm_minus_reference_mean": 0.04379225583042859,
+      "paired_bootstrap_95CI": [
+        0.03578856866771253,
+        0.05263694965176954
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    },
+    {
+      "arm": "horizon",
+      "reference_arm": "structured_state",
+      "metric": "PSNR",
+      "arm_minus_reference_mean": -2.09690437125571,
+      "paired_bootstrap_95CI": [
+        -2.6808936084862105,
+        -1.572536149492235
+      ],
+      "n": 32,
+      "better_direction": "higher"
+    },
+    {
+      "arm": "horizon",
+      "reference_arm": "structured_state",
+      "metric": "SSIM",
+      "arm_minus_reference_mean": -0.05619817969883664,
+      "paired_bootstrap_95CI": [
+        -0.06716172269281044,
+        -0.04583664689511979
+      ],
+      "n": 32,
+      "better_direction": "higher"
+    },
+    {
+      "arm": "horizon",
+      "reference_arm": "structured_state",
+      "metric": "LPIPS",
+      "arm_minus_reference_mean": 0.091344561195001,
+      "paired_bootstrap_95CI": [
+        0.07817886031044496,
+        0.10468799953419357
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    },
+    {
+      "arm": "horizon",
+      "reference_arm": "structured_state",
+      "metric": "latency_sec",
+      "arm_minus_reference_mean": 0.14246118164062516,
+      "paired_bootstrap_95CI": [
+        0.12058776855468842,
+        0.16668748168945224
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    },
+    {
+      "arm": "order",
+      "reference_arm": "structured_state",
+      "metric": "Ev",
+      "arm_minus_reference_mean": 0.11326864229163108,
+      "paired_bootstrap_95CI": [
+        0.09596713288174658,
+        0.1321011971338743
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    },
+    {
+      "arm": "order",
+      "reference_arm": "structured_state",
+      "metric": "PSNR",
+      "arm_minus_reference_mean": -3.850598692526052,
+      "paired_bootstrap_95CI": [
+        -4.561486851414781,
+        -3.1852522245067876
+      ],
+      "n": 32,
+      "better_direction": "higher"
+    },
+    {
+      "arm": "order",
+      "reference_arm": "structured_state",
+      "metric": "SSIM",
+      "arm_minus_reference_mean": -0.10351595644735627,
+      "paired_bootstrap_95CI": [
+        -0.11902030890169381,
+        -0.08909433319601288
+      ],
+      "n": 32,
+      "better_direction": "higher"
+    },
+    {
+      "arm": "order",
+      "reference_arm": "structured_state",
+      "metric": "LPIPS",
+      "arm_minus_reference_mean": 0.15163129208793424,
+      "paired_bootstrap_95CI": [
+        0.13253841255065688,
+        0.1702751143714039
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    },
+    {
+      "arm": "order",
+      "reference_arm": "structured_state",
+      "metric": "latency_sec",
+      "arm_minus_reference_mean": 1.3248803710937498,
+      "paired_bootstrap_95CI": [
+        0.7355491333007806,
+        1.9931525024414058
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    },
+    {
+      "arm": "structured",
+      "reference_arm": "structured_state",
+      "metric": "Ev",
+      "arm_minus_reference_mean": 0.0,
+      "paired_bootstrap_95CI": [
+        0.0,
+        0.0
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    },
+    {
+      "arm": "structured",
+      "reference_arm": "structured_state",
+      "metric": "PSNR",
+      "arm_minus_reference_mean": 0.023539680757640125,
+      "paired_bootstrap_95CI": [
+        -0.10428514103462709,
+        0.14524484872817975
+      ],
+      "n": 32,
+      "better_direction": "higher"
+    },
+    {
+      "arm": "structured",
+      "reference_arm": "structured_state",
+      "metric": "SSIM",
+      "arm_minus_reference_mean": -0.0042675533044485275,
+      "paired_bootstrap_95CI": [
+        -0.008124395946822585,
+        -0.00040429394151784764
+      ],
+      "n": 32,
+      "better_direction": "higher"
+    },
+    {
+      "arm": "structured",
+      "reference_arm": "structured_state",
+      "metric": "LPIPS",
+      "arm_minus_reference_mean": 0.018507239362799823,
+      "paired_bootstrap_95CI": [
+        0.012492074466160965,
+        0.02506672080216733
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    },
+    {
+      "arm": "structured",
+      "reference_arm": "structured_state",
+      "metric": "latency_sec",
+      "arm_minus_reference_mean": 0.436681884765624,
+      "paired_bootstrap_95CI": [
+        0.08199248657226205,
+        1.064517132568359
+      ],
+      "n": 32,
+      "better_direction": "lower"
+    }
+  ],
+  "bootstrap": "10000 resamples of 32 paired occurrences; seed42"
+}

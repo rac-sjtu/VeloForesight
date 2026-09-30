@@ -1,0 +1,27 @@
+{
+  "schema": "wan.formula_v2.full32.launch.v1",
+  "status": "RUNNING",
+  "created_utc": "2026-09-22T17:49:47.866947+00:00",
+  "previous_smoke_receipt": "/root/autodl-tmp/vf_ablation_wan_normalized_sigma_nfe9_20260923_formula_v2/receipts/SMOKE_PASS_RECEIPT.json",
+  "gpu_shards": {
+    "0": [
+      "raw",
+      "uniform",
+      "horizon"
+    ],
+    "1": [
+      "order",
+      "structured",
+      "structured_state"
+    ]
+  },
+  "pids": {
+    "gpu0": 542016,
+    "gpu1": 542017
+  },
+  "occurrences_per_arm": 32,
+  "total_closed_loop_videos": 192,
+  "logical_nfe": 9,
+  "physical_dit_forwards_per_occurrence": 18,
+  "output_root": "/root/autodl-tmp/vf_ablation_wan_normalized_sigma_nfe9_20260923_formula_v2/full32/outputs"
+}

@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-09-22T21:25:03.778457+00:00",
+  "failure": "cache_init reads self.num_steps; isolated observer pipeline did not set it",
+  "scope": "observer loader configuration only; no closed-loop outputs modified",
+  "old_sha256": "dc1e71ee3871846c8699b44f4784779a0f6b12aef132381c0fc0609fefabe576",
+  "new_sha256": "7a50c443fc0c0209665089b0c9924dd24c506e0e7f95ad8550a8b7d95afab64b",
+  "old_copy": "/root/autodl-tmp/vf_ablation_wan_normalized_sigma_nfe9_20260923_formula_v2/same_state_observer.pre_num_steps_fix.py",
+  "fix": "set transformer.num_steps=50 before first forward, matching existing full50 runner"
+}

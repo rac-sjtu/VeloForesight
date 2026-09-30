@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-09-22T21:26:18.974705+00:00",
+  "failure": "custom Wan forward also requires per-branch counters and exact-step configuration",
+  "scope": "isolated Full50 observer only; no generation outputs modified",
+  "old_sha256": "7a50c443fc0c0209665089b0c9924dd24c506e0e7f95ad8550a8b7d95afab64b",
+  "new_sha256": "bdf5cb0e6d902e92a668d49da7467564b4ab92a85682c6c81eb5af8f5d397ced",
+  "backup": "/root/autodl-tmp/vf_ablation_wan_normalized_sigma_nfe9_20260923_formula_v2/same_state_observer.pre_counter_init_fix.py",
+  "fix": "initialize per-branch counters; force all 50 exact scheduler steps for donor trajectory"
+}

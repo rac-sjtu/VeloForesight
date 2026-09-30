@@ -1,0 +1,10 @@
+{
+  "schema": "veloforesight.archive-only-aggregate-export.v1",
+  "recomputed_from_per_image": false,
+  "source": "evidence/image_baselines/SUMMARY.json",
+  "source_sha256": "c410f37ffcb0bf5a315fd139f1ec6beaa52e454418b6112287860f6a9ab189a3",
+  "row_count": 8,
+  "pair_count_per_row": 200,
+  "matched_timing_samples_per_row": 30,
+  "pairing_and_metric_formulas": "Inherited from source aggregate; not verified by this export"
+}

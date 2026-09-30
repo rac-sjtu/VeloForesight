@@ -1,0 +1,1 @@
+{"status":"SMOKE_LAUNCHED_AFTER_CORRECTION","utc":"2026-09-22T17:38:55Z","gpus":{"0":["raw","uniform","horizon"],"1":["order","structured","structured_state"]},"prompt_count_per_arm":1,"expected_videos":6,"logical_nfe":9,"physical_dit_forwards":18}

@@ -1,0 +1,10 @@
+% Archive-only export from an existing eight-row aggregate; no per-image recomputation.
+% Generation latency uses 200 images; speedup uses first10 x 3 matched timing.
+FLUX.1-dev & TaylorSeer N4/O1/W5 & 200 & 22.055 & 0.8304 & 0.1655 & 1.017 & 27.59 & 5.87 & $2.67\times$ \\
+FLUX.1-dev & TaylorSeer N6/O1/W5 & 200 & 19.728 & 0.7614 & 0.2419 & 1.001 & 27.69 & 4.69 & $3.34\times$ \\
+FLUX.1-dev & VDE-core + VF image anchors NFE14 & 200 & 23.877 & 0.8166 & 0.1475 & 0.973 & 27.36 & 4.54 & $3.46\times$ \\
+FLUX.1-dev & VDE-core + VF image anchors NFE10 & 200 & 21.174 & 0.7297 & 0.2486 & 0.950 & 27.57 & 3.30 & $4.76\times$ \\
+SD3.5 Large & TaylorSeer N4/O1/W5 & 200 & 13.005 & 0.5916 & 0.4173 & 0.833 & 28.05 & 6.47 & $2.13\times$ \\
+SD3.5 Large & TaylorSeer N6/O1/W5 & 200 & 11.146 & 0.4895 & 0.5453 & 0.316 & 27.25 & 5.58 & $2.47\times$ \\
+SD3.5 Large & VDE-core + VF image anchors NFE14 & 200 & 17.374 & 0.6830 & 0.2435 & 0.960 & 28.80 & 4.00 & $3.46\times$ \\
+SD3.5 Large & VDE-core + VF image anchors NFE10 & 200 & 14.852 & 0.5776 & 0.3628 & 0.858 & 28.49 & 2.91 & $4.75\times$ \\

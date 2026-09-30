@@ -1,0 +1,38 @@
+{
+  "raw": {
+    "psnr": 12.232874354462567,
+    "ssim": 0.400779089556984,
+    "lpips": 0.6058655474219977,
+    "generation_latency_seconds": 125.30607080078124
+  },
+  "uniform": {
+    "psnr": 21.08324009915929,
+    "ssim": 0.6888240251552176,
+    "lpips": 0.2887036360219627,
+    "generation_latency_seconds": 124.5008623046875
+  },
+  "horizon": {
+    "psnr": 22.292942179573906,
+    "ssim": 0.7205573012017542,
+    "lpips": 0.2516122131039285,
+    "generation_latency_seconds": 124.12338769531252
+  },
+  "order": {
+    "psnr": 20.539247858303565,
+    "ssim": 0.6732395244532345,
+    "lpips": 0.31189894399686174,
+    "generation_latency_seconds": 125.30580688476563
+  },
+  "structured": {
+    "psnr": 24.413386231587253,
+    "ssim": 0.7724879275961423,
+    "lpips": 0.17877489127172733,
+    "generation_latency_seconds": 124.41760839843751
+  },
+  "structured_state": {
+    "psnr": 24.389846550829617,
+    "ssim": 0.7767554809005908,
+    "lpips": 0.1602676519089275,
+    "generation_latency_seconds": 123.98092651367188
+  }
+}

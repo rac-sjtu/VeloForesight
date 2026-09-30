@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-09-22T23:22:09.244668+00:00",
+  "failure": "GPU1 observer OOM on unused inherited exact-path Spectrum feature cache at occurrence 25 step 46",
+  "scope": "observer-only harness, closed-loop generated videos and core predictor untouched",
+  "old_sha256": "5feb2cc853a6272619102e844af8dc02990253c2c72d4ea929a391c3cf26c531",
+  "new_sha256": "23db0b2b26cb43c04ed0c82d224d5e7d2014cf45c4817778e4728abd701fe883",
+  "backup": "/root/autodl-tmp/vf_ablation_wan_normalized_sigma_nfe9_20260923_formula_v2/same_state_observer.pre_exact_cache_noop.py",
+  "fix": "disable only unused feature-cache update for forced exact-50 donor trajectory",
+  "forward_policy": "manual_actual_steps=0..49 for both CFG branches; receipt still requires 50+50 exact forward calls",
+  "existing_observer_receipts_preserved": true
+}

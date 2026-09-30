@@ -1,0 +1,282 @@
+{
+  "schema": "wan.formula_v2.reconciliation.pass.v1",
+  "created_utc": "2026-09-22T17:53:27.927971+00:00",
+  "implementation_consistency": "PASS",
+  "formal_generation": "RUNNING",
+  "code_function": "exec/src/pipelines/wan_pipeline.py:_velocity_skip_predict_raw",
+  "coordinate": {
+    "builder": "exec/src/pipelines/velocity_schedule.py:build_scheduler_coordinates",
+    "mode": "normalized cumulative scheduler-sigma progress",
+    "curvature": "irregular-grid mean-interval second divided difference",
+    "tau": "sampling step minus most recent exact anchor sampling step"
+  },
+  "anchors": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    15,
+    27,
+    42
+  ],
+  "logical_nfe": 9,
+  "physical_cfg_dit_forwards": 18,
+  "arms": {
+    "raw": {
+      "formula": "T + C",
+      "switch": "velocity_skip_ablation_arm=raw; forecast_core_cap=0; curvature_core_cap=0"
+    },
+    "uniform": {
+      "formula": "alpha_T*(T+C)",
+      "switch": "velocity_skip_ablation_arm=uniform; alpha_T=0.30; forecast_core_cap=0; curvature_core_cap=0"
+    },
+    "horizon": {
+      "formula": "alpha_T/(1+tau/H_C)*(T+C)",
+      "switch": "velocity_skip_ablation_arm=horizon; alpha_T=0.30; H_C=12; external VASHRINK=0"
+    },
+    "order": {
+      "formula": "alpha_T*T + alpha_C*C",
+      "switch": "velocity_skip_ablation_arm=order; alpha_T=0.30; alpha_C=0.35; forecast_core_cap=0; curvature_core_cap=0"
+    },
+    "structured": {
+      "formula": "sequential trend admission; curvature-only attenuation/cap after trend",
+      "switch": "velocity_skip_ablation_arm=structured; forecast_core_cap=0.12; curvature_core_cap=0.012"
+    },
+    "structured_state": {
+      "formula": "Structured + StateCons/CGA",
+      "switch": "velocity_skip_ablation_arm=structured_state; VELO_STATECONS_ENABLE=1; VELO_STATECONS_CGA_ENABLE=1"
+    }
+  },
+  "common_residual": {
+    "function": "_velocity_skip_predict",
+    "gain": 0.28,
+    "beta": 0.82,
+    "decay": 8.0,
+    "residual_cap": 0.018,
+    "state_reset": "_reset_velocity_skip_runtime at per-prompt call; separate process/output per arm"
+  },
+  "smoke_receipt": "/root/autodl-tmp/vf_ablation_wan_normalized_sigma_nfe9_20260923_formula_v2/receipts/SMOKE_VALIDATION.json",
+  "smoke_passed": true,
+  "smoke_summary": [
+    {
+      "arm": "raw",
+      "frames": 81,
+      "width": 832,
+      "height": 480,
+      "cond_forwards": 9,
+      "uncond_forwards": 9,
+      "physical": 18,
+      "anchors": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        15,
+        27,
+        42
+      ],
+      "coordinate_mode": "sigma",
+      "coordinate_source": "sigma",
+      "trace_events": 49,
+      "passed": true
+    },
+    {
+      "arm": "uniform",
+      "frames": 81,
+      "width": 832,
+      "height": 480,
+      "cond_forwards": 9,
+      "uncond_forwards": 9,
+      "physical": 18,
+      "anchors": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        15,
+        27,
+        42
+      ],
+      "coordinate_mode": "sigma",
+      "coordinate_source": "sigma",
+      "trace_events": 49,
+      "passed": true
+    },
+    {
+      "arm": "horizon",
+      "frames": 81,
+      "width": 832,
+      "height": 480,
+      "cond_forwards": 9,
+      "uncond_forwards": 9,
+      "physical": 18,
+      "anchors": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        15,
+        27,
+        42
+      ],
+      "coordinate_mode": "sigma",
+      "coordinate_source": "sigma",
+      "trace_events": 49,
+      "passed": true
+    },
+    {
+      "arm": "order",
+      "frames": 81,
+      "width": 832,
+      "height": 480,
+      "cond_forwards": 9,
+      "uncond_forwards": 9,
+      "physical": 18,
+      "anchors": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        15,
+        27,
+        42
+      ],
+      "coordinate_mode": "sigma",
+      "coordinate_source": "sigma",
+      "trace_events": 49,
+      "passed": true
+    },
+    {
+      "arm": "structured",
+      "frames": 81,
+      "width": 832,
+      "height": 480,
+      "cond_forwards": 9,
+      "uncond_forwards": 9,
+      "physical": 18,
+      "anchors": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        15,
+        27,
+        42
+      ],
+      "coordinate_mode": "sigma",
+      "coordinate_source": "sigma",
+      "trace_events": 49,
+      "passed": true
+    },
+    {
+      "arm": "structured_state",
+      "frames": 81,
+      "width": 832,
+      "height": 480,
+      "cond_forwards": 9,
+      "uncond_forwards": 9,
+      "physical": 18,
+      "anchors": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        15,
+        27,
+        42
+      ],
+      "coordinate_mode": "sigma",
+      "coordinate_source": "sigma",
+      "trace_events": 49,
+      "passed": true
+    }
+  ],
+  "unit_arithmetic_audit": {
+    "status": "PASS",
+    "alpha_t": 0.3,
+    "alpha_c": 0.35,
+    "h_c": 12.0,
+    "rows": [
+      {
+        "arm": "raw",
+        "max_abs_error_to_formula": 8.881784197001252e-16,
+        "core_caps_enabled": false,
+        "tau": 8,
+        "formula": "T + C"
+      },
+      {
+        "arm": "uniform",
+        "max_abs_error_to_formula": 0.0,
+        "core_caps_enabled": false,
+        "tau": 8,
+        "formula": "alpha_T * (T + C)"
+      },
+      {
+        "arm": "horizon",
+        "max_abs_error_to_formula": 0.0,
+        "core_caps_enabled": false,
+        "tau": 8,
+        "formula": "alpha_T / (1 + tau/H_C) * (T + C)"
+      },
+      {
+        "arm": "order",
+        "max_abs_error_to_formula": 0.0,
+        "core_caps_enabled": false,
+        "tau": 8,
+        "formula": "alpha_T*T + alpha_C*C"
+      },
+      {
+        "arm": "structured",
+        "core_caps_enabled": true,
+        "curvature_cap_reference": "trend_updated_velocity",
+        "tau": 8,
+        "formula": "sequential trend admission; curvature-only horizon attenuation and cap after trend"
+      },
+      {
+        "arm": "structured_state",
+        "core_caps_enabled": true,
+        "curvature_cap_reference": "trend_updated_velocity",
+        "tau": 8,
+        "formula": "sequential trend admission; curvature-only horizon attenuation and cap after trend"
+      }
+    ]
+  },
+  "numerical_main_helper_equivalence": {
+    "structured_max_abs": 0.0,
+    "structured_state_core_max_abs": 0.0,
+    "basis": "same history/tensor inputs"
+  },
+  "observer": {
+    "script": "/root/autodl-tmp/vf_ablation_wan_normalized_sigma_nfe9_20260923_formula_v2/same_state_observer.py",
+    "donor": "isolated Full50 exact trajectory, same prompt and seed",
+    "shared_targets": 41,
+    "writeback": "none; observer returns original scheduler result and does not write latent/solver/history/residual/StateCons",
+    "counting": "separate observer logical/physical counters"
+  },
+  "prompt_manifest": {
+    "path": "/root/autodl-tmp/vf_ablation_wan_normalized_sigma_nfe9_20260923_formula_v2/prompts_32.txt",
+    "sha256": "c6f69aa456e51218e9ab73e2a9a7bfceb637d02e9f190fa8df89b37263ad97b0",
+    "source": "first 32 global-index rows of frozen Wan seed-42 manifest",
+    "historical_six_arm_manifest": "absent; explicitly not substituted"
+  },
+  "full50_pairing": {
+    "path": "HOLDLAST_WAN_20260920/evaluation32_v5/evaluation32_manifest.json",
+    "sha256": "93e830c47d8af50dbea45a5fd579252dee2173194cfd1da3cc18c63f7f4f722921",
+    "access": "read-only"
+  },
+  "runtime_trace_note": "The smoke trace records actual coordinate, anchors, skip/calibration events, and counters. The v2 code returns formula/T-C scale metadata but existing trace serialization strips those extra fields. An isolated instrumented audit replay is scheduled for the first free-GPU boundary; no formal output is treated as its replacement."
+}

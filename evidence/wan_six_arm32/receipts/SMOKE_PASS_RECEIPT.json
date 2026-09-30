@@ -1,0 +1,51 @@
+{
+  "schema": "wan.formula_v2.smoke.pass.v1",
+  "status": "PASS",
+  "created_utc": "2026-09-22T17:49:47.845704+00:00",
+  "scope": "six-arm normalized-sigma closed-loop ablation",
+  "validation_receipt": "/root/autodl-tmp/vf_ablation_wan_normalized_sigma_nfe9_20260923_formula_v2/receipts/SMOKE_VALIDATION.json",
+  "formula_unit_audit": "/root/autodl-tmp/vf_ablation_wan_normalized_sigma_nfe9_20260923_formula_v2/audit/FORMULA_UNIT_AUDIT.json",
+  "six_arms": [
+    "raw",
+    "uniform",
+    "horizon",
+    "order",
+    "structured",
+    "structured_state"
+  ],
+  "exact_steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    15,
+    27,
+    42
+  ],
+  "logical_nfe": 9,
+  "cfg_branch_count": 2,
+  "physical_dit_forwards": 18,
+  "full32_plan": {
+    "gpu0": [
+      "raw",
+      "uniform",
+      "horizon"
+    ],
+    "gpu1": [
+      "order",
+      "structured",
+      "structured_state"
+    ],
+    "occurrences_per_arm": 32,
+    "total_closed_loop_videos": 192
+  },
+  "frozen_hashes": {
+    "FROZEN_FORMULA_MANIFEST.json": "d2b3449a941a22274eec1f89e05b1daac6f2788b7f7cb2b2139e212cc76e1764",
+    "run_arm.sh": "6bf9600e2a2b0f3940e9cf2afa7db03e1fc66ade217ac0eaccb6bd3b0a7be019",
+    "exec/src/pipelines/wan_pipeline.py": "17b3ed9584e7eefc6e967f13b3f6758b2ef5ab50ff6b3eea8dbc17da3eb8c35c",
+    "exec/src/text_to_video_trace.py": "ffe5eb004c5a7b14a9484a76436304d8e5e1759873e1e71ed95d3e18a38b2877",
+    "same_state_observer.py": "dc1e71ee3871846c8699b44f4784779a0f6b12aef132381c0fc0609fefabe576"
+  }
+}
