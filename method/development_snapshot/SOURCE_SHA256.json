@@ -1,0 +1,167 @@
+{
+  "schema": "velofore.development-snapshot-sha256.v1",
+  "identity": "unverified development candidate, not production",
+  "original_local_path": "../work/wan_simple_shrink_cap_nfe9/payload/exec",
+  "files": {
+    "configs/algo/nocache.yaml": {
+      "sha256": "f6d4ce1f1a7362e5fe52955f5d05366fcaffdc23d66b54dfd8ca728215f04110",
+      "bytes": 91
+    },
+    "configs/algo/spectrum.yaml": {
+      "sha256": "4216a9bddf983bb2b6b85c8c1e28fbe3213c7c0f96a1bbe510449e5d006170dd",
+      "bytes": 78
+    },
+    "configs/algo/velocity_chebyshev_9f_late.yaml": {
+      "sha256": "77c01b6e241d893ad9c1d4f5995c6415ee2d86929dbe14a8c6e139d06107ea0d",
+      "bytes": 1340
+    },
+    "configs/algo/velocity_sccv_detail_v1.yaml": {
+      "sha256": "2d43a6da47288f90110e000c370f1d5e7cac99d29c287736f3b60ea096dca078",
+      "bytes": 943
+    },
+    "configs/algo/velocity_sccv_detail_v2.yaml": {
+      "sha256": "2d43a6da47288f90110e000c370f1d5e7cac99d29c287736f3b60ea096dca078",
+      "bytes": 943
+    },
+    "configs/algo/velocity_sccv_late40_v1.yaml": {
+      "sha256": "3aa7ec4c8fd39a511b299199b84a2fd3ae3470cd381bfd4e0a23d84b899c8816",
+      "bytes": 944
+    },
+    "configs/algo/velocity_sccv_sf_9f_late.yaml": {
+      "sha256": "8352efcb330e3daa88362cb8749de6a85f61c20048617b04e075ea50a79560a3",
+      "bytes": 706
+    },
+    "configs/base.yaml": {
+      "sha256": "c4bb93b7e92d256f0091ee95ab7a90bc0df432ada3747233d506f5dc315a85c9",
+      "bytes": 267
+    },
+    "configs/model/flux.yaml": {
+      "sha256": "afae505c9da9cd5871d976fd8570336fd89146c8ab4b7a58e05e7c26840e794c",
+      "bytes": 99
+    },
+    "configs/model/hunyuan.yaml": {
+      "sha256": "d971642ba28de309ca26e78b80d6adbaa45c0f834609fc6fd6d32379b36eafac",
+      "bytes": 156
+    },
+    "configs/model/sd3-5.yaml": {
+      "sha256": "3bf165be6413f359344546b6d031e2e54e3124196051bb38fa0a8ec91e5f5a7d",
+      "bytes": 110
+    },
+    "configs/model/sdxl.yaml": {
+      "sha256": "a639f0fa0db70dcb94644e2d9fdf1901d34be2ff99a5e4d3b569626dd65cbe75",
+      "bytes": 91
+    },
+    "configs/model/wan14b.yaml": {
+      "sha256": "3dacbccaa24bcd86b9d5b4e8f7f08bdb386c7d4d6fecde72934fd3a8dfb95bed",
+      "bytes": 150
+    },
+    "src/cache_functions/cache_init.py": {
+      "sha256": "16daa43e9b98586473c66cc0d85628ea09a0b0aca30061ce642df0bfcb094635",
+      "bytes": 2791
+    },
+    "src/pipelines/flux_forward.py": {
+      "sha256": "355fa5d7b2d96ff6b507d56cb36294755b9e997f6093f4e4e9b246e71d7583e6",
+      "bytes": 10479
+    },
+    "src/pipelines/hunyuan_forward.py": {
+      "sha256": "acaf93b4a1af773a900c5c0a527120731865dfd79d1403705cb9aefd50ad68ea",
+      "bytes": 6722
+    },
+    "src/pipelines/hunyuan_pipeline.py": {
+      "sha256": "669744d094487e9b3f1b102203f255242bcabe2be945b10ac2244ab3dd3c540c",
+      "bytes": 96968
+    },
+    "src/pipelines/hunyuan_pipeline_taylor.py": {
+      "sha256": "a81da6fba95f0772990390fb9d7bfd74361fed01073ad4f6e0660955abc3ab83",
+      "bytes": 37923
+    },
+    "src/pipelines/sd3_forward.py": {
+      "sha256": "1ac157b55a0f84b7b9a0896f9ddf2d72df179b50557babb51964d6d172c83a00",
+      "bytes": 7554
+    },
+    "src/pipelines/sd3_pipeline.py": {
+      "sha256": "0c7c6b70b675d30c3b7ca355857d8875bca9a6ac57932ee4172122ab9716b32c",
+      "bytes": 19148
+    },
+    "src/pipelines/sdxl_forward.py": {
+      "sha256": "a7ef2f09096b389a2f77d9c5218ea69ccbb5dcd7dc4add18cfa165a5af6927f5",
+      "bytes": 15726
+    },
+    "src/pipelines/sdxl_pipeline.py": {
+      "sha256": "42df6cf33aecfee82d2823a883bd212d3f316639eb830c8fd432b0029fa4a586",
+      "bytes": 25922
+    },
+    "src/pipelines/velocity_schedule.py": {
+      "sha256": "8509c86274dd2c3bf2ee745e92ab63fb049fe1d64835a32bfd1ca0e9e8adcf0b",
+      "bytes": 7045
+    },
+    "src/pipelines/wan_forward.py": {
+      "sha256": "d66dd0c5f87dbac012493ffd368c4c81e9c0671cadb46ffa6240379f826e60da",
+      "bytes": 50465
+    },
+    "src/pipelines/wan_pipeline.py": {
+      "sha256": "7c5d424ef8943fb41514dcee3177c0bdb2e961bc7be43ad5dd6f455babc614d3",
+      "bytes": 199635
+    },
+    "src/text_to_image.py": {
+      "sha256": "c1587ce2a1158b624cff3a2d77e02ad98addb12c3205c95013147e92705af96a",
+      "bytes": 5169
+    },
+    "src/text_to_image_sdxl.py": {
+      "sha256": "f6d42155adbd7f07b504de5f051e704b519b44bd41017a4116531d782c510963",
+      "bytes": 4797
+    },
+    "src/text_to_latent_trajectory_indexed.py": {
+      "sha256": "d19b2b9fb6718727387c719bc34d1db6c82478cccf33c92984a35d323c42840a",
+      "bytes": 69664
+    },
+    "src/text_to_video.py": {
+      "sha256": "4851d5166059d233104b1f1eada1a7ffb362731ac299e9a79bd40bbaf68d6adc",
+      "bytes": 65738
+    },
+    "src/text_to_video2.py": {
+      "sha256": "7e63fcf4523ed0796239a66aed81c92983c165e588c3e851e155edb5bdac0661",
+      "bytes": 65605
+    },
+    "src/text_to_video_fixedseed_indexed.py": {
+      "sha256": "551d5f0a93e14c3503107408afcaebb2c531e2372f0b4f87d30562d7456fd186",
+      "bytes": 6890
+    },
+    "src/text_to_video_full946_indexed.py": {
+      "sha256": "a9204acfc1d772c6f3e4ebdcbae32d8868ba7e882ada2df0d1c87d495087135e",
+      "bytes": 65805
+    },
+    "src/text_to_video_trace.py": {
+      "sha256": "34690546afb33b16e2dd0323efdd458bbd747565eee7bab86ce96e86f639cf9d",
+      "bytes": 80191
+    },
+    "src/text_to_video_trace_fixedseed.py": {
+      "sha256": "85078b93853f442515d121eaac65e0bfc874a5c106410b79b9f8e1b9ab6ec425",
+      "bytes": 78880
+    },
+    "src/utils/__init__.py": {
+      "sha256": "6a7d4190bddbd431fb22b62e82b3bce7fea530670d383815e092248aea5d6b90",
+      "bytes": 2501
+    },
+    "src/utils/basis_utils.py": {
+      "sha256": "93d850374a1c678bbcfaeda889f2efea686d08cc29bf68811071925ad041d81d",
+      "bytes": 9917
+    },
+    "src/utils/dualspace_diag.py": {
+      "sha256": "7e74ef5cd249aee134fdeb64466a3822cd9fa3ec49570d8ebbadf2141bb44372",
+      "bytes": 8889
+    },
+    "src/utils/head_transport_diag.py": {
+      "sha256": "908947e7f3d68a3252cb744e9e12d9c596e21050701ccb27a72c32d46134e959",
+      "bytes": 17649
+    },
+    "src/utils/ort_diag.py": {
+      "sha256": "679b8839310858eec31bd11bb94914aaf12d988e6dc2d01521599363c7adedd9",
+      "bytes": 10757
+    },
+    "src/utils/velocity_predictor_zoo.py": {
+      "sha256": "27a6dce2eb0b0cf2df45f07cc2e94a69ec3fe5eb6ebeaa27b9dfc969428b85e4",
+      "bytes": 11919
+    }
+  }
+}

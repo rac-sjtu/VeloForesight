@@ -1,0 +1,32 @@
+algo_name: "velocity_skip"
+w: 1.0
+m: 4
+lam: 0.1
+taylor_order: 1
+taylor2_min_k: 0.0
+velocity_skip_actual_steps: [0, 1, 2, 3, 4, 5, 12, 19, 30, 40]
+velocity_skip_predictor: "sccv"
+velocity_skip_blend: 0.30
+velocity_skip_history: 3
+velocity_skip_forecast_clip_ratio: 0.12
+velocity_skip_forecast_low_freq_ratio: 1.0
+velocity_skip_curvature_gain: 0.35
+velocity_skip_curvature_clip_ratio: 0.012
+velocity_skip_curvature_decay: 12.0
+velocity_skip_clip_ratio: 0.018
+velocity_skip_residual_gain: 0.28
+velocity_skip_residual_beta: 0.82
+velocity_skip_decay: 8.0
+velocity_skip_low_freq_ratio: 1.0
+velocity_skip_min_alignment: -0.05
+velocity_skip_trace_mode: "summary"
+latent_feedback: false
+video_self_contrast: false
+
+# Detail-Preserving SCCV v1
+velocity_skip_detail_feedback: false
+velocity_skip_detail_freq_ratio: 0.65
+velocity_skip_detail_gain: 0.18
+velocity_skip_detail_clip_ratio: 0.006
+velocity_skip_detail_beta: 0.82
+velocity_skip_detail_decay: 6.0

@@ -1,0 +1,39 @@
+# Pure Velocity-Chebyshev baseline.
+# This keeps the original 10 full-forward anchors and replaces only the SCCV/Taylor predictor.
+algo_name: "velocity_skip"
+w: 1.0
+m: 4
+lam: 0.1
+taylor_order: 1
+taylor2_min_k: 0.0
+
+# Full denoiser evaluations. Only their real noise_pred / velocity values enter the Chebyshev fit.
+velocity_skip_actual_steps: [0, 1, 2, 3, 4, 6, 11, 19, 30, 44]
+velocity_skip_predictor: "chebyshev"
+velocity_skip_history: 5
+
+# Chebyshev ridge regression over the global 50-step sampling index domain [0, 49].
+# degree=4 matches Spectrum's default polynomial order.
+velocity_skip_cheb_degree: 4
+velocity_skip_cheb_ridge: 0.1
+velocity_skip_cheb_time_min: 0.0
+velocity_skip_cheb_time_max: 49.0
+
+# Disabled: these belong to the SCCV/Taylor and residual-correction methods, not this pure baseline.
+velocity_skip_blend: 1.0
+velocity_skip_forecast_clip_ratio: 0.0
+velocity_skip_forecast_low_freq_ratio: 1.0
+velocity_skip_curvature_gain: 0.0
+velocity_skip_curvature_clip_ratio: 0.0
+velocity_skip_curvature_decay: 12.0
+velocity_skip_clip_ratio: 0.0
+velocity_skip_residual_gain: 0.0
+velocity_skip_residual_beta: 0.82
+velocity_skip_decay: 8.0
+velocity_skip_low_freq_ratio: 1.0
+velocity_skip_min_alignment: -0.05
+velocity_skip_detail_feedback: false
+velocity_skip_trace_mode: "summary"
+
+latent_feedback: false
+video_self_contrast: false
