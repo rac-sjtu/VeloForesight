@@ -1,0 +1,21 @@
+{
+  "status": "candidate-paper-reported; runtime source not verified",
+  "backbone": "HunyuanVideo",
+  "source": "paper/candidate_current/paper/sections/appendix.tex, image/video configuration and executed schedules",
+  "prediction_coordinate": "sampling step",
+  "curvature_normalization": "latest anchor interval, legacy",
+  "scheduler": "FlowMatchEulerDiscreteScheduler",
+  "scheduler_updates": 50,
+  "precision": "bfloat16",
+  "resolution_width_height": [960, 544],
+  "frames": 61,
+  "fps": 24,
+  "guidance_scale": 6.0,
+  "cfg_execution": "one guided feature-call branch per exact step",
+  "paper_seed": 42,
+  "prompt_manifest": "not included as a verified FULL946 generation manifest",
+  "budgets": {"9": {"exact_indices": [0,1,2,3,4,8,18,32,45], "logical_nfe": 9, "expected_physical_feature_calls": 9}, "13": {"exact_indices": [0,1,2,3,4,6,10,15,21,28,35,42,47], "logical_nfe": 13, "expected_physical_feature_calls": 13}},
+  "control_parameter_reference": "profiles/shared_paper_parameters.json",
+  "checkpoint_path": "user-supplied local path required",
+  "runtime_environment": "not yet verified"
+}

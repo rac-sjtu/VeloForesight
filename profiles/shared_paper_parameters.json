@@ -1,0 +1,7 @@
+{
+  "status": "candidate-paper-reported; production configuration identity not verified",
+  "source": "paper/candidate_current/paper/sections/appendix.tex, Tables of predictor and feedback parameters",
+  "structured_predictor": {"trend_gain": 0.30, "curvature_gain": 0.35, "curvature_attenuation_steps": 12, "relative_trend_radius": 0.12, "relative_curvature_radius": 0.012},
+  "residual_calibration": {"gain": 0.28, "ema_retention": 0.82, "attenuation_steps": 8, "relative_radius": 0.018, "pre_ema_cap_factor": 0.75, "minimum_alignment": -0.05, "initial_alignment": 0.5},
+  "state_feedback": {"coefficient": 0.35, "pre_gain_radius": 0.05, "final_relative_radius": 0.065, "small_correction_gain": 0.45, "phase_gain": 0.35, "modulation_min": 0.65, "modulation_max": 1.40, "post_final_anchor_scale": 4}
+}
