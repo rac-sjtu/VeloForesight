@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "source": "evidence/wan_six_arm32",
+  "source_per_prompt_observers": 32,
+  "source_metric_rows_per_arm": 32,
+  "arms": [
+    "raw",
+    "uniform",
+    "horizon",
+    "order",
+    "structured",
+    "structured_state"
+  ],
+  "bootstrap": "10000 paired occurrence resamples, NumPy default_rng seed 42",
+  "validated_against_archived": [
+    "TABLE3_METRICS.json",
+    "APPENDIX_TABLE11_INTERVENTION_MATRIX.json",
+    "APPENDIX_TABLE12_PAIRED_ENDPOINT_DIFFERENCES.json"
+  ],
+  "metric_difference_direction": "arm minus structured_state"
+}

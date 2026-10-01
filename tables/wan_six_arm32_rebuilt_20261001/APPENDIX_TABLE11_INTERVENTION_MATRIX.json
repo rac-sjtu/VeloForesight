@@ -1,0 +1,71 @@
+{
+  "schema": "wan.ablation.normalized_sigma.formula_v2.table11",
+  "rows": [
+    {
+      "arm": "raw",
+      "core_increment": "T+C",
+      "normalized_sigma_coordinate": true,
+      "mean_interval_curvature": true,
+      "elapsed_step_horizon": false,
+      "trend_curvature_core_caps": false,
+      "residual_calibration": true,
+      "StateCons": false,
+      "CGA_gain_modulation": false
+    },
+    {
+      "arm": "uniform",
+      "core_increment": "alpha_T*(T+C)",
+      "normalized_sigma_coordinate": true,
+      "mean_interval_curvature": true,
+      "elapsed_step_horizon": false,
+      "trend_curvature_core_caps": false,
+      "residual_calibration": true,
+      "StateCons": false,
+      "CGA_gain_modulation": false
+    },
+    {
+      "arm": "horizon",
+      "core_increment": "alpha_T/(1+tau/H_C)*(T+C)",
+      "normalized_sigma_coordinate": true,
+      "mean_interval_curvature": true,
+      "elapsed_step_horizon": true,
+      "trend_curvature_core_caps": false,
+      "residual_calibration": true,
+      "StateCons": false,
+      "CGA_gain_modulation": false
+    },
+    {
+      "arm": "order",
+      "core_increment": "alpha_T*T+alpha_C*C",
+      "normalized_sigma_coordinate": true,
+      "mean_interval_curvature": true,
+      "elapsed_step_horizon": false,
+      "trend_curvature_core_caps": false,
+      "residual_calibration": true,
+      "StateCons": false,
+      "CGA_gain_modulation": false
+    },
+    {
+      "arm": "structured",
+      "core_increment": "sequential trend admission then curvature-only horizon attenuation and curvature cap against trend-updated velocity",
+      "normalized_sigma_coordinate": true,
+      "mean_interval_curvature": true,
+      "elapsed_step_horizon": true,
+      "trend_curvature_core_caps": true,
+      "residual_calibration": true,
+      "StateCons": false,
+      "CGA_gain_modulation": false
+    },
+    {
+      "arm": "structured_state",
+      "core_increment": "structured plus StateCons/CGA",
+      "normalized_sigma_coordinate": true,
+      "mean_interval_curvature": true,
+      "elapsed_step_horizon": true,
+      "trend_curvature_core_caps": true,
+      "residual_calibration": true,
+      "StateCons": true,
+      "CGA_gain_modulation": true
+    }
+  ]
+}

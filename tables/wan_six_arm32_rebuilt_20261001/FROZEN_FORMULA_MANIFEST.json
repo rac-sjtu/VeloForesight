@@ -1,0 +1,54 @@
+{
+  "schema": "wan.normalized_sigma.six_arm.formula_v2",
+  "status": "FROZEN_PRE_SMOKE",
+  "supersedes": "vf_ablation_wan_normalized_sigma_nfe9_20260923_run1 for formula mismatch only; retained read-only",
+  "backbone": "Wan2.1-14B Diffusers",
+  "seed": 42,
+  "prompt_count": 32,
+  "prompt_source": "/root/autodl-tmp/HOLDLAST_WAN_20260920/manifests/HOLDLAST_WAN_32_MANIFEST.json; first 32 global_idx of frozen Wan VBench seed42 manifest",
+  "prompt_file_sha256": "c6f69aa456e51218e9ab73e2a9a7bfceb637d02e9f190fa8df89b37263ad97b0",
+  "full50_pair_map": "/root/autodl-tmp/HOLDLAST_WAN_20260920/evaluation32_v5/evaluation32_manifest.json",
+  "full50_pair_map_sha256": "93e830c47d8af50dbea45a5fd579252dee2173194cfd1da3c18c63f7f4f72921",
+  "scheduler_coordinate": "normalized cumulative scheduler sigma progress",
+  "curvature": "irregular-grid second divided difference, mean interval normalization",
+  "anchors": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    15,
+    27,
+    42
+  ],
+  "logical_nfe": 9,
+  "physical_dit_forwards": 18,
+  "frozen_constants": {
+    "alpha_t": 0.3,
+    "alpha_c": 0.35,
+    "h_c_sampling_steps": 12.0,
+    "residual_gain": 0.28,
+    "residual_beta": 0.82,
+    "residual_decay": 8.0,
+    "residual_clip_ratio": 0.018
+  },
+  "arms": {
+    "raw": "T+C",
+    "uniform": "alpha_T*(T+C)",
+    "horizon": "alpha_T/(1+tau/H_C)*(T+C)",
+    "order": "alpha_T*T+alpha_C*C",
+    "structured": "sequential trend admission then curvature-only horizon attenuation and curvature cap against trend-updated velocity",
+    "structured_state": "structured plus StateCons/CGA"
+  },
+  "core_caps": {
+    "raw": false,
+    "uniform": false,
+    "horizon": false,
+    "order": false,
+    "structured": true,
+    "structured_state": true
+  },
+  "residual_calibration": "all arms, branch-local; StateCons and CGA only structured_state",
+  "old_prompt_manifest_status": "the exact historical six-arm manifest is absent; the 32 prompt and Full50 pairing manifests are present and hash-identified. This is a regenerated controlled ablation, not a relabeling of historic Table 3 evidence."
+}

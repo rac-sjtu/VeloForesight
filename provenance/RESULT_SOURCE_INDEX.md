@@ -14,3 +14,9 @@ This index records only files currently copied into this private staging reposit
 | Multi-seed robustness | `paper/candidate_current/paper/generated/table_multiseed.tex` | Typeset candidate table only. Need seed-level records/receipts and bootstrap protocol for regeneration. |
 
 Existing Quality aggregates must be taken from each exact seven-dimension official run, not a different batch or a Total/Semantic field. Generation latency comes from per-output generation metadata and its experiment-specific timing subset; evaluation runtime is not a substitute. No absent result is filled from a different NFE, coordinate, donor, or diagnostic.
+
+The four files in `profiles/` are searchable indices of the candidate paper's
+settings, not output receipts or original production YAML. The local candidate
+source under `method/development_snapshot/` is not matched to the FULL946
+execution identity. `tools/check_profiles.py` and
+`tools/verify_development_snapshot.py` check internal consistency only.
