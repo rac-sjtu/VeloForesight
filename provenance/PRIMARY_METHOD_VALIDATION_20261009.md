@@ -10,6 +10,7 @@ No model inference, scoring, generation, or result mutation was performed.
 | Wan NFE9/NFE13 | `method/run_development_video.py` printed one-prompt plans with 9 and 13 exact indices from `profiles/wan2_1_14b.json` | PASS for plan/config only |
 | Hunyuan NFE9/NFE13 | Same entry printed 9 and 13 exact indices from `profiles/hunyuanvideo.json` | PASS for plan/config only |
 | Offline preflight | `--execute` with a nonexistent checkpoint returned an error before model loading | PASS |
+| Child-process reporting | Wrapper requires exactly one matching MP4/JSON pair after the archived launcher exits | Static guard added; GPU path not exercised |
 | Image code binding | Direct source inspection of `src/text_to_image.py` found only `nocache` and `spectrum` branches | No primary VF image entry available |
 | Credentials | `tools/scan_sensitive.py` scanned 643 files and reported zero findings | PASS before committing |
 

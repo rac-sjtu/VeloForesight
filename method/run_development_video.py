@@ -106,7 +106,17 @@ def main() -> int:
                 "PYTHONPATH": str(SNAPSHOT / "src"),
                 "CUDA_VISIBLE_DEVICES": str(args.gpu)})
     env.update(STATE_ENV)
-    return subprocess.call(plan["command"], cwd=SNAPSHOT, env=env)
+    result = subprocess.call(plan["command"], cwd=SNAPSHOT, env=env)
+    if result:
+        return result
+    # The archived launcher joins child processes without propagating their
+    # exit codes. Require the one requested video/receipt pair before success.
+    sample_dir = args.output.resolve() / f"development_{args.backbone}_nfe{args.budget}_smoke"
+    videos = list(sample_dir.glob("*.mp4"))
+    if len(videos) != 1 or not videos[0].with_suffix(".json").is_file():
+        print("candidate smoke did not produce exactly one video/metadata pair", file=sys.stderr)
+        return 3
+    return 0
 
 
 if __name__ == "__main__":
