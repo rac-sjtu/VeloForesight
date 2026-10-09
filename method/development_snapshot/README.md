@@ -18,3 +18,9 @@ The separate `profiles/` files record published schedules and per-backbone
 settings with an explicit evidence level. They do not rewrite this snapshot.
 The main missing artifact is the frozen production source bundle with its
 original execution receipt and matching per-backbone environment exports.
+
+`../run_development_video.py` is a one-prompt, offline wrapper for this exact
+snapshot. Its default mode only validates the reported anchor list and prints
+the candidate command. It does not establish equivalence to a production run.
+The image entry `src/text_to_image.py` binds `nocache` and `spectrum` only; no
+primary VF FLUX/SD3.5 entry is present in this snapshot.

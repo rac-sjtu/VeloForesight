@@ -12,6 +12,7 @@ This repository is a private post-submission reproduction archive for the VeloFo
 - `evidence/` holds existing local Figure 3, Wan ablation, DrawBench200 baseline, and Wan protocol artifacts. Each source is described in [evidence/README.md](evidence/README.md).
 - `baselines/image_drawbench200/` is the unchanged runner and frozen configuration retrieved from 24928 for the eight TaylorSeer/VDE adapted image baseline arms. Its [README](baselines/image_drawbench200/README.md) gives the exact offline path setup, dependency snapshot and a one-prompt inference command. It is not the primary VeloForesight image implementation.
 - `method/development_snapshot/` holds 40 byte-for-byte local development Python/YAML files with a SHA256 manifest. The [source note](method/development_snapshot/README.md) explains why it is not a verified production entry point.
+- [Primary-method source reconciliation](provenance/PRIMARY_METHOD_SOURCE_STATUS.md) locates each backbone's available source, entry, configuration, and environment evidence, and describes the content differences behind mismatched hashes.
 - `profiles/` gives distinct paper-reported Wan, Hunyuan, FLUX and SD3.5 configuration indices, with explicit provenance and uncertainty. It includes the actual displayed anchors, coordinate and curvature distinctions, CFG and physical-call accounting, and a shared scalar-parameter reference. These files are not executable replacements for the original runner configs.
 - [provenance/RESULT_SOURCE_INDEX.md](provenance/RESULT_SOURCE_INDEX.md) maps the requested tables to available records and marks aggregate-only gaps.
 - `tools/audit_local_candidates.py` checks the current source and ZIP against an older source-package manifest. Its mismatches are evidence of version drift, not a reason to alter the paper.
@@ -41,8 +42,17 @@ python image_generate.py --backbone FLUX --arm vde_nfe14 --identity
 python image_generate.py --backbone FLUX --arm vde_nfe14 --start 0 --stop 1
 ```
 
-The same runner accepts `SD35` and arms `taylor_n4`, `taylor_n6`, `vde_nfe10`, and `vde_nfe14`; these are **adapted baselines**, not VeloForesight primary runs. The real primary Wan/Hunyuan/FLUX/SD3.5 inference commands cannot yet be stated safely: the original production source bundle, checkpoint mappings and separate environment exports have not been matched to the frozen output receipts. The copied development candidate has an old NFE10 YAML and several source hash mismatches. No generated command is presented as if it produced the main tables.
+The same runner accepts `SD35` and arms `taylor_n4`, `taylor_n6`, `vde_nfe10`, and `vde_nfe14`; these are **adapted baselines**, not VeloForesight primary runs.
 
-An older development environment is recorded in [provenance/HISTORICAL_ENVIRONMENT.md](provenance/HISTORICAL_ENVIRONMENT.md), explicitly separate from final per-backbone environment pins. The actual Linux image-baseline conda package export is [environments/velof_image_conda_24928.txt](environments/velof_image_conda_24928.txt); install it with `conda create --name velof-image --file environments/velof_image_conda_24928.txt`. It is not a verified environment for the four primary VeloForesight backbones. Upstream attribution and license handling are noted in [THIRD_PARTY.md](THIRD_PARTY.md).
+For the archived **Wan/Hunyuan development candidate**, this offline wrapper checks a reported NFE9/13 anchor list and prints its one-prompt plan without loading a model:
+
+```bash
+python method/run_development_video.py --backbone wan --budget 9 --checkpoint /local/Wan2.1-14B --prompts /local/prompts.txt --output /local/new-smoke
+python method/run_development_video.py --backbone hunyuan --budget 13 --checkpoint /local/HunyuanVideo --prompts /local/prompts.txt --output /local/new-smoke
+```
+
+Add `--gpu 0 --execute` only after verifying that GPU 0 is idle, the local checkpoint and prompt file exist, and the output location is new. This runs the saved **development candidate**, not a confirmed production implementation. The real primary Wan/Hunyuan/FLUX/SD3.5 commands cannot yet be stated safely: the production source bundle, checkpoint mappings, and separate environment exports have not been matched to the frozen output receipts. The copied development YAML has an older NFE10 schedule and several source hash mismatches. The image snapshot contains no VF binding, so no primary FLUX/SD3.5 inference command is claimed.
+
+An older development environment is recorded in [provenance/HISTORICAL_ENVIRONMENT.md](provenance/HISTORICAL_ENVIRONMENT.md), explicitly separate from final per-backbone environment pins. [Environment status](environments/PRIMARY_RUNTIME_STATUS.md) explains which versions are observed and which remain unverified. The actual Linux image-baseline conda package export is [environments/velof_image_conda_24928.txt](environments/velof_image_conda_24928.txt); install it with `conda create --name velof-image --file environments/velof_image_conda_24928.txt`. It is not a verified environment for the four primary VeloForesight backbones. Upstream attribution and license handling are noted in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 Model checkpoints, evaluation weights, complete videos, conda environments, and caches are deliberately excluded from Git. The future runtime will require explicit local paths, `HF_HUB_OFFLINE=1`, and `TRANSFORMERS_OFFLINE=1`; no command will implicitly fetch weights.
