@@ -1,125 +1,29 @@
 # Primary-method source reconciliation (post-submission)
 
-This is a content inspection of the material currently in this archive and the
-local `../work` copies. It does not identify a submitted or FULL946 production
-tree. A SHA256 mismatch cannot be classified against a frozen version when that
-version's bytes are absent. The `submission-v1` tag remains separate.
+This is a read-only recovery from host 27838 on 2026-10-09. It compares actual file contents and execution binding, not just modification times. `submission-v1` remains separate: no recovered tree has been proven identical to the submitted source package or every final main-table run.
 
 ## Wan2.1-14B
 
-- **Available code:** `method/development_snapshot/src/pipelines/wan_pipeline.py`,
-  `wan_forward.py`, `velocity_schedule.py`, and
-  `src/text_to_video_full946_indexed.py`; their local origin is
-  `../work/wan_simple_shrink_cap_nfe9/payload/exec`. The matching `src/utils`
-  support files are included in the snapshot. This is a development candidate.
-- **Known executed but different scope:**
-  `evidence/wan_ablation/code/wan_ev_final_replay.py` ran a 32-occurrence
-  same-state donor diagnostic and imports the external frozen tree
-  `/root/autodl-tmp/HOLDLAST_WAN_20260920/code/holdlast_spectrum/src`.
-  Its source hashes are in `evidence/wan_ablation/config/PREFLIGHT_RECEIPT.json`.
-  The FULL946 NFE9/13 video manifests are indexed in
-  `evidence/wan_main_protocol/`; they do not contain the pipeline source.
-- **Configuration:** `profiles/wan2_1_14b.json` records the candidate-paper
-  NFE9/13 anchors, normalized scheduler-noise coordinate and mean-interval
-  curvature. The copied `configs/algo/velocity_sccv_sf_9f_late.yaml` instead
-  selects an older *ten*-anchor schedule. That is a **parameter/schedule
-  difference**, not a formatting change. The wrapper
-  `method/run_development_video.py` overrides that list for a one-prompt
-  candidate smoke; its final-production identity is unverified.
-- **Content comparison:** the local
-  `../work/wan_simple_shrink_cap_nfe9/frozen/exec/src/pipelines/wan_pipeline.py`
-  differs from the copied payload file by an added `simple_cap` branch, its two
-  arguments, and a trailing newline. This is an **algorithm branch addition**
-  for a separately named ablation; the common branches are otherwise identical
-  in that local pair. Neither local file has the old frozen diagnostic SHA256
-  `0d0ec823...` in `SOURCE_IDENTITY.wan.json`. The bytes for that frozen file
-  are not archived here, so its precise difference from this candidate is
-  **not classifiable**. `wan_forward.py` and `velocity_schedule.py` *do* match
-  that older diagnostic identity byte-for-byte; this does not establish the
-  later main-run pipeline identity.
-- **Environment:** `provenance/HISTORICAL_ENVIRONMENT.md` has an older version
-  clue. An exact final Wan environment export is absent. The only complete
-  conda export in this repo belongs to the later image baseline host.
-- **Missing for production:** exact FULL946 `wan_pipeline.py`, its source
-  manifest/launch receipt, matching NFE9/13 config and prompt/seed manifest,
-  checkpoint mapping, and environment export.
+The host contains an executed Wan SPGS NFE9/13 FULL946 source tree at `/root/autodl-tmp/VeloForesight/final_unified_global_base_20260828/full946_exec/{src,configs}`. The original launcher `/root/autodl-tmp/spgs_nfe9_13_20260902/scripts/run_spgs_wan_full946.sh` pin-checks the actual driver, Wan pipeline/forward and schedule manifest, then invokes both FULL946 arms. Copies are in `method/frozen_video_20260902/`. `method/run_wan_spgs.py` is an offline one-prompt replay of that command; its default is a non-GPU dry run.
+
+The recovered `wan_pipeline.py` differs from the earlier development candidate. The latter adds six controlled-ablation branches and a separate `simple_cap` branch to `_velocity_skip_predict_raw`. These are algorithm branches, not comment/path changes. The recovered `wan_forward.py`, indexed driver and nearly all other Python files match the development snapshot byte-for-byte. The candidate's `text_to_video_trace.py` also differs but is not the indexed FULL946 driver.
+
+**Unresolved source-to-paper issue:** the executed SPGS launcher explicitly passes `++algo.velocity_skip_time_parameterization=step`; the candidate manuscript labels main Wan as normalized scheduler-noise progress. The pipeline honors the `step` override. These files prove the SPGS run's implementation but must not be silently promoted to the paper's main Wan source. A receipt or original launch record for the paper's main Wan NFE9/13 rows is still needed. The older diagnostic hash `0d0ec823...` is another distinct identity and is not resolved by this copy.
 
 ## HunyuanVideo
 
-- **Available code:** `method/development_snapshot/src/pipelines/
-  hunyuan_pipeline.py`, `hunyuan_forward.py`, `velocity_schedule.py`, and the
-  same video entry above; candidate model YAML is `configs/model/hunyuan.yaml`.
-- **Configuration:** `profiles/hunyuanvideo.json` separately records the
-  candidate-paper sampling-step coordinate, legacy latest-interval curvature,
-  NFE9/13 anchors, 61 frames, and one guided feature-call branch. The copied
-  algo YAML has the unrelated older ten-anchor schedule.
-- **Content comparison:** both `hunyuan_pipeline.py` and
-  `hunyuan_forward.py` disagree with the older diagnostic hashes in
-  `SOURCE_IDENTITY.wan.json`. All available local copies of those two *current*
-  files have the same bytes. An earlier local `hunyuan_pipeline.py` backup
-  lacks 544 later lines, including an optional HY-RAVR route. This establishes
-  **algorithm-scope drift among local revisions**, not the contents of the
-  frozen diagnostic version: its bytes are absent, so the specific mismatch
-  to that version is **not classifiable**. The matching
-  `hunyuan_pipeline_taylor.py` is a TaylorSeer baseline, not the VF method.
-- **Environment:** exact final Hunyuan package export is absent; the image
-  baseline conda export must not be applied by default.
-- **Missing for production:** exact FULL946 Hunyuan pipeline/forward source
-  and launch receipt, NFE9/13 runtime configs, frozen prompt/seed records,
-  checkpoint mapping, and environment export.
+The recovered `hunyuan_pipeline.py` and `hunyuan_forward.py` match the existing `method/development_snapshot/` copies byte-for-byte. They also match hashes pinned in the recovered `run_spgs_stage16_generation.sh` Hunyuan trace16 launcher. This proves executed trace16 source identity. The older diagnostic identity in `SOURCE_IDENTITY.wan.json` still differs; its bytes are absent, so the specific difference cannot be classified.
 
-## FLUX.1-dev
+No corresponding final Hunyuan NFE9/13 FULL946 launch/source receipt was located on 27838. Keep final-paper correspondence unverified. `method/run_development_video.py` remains a clearly labeled one-prompt candidate, not a claim about final Hunyuan results.
 
-- **Available code:** `method/development_snapshot/src/pipelines/flux_forward.py`
-  and `src/text_to_image.py`, with `configs/model/flux.yaml`. The forward file
-  matches the older frozen *diagnostic* hash in `SOURCE_IDENTITY.wan.json`.
-- **Actual content:** `text_to_image.py` binds only `nocache` and `spectrum`;
-  it rejects other method names and contains no VF velocity-skip setup. The
-  matching hash therefore does **not** make it a primary VF image runner.
-  `baselines/image_drawbench200/image_generate.py` is a later adapted
-  TaylorSeer/VDE runner, not VF.
-- **Configuration:** `profiles/flux1_dev.json` and
-  `baselines/image_drawbench200/FREEZE.json` give the DrawBench200 prompts,
-  seed and actual NFE10/14 anchor lists. The primary image predictor's exact
-  coordinate/curvature implementation is not present. The executed baseline
-  environment is `environments/velof_image_conda_24928.txt`, not a verified
-  primary VF environment.
-- **Missing for production:** the VF FLUX image runner/forward modifications,
-  final launch/config receipt, and primary environment export. No primary VF
-  inference command is asserted.
+## FLUX.1-dev and SD3.5 Large
 
-## SD3.5 Large
+Host 27838 has actual VeloForesight image core/runner sources under `/root/autodl-tmp/VeloForesight_image/flux_sprint_20260830/flux_core_original/` and `.../sd35_sprint_20260830/scripts/`. Exact selected copies are in `method/image_sprint_20260830/{flux,sd35}/`. The two `image_ours_core_flux.py` files have identical bytes. Both controlled runners bind `UnifiedFluxCore` for `--mode ours`, reset it per prompt, use image NFE10/14 anchor lists, and require local offline checkpoints. This is substantively different from the old `src/text_to_image.py` candidate, which binds only `nocache` and `spectrum`; the difference is algorithm/interface code, not naming.
 
-- **Available code:** `method/development_snapshot/src/pipelines/sd3_pipeline.py`,
-  `sd3_forward.py`, `src/text_to_image.py`, and `configs/model/sd3-5.yaml`.
-  The two pipeline files match the older frozen diagnostic hashes.
-- **Actual content:** the image entry binds only `nocache` and `spectrum`, not
-  VF; its SD3 pipeline/forward code in this snapshot is consequently a
-  Spectrum-era candidate. The adapted TaylorSeer/VDE baseline runner is
-  separate and cannot be promoted to the VF method.
-- **Configuration:** `profiles/sd35_large.json` and the image `FREEZE.json`
-  preserve actual DrawBench200 prompts, seed and NFE10/14 anchor lists;
-  the primary VF predictor coordinate/curvature binding is unverified.
-- **Missing for production:** the VF SD3.5 image runner/forward modifications,
-  final launch/config receipt, and primary environment export. No primary VF
-  inference command is asserted.
+The FLUX sprint's `FLUX_ORIGINAL_CORE_INTERFACE_DIFF_AUDIT.json` on 27838 reported PASS for interface AST checks. The image directories did not contain final DrawBench200 generation receipts, so correspondence to every paper image row remains unverified. The archived runners have real CLI entry points and can use complete local checkpoints, but no GPU smoke was run here. See `method/image_sprint_20260830/README.md` for commands and the Spectrum source-path caveat.
 
-## Available one-prompt candidate commands
+## Environments and remaining evidence
 
-These commands inspect the saved video development implementation. They do not
-regenerate a paper result. `--execute` requires an explicitly chosen idle GPU,
-a complete local checkpoint, and a new/empty output directory. Without it the
-entry only prints the plan and validates its anchor list on CPU.
+The executed Wan launcher names `/root/miniconda3/envs/spectrum/bin/python`. On 27838 this environment currently reports Python 3.10.20, PyTorch 2.7.1+cu128, CUDA 12.8 userspace, Diffusers 0.34.0 and Transformers 4.51.1. This is a current observation, not an immutable historical `conda list --explicit` export. The image sprint environments and final paper source mappings need their own execution receipts/exports. No model weights or videos were copied into Git.
 
-```bash
-python method/run_development_video.py --backbone wan --budget 9 \
-  --checkpoint /local/Wan2.1-14B --prompts /local/prompts.txt \
-  --output /local/new-smoke --gpu 0 --execute
-python method/run_development_video.py --backbone hunyuan --budget 13 \
-  --checkpoint /local/HunyuanVideo --prompts /local/prompts.txt \
-  --output /local/new-smoke --gpu 0 --execute
-```
-
-The source and profile correspondence is still incomplete. In particular, a
-successful candidate smoke would demonstrate this archived implementation's
-ability to run, not prove that it produced the submitted tables.
+`tools/check_recovered_sources.py` checks key source hashes and schedules on CPU. It does not assert metric reproduction or pixel equivalence.

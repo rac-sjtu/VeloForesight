@@ -1,0 +1,6 @@
+algo_name: "nocache"
+w: 1.0
+m: 4
+lam: 0.1
+latent_feedback: false
+video_self_contrast: false

@@ -16,3 +16,8 @@ baselines/image_drawbench200/*.json -text
 baselines/image_drawbench200/*.sha256 -text
 environments/velof_image_conda_24928.txt -text
 licenses/TaylorSeer-GPL-3.0.txt -text
+method/frozen_video_20260902/src/** -text
+method/frozen_video_20260902/configs/** -text
+method/frozen_video_20260902/provenance/** -text
+method/image_sprint_20260830/flux/*.py -text
+method/image_sprint_20260830/sd35/*.py -text
