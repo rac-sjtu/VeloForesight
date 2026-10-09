@@ -1,6 +1,6 @@
 # VeloForesight: method release candidate
 
-This **private** `release/method` branch provides one-sample, offline VeloForesight inference for Wan2.1-14B, HunyuanVideo, FLUX.1-dev, and SD3.5 Large. The first runnable task is below; batch scoring and archived experiment material follow. These are post-submission interfaces assembled from recovered code. They have not been proven byte-identical to the source that generated every manuscript row. The unchanged candidate archive remains on `candidate/local-archive`; the separately verified `submission-v1` tag is pending.
+This **private** `release/method` branch provides one-sample, offline VeloForesight inference entries for Wan2.1-14B, HunyuanVideo, FLUX.1-dev, and SD3.5 Large. The first runnable task is below; batch scoring and archived experiment material follow. These are post-submission interfaces assembled from recovered code. They have not been proven byte-identical to the source that generated every manuscript row. The unchanged candidate archive remains on `candidate/local-archive`; the separately verified `submission-v1` tag is pending.
 
 ## Generate one sample
 
@@ -52,12 +52,14 @@ Wan uses a UniPC flow scheduler (50 updates); Hunyuan and both images use their 
 
 ## Environment
 
-Use an isolated environment with a CUDA-matched PyTorch build. The recovered Wan environment was observed with Python 3.10.20, PyTorch 2.7.1+cu128, Diffusers 0.34.0, and Transformers 4.51.1. These observations do **not** validate all four runtime environments. With a compatible PyTorch already installed:
+Use an isolated environment with a CUDA-matched PyTorch build. The recovered Wan environment was observed with Python 3.10.20, PyTorch 2.7.1+cu128, Diffusers 0.34.0, and Transformers 4.51.1. These observations do **not** validate all four runtime environments. Install a compatible PyTorch **before** the requirements below; otherwise pip may select a newer unverified version through `accelerate`. Check `torch.cuda.is_available()` on the intended generation GPU before running `--execute`. With a compatible PyTorch already installed:
 
 ```bash
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 python -m pip install -r environments/method-minimal.txt
 python -c "import torch, diffusers, transformers, hydra; print(torch.__version__, diffusers.__version__, transformers.__version__)"
 python tools/check_method_release.py
+python tools/check_wan_release_coordinate.py
 ```
 
 Evaluation additionally needs locally installed OpenCV, scikit-image, LPIPS, ImageReward v1.0, OpenAI CLIP ViT-L/14, and for video the official VBench checkout and its cached weights. Their models must be supplied locally. No running experimental environment is modified by this repository.
@@ -103,6 +105,8 @@ Each dimension checks the exact unique input/output video-path population and re
 
 ## Status and archive
 
-`python tools/check_method_release.py`, `python tools/check_profiles.py`, CLI help, four-backbone dry-run plans, and Python compilation were checked on CPU. **Actual four-backbone GPU generation and new metric scripts have not been smoke-tested in this release branch.** A complete local checkpoint, installed matching environment, offline scorer caches and an authorized idle GPU are required. The release branch does not create or certify `submission-v1`.
+On 2026-10-10, the remote `release/method` branch was cloned into a clean checkout and tested without reading files from the older checkout. An isolated Windows Python 3.12 environment installed PyTorch 2.7.1+cpu and the pinned userspace requirements; `pip check`, the underlying video Hydra CLI, four one-sample dry-run plans, `tools/check_method_release.py`, and `tools/check_profiles.py` passed. The CPU-only `tools/check_wan_release_coordinate.py` exercised the actual Wan scheduler-coordinate helper and predictor with a nonlinear sigma path: the output equaled the paper's trend and mean-interval curvature formula and differed from step-index prediction. It does **not** establish that the historical Wan table used this post-submission interface.
+
+**Actual four-backbone GPU generation, opening produced media, and image/video/VBench scoring of real paired outputs remain unverified in this branch.** The local test GPU has only 8 GB of memory and the clean checkout contains no full checkpoint or matching Full50 media. The previously authorized 27838 host was reached with an interactive login on 2026-10-10, but reported `No devices were found`; the other previously authorized ports checked were unreachable. No GPU job or real-media scoring was launched. A complete local checkpoint, installed matching CUDA environment, offline scorer caches, matched reference data and verified idle GPU are required. The release branch does not create or certify `submission-v1`.
 
 The existing private archive still contains `paper/`, `evidence/`, historical audit notes, development snapshots, and optional adapted baselines. They are retained for provenance, not required to import the main method entry. Check `THIRD_PARTY.md` before redistributing upstream adaptations. Model checkpoints, full videos, evaluation weights and environment folders remain outside Git.
