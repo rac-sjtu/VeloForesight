@@ -28,3 +28,27 @@ feedback numerical equivalence and all four backbone GPU smokes are **not run**.
 The existing historical formula audit receipts remain archived, but were not
 reinterpreted as checks of this wrapper. Primary production equivalence cannot
 be marked PASS until the actual generation source and its receipt are obtained.
+
+## Addendum: 27838 recovery on the same date
+
+- The executed Wan SPGS FULL946 launcher pins the indexed driver, Wan pipeline,
+  Wan forward and schedule manifest. Their copied bytes passed
+  `tools/check_recovered_sources.py`; the NFE9/13 anchor lists match the
+  recovered manifest. `method/run_wan_spgs.py --budget {9,13}` generated
+  valid one-prompt dry-run plans on CPU. No GPU generation was performed.
+- The recovered Hunyuan stage16 and stage56 launchers pin the same Hunyuan
+  pipeline/forward bytes as the existing development snapshot. This narrows
+  source identity to those executed stages; it does not prove the final FULL946
+  source pairing.
+- The recovered FLUX and SD3.5 controlled runners both import their actual
+  `UnifiedFluxCore` image code. Their CLI `--help` completed in the 27838
+  `spectrum` environment without GPU work. Both image core files match
+  byte-for-byte, and their NFE10/14 anchor lists passed the CPU validator.
+  Final DrawBench200 receipt pairing and GPU output equivalence remain untested.
+- All recovered Python files passed syntax compilation. The source/hash/anchor
+  check also passed from a fresh local Git checkout; the sensitivity scan
+  reported zero findings among 696 scanned files. Host 27838 reported no GPU
+  devices, so no model smoke was possible there.
+- The Wan SPGS launcher explicitly selects `step` coordinates, unlike the
+  candidate manuscript's normalized-coordinate main Wan description. This is
+  an unresolved source-to-result mapping, not a passing equivalence test.
