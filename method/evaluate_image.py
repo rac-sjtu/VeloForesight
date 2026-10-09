@@ -44,6 +44,7 @@ def main() -> None:
     parser.add_argument("--pairs", type=Path, required=True)
     parser.add_argument("--expected-count", type=int, default=200)
     parser.add_argument("--torch-cache", type=Path, required=True)
+    parser.add_argument("--hf-cache", type=Path, help="local Hugging Face cache containing bert-base-uncased")
     parser.add_argument("--imagereward-weights", type=Path, required=True)
     parser.add_argument("--imagereward-config", type=Path, required=True)
     parser.add_argument("--clip-weights", type=Path, required=True)
@@ -53,11 +54,15 @@ def main() -> None:
     if args.out.exists():
         parser.error("output directory must be new; existing results are preserved")
     rows = check_pairs(args.pairs, args.expected_count)
+    hf_cache = args.hf_cache or (Path(os.environ["HF_HOME"]) if os.environ.get("HF_HOME") else None)
+    if hf_cache is None or not (hf_cache / "hub/models--bert-base-uncased").is_dir():
+        parser.error("local bert-base-uncased cache is missing; set --hf-cache or HF_HOME")
     required = (args.imagereward_weights, args.imagereward_config, args.clip_weights,
                 args.torch_cache / "hub/checkpoints/alexnet-owt-7be5be79.pth")
     if any(not path.is_file() for path in required):
         parser.error("one or more explicitly required local evaluation models are missing")
     os.environ.update({"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
+                       "HF_HOME": str(hf_cache.resolve()),
                        "TORCH_HOME": str(args.torch_cache.resolve()),
                        "CUDA_VISIBLE_DEVICES": str(args.gpu)})
     import clip
