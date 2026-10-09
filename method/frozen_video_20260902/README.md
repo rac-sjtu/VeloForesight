@@ -17,9 +17,10 @@ reconciled. The original shell script is retained byte-for-byte under
 `provenance/` for this reason.
 
 The same tree's Hunyuan pipeline/forward hashes are locked by the
-`run_spgs_stage16_generation.sh` trace16 launcher. Both files are byte-for-byte
-identical to the previously archived development snapshot. This establishes a
-Hunyuan trace16 source identity, not the later final FULL946 source identity.
+`run_spgs_stage16_generation.sh` and `run_spgs_stage56_generation.sh`
+launchers. Both files are byte-for-byte identical to the previously archived
+development snapshot. This establishes Hunyuan stage16/56 source identity,
+not the later final FULL946 source identity.
 
 The tree also includes historical baseline adapters. Their presence here does
 not make them part of the VeloForesight method. The one-prompt Wan wrapper

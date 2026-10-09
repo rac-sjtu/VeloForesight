@@ -12,7 +12,7 @@ The recovered `wan_pipeline.py` differs from the earlier development candidate. 
 
 ## HunyuanVideo
 
-The recovered `hunyuan_pipeline.py` and `hunyuan_forward.py` match the existing `method/development_snapshot/` copies byte-for-byte. They also match hashes pinned in the recovered `run_spgs_stage16_generation.sh` Hunyuan trace16 launcher. This proves executed trace16 source identity. The older diagnostic identity in `SOURCE_IDENTITY.wan.json` still differs; its bytes are absent, so the specific difference cannot be classified.
+The recovered `hunyuan_pipeline.py` and `hunyuan_forward.py` match the existing `method/development_snapshot/` copies byte-for-byte. They also match hashes pinned in the recovered `run_spgs_stage16_generation.sh` and `run_spgs_stage56_generation.sh` launchers. This proves executed stage16/56 source identity. The older diagnostic identity in `SOURCE_IDENTITY.wan.json` still differs; its bytes are absent, so the specific difference cannot be classified.
 
 No corresponding final Hunyuan NFE9/13 FULL946 launch/source receipt was located on 27838. Keep final-paper correspondence unverified. `method/run_development_video.py` remains a clearly labeled one-prompt candidate, not a claim about final Hunyuan results.
 
