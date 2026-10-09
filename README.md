@@ -1,70 +1,108 @@
-# VeloForesight private reproduction archive
+# VeloForesight: method release candidate
 
-This repository is a private post-submission reproduction archive for the VeloForesight study. It contains a **candidate** manuscript source/PDF, selected local evidence, a separately identified development source snapshot, and CPU-only verification tools. The exact submitted PDF/source pairing and the original production code have not yet been confirmed; see [provenance/SUBMISSION_STATUS.md](provenance/SUBMISSION_STATUS.md). Nothing here changes the submitted paper or experiment outputs.
+This **private** `release/method` branch provides one-sample, offline VeloForesight inference for Wan2.1-14B, HunyuanVideo, FLUX.1-dev, and SD3.5 Large. The first runnable task is below; batch scoring and archived experiment material follow. These are post-submission interfaces assembled from recovered code. They have not been proven byte-identical to the source that generated every manuscript row. The unchanged candidate archive remains on `candidate/local-archive`; the separately verified `submission-v1` tag is pending.
 
-`candidate/local-archive` is the unchanged local-archive candidate at `040cf94c0f81e253f3b867468843e28e639d8b1a`. This `postsubmission/reproducibility` branch starts from that candidate and adds documentation, source indexing, and verification. The immutable `submission-v1` tag will be created separately only after the actual submitted PDF and matching source are identified by a submission record. The candidate branch must not be cited as the submitted snapshot.
+## Generate one sample
 
-## What is available now
-
-- `paper/candidate_current/` is a copy of the current local LaTeX tree, including `paper/sections`, `paper/generated`, figures, bibliography, and ICLR template files. It is not identified as the submitted revision.
-- `paper/candidate_source_package/source.zip` is a separate local source-package candidate.
-- `paper/candidate_latest_local.pdf` is a local PDF candidate, not a verified OpenReview submission.
-- `evidence/` holds existing local Figure 3, Wan ablation, DrawBench200 baseline, and Wan protocol artifacts. Each source is described in [evidence/README.md](evidence/README.md).
-- `baselines/image_drawbench200/` is the unchanged runner and frozen configuration retrieved from 24928 for the eight TaylorSeer/VDE adapted image baseline arms. Its [README](baselines/image_drawbench200/README.md) gives the exact offline path setup, dependency snapshot and a one-prompt inference command. It is not the primary VeloForesight image implementation.
-- `method/development_snapshot/` holds an earlier 40-file development candidate.
-- `method/frozen_video_20260902/` preserves the hash-pinned source and launcher of an **executed Wan SPGS NFE9/13 FULL946** run recovered from host 27838. `method/run_wan_spgs.py` is its one-prompt offline replay entry. Its original command uses a sampling-step coordinate, so its correspondence to the manuscript's normalized-coordinate main Wan rows remains unresolved.
-- `method/image_sprint_20260830/` contains recovered executable VeloForesight FLUX and SD3.5 image core/runner candidates. Their final DrawBench200 output identity remains unverified.
-- [Primary-method source reconciliation](provenance/PRIMARY_METHOD_SOURCE_STATUS.md) gives exact source locations, execution evidence, content differences, and remaining provenance gaps for all four backbones.
-- `profiles/` gives distinct paper-reported Wan, Hunyuan, FLUX and SD3.5 configuration indices, with explicit provenance and uncertainty. It includes the actual displayed anchors, coordinate and curvature distinctions, CFG and physical-call accounting, and a shared scalar-parameter reference. These files are not executable replacements for the original runner configs.
-- [provenance/RESULT_SOURCE_INDEX.md](provenance/RESULT_SOURCE_INDEX.md) maps the requested tables to available records and marks aggregate-only gaps.
-- `tools/audit_local_candidates.py` checks the current source and ZIP against an older source-package manifest. Its mismatches are evidence of version drift, not a reason to alter the paper.
-- `tools/scan_sensitive.py` checks Git-tracked/untracked candidates without printing matching credential text.
-
-Run the two available CPU-only checks from the repository root:
+Use Linux with a complete local Diffusers-format checkpoint and a verified idle CUDA GPU. `--checkpoint` must point to a directory containing `model_index.json`; no command fetches model weights. Set the actual path for one backbone, keep a new output directory for each run, and use the offline flags:
 
 ```bash
-python tools/audit_local_candidates.py
-python tools/check_paper_source_files.py
-python tools/scan_sensitive.py
-python tools/check_profiles.py
-python tools/verify_development_snapshot.py
-python tools/check_recovered_sources.py
-python tools/archive_image_baseline_table.py --out tables/archived_image_baselines
-python tools/rebuild_image_drawbench200.py --out tables/drawbench200_rebuilt
-python tools/rebuild_wan_six_arm32.py --out tables/wan_six_arm32_rebuilt
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 DIFFUSERS_OFFLINE=1
+export WAN_CKPT=/local/checkpoints/Wan2.1-14B-Diffusers
+export HY_CKPT=/local/checkpoints/HunyuanVideo-Diffusers
+export FLUX_CKPT=/local/checkpoints/FLUX.1-dev
+export SD35_CKPT=/local/checkpoints/SD3.5-Large
+
+# Review the resolved plan on CPU first; omit --execute and --gpu.
+python method/run_video.py --backbone wan --budget 9 --checkpoint "$WAN_CKPT" \
+  --prompt-file examples/one_prompt.txt --seed 42 --output output/wan-nfe9
+
+# Generate exactly one sample on a checked idle GPU 0.
+python method/run_video.py --backbone wan --budget 9 --checkpoint "$WAN_CKPT" \
+  --prompt-file examples/one_prompt.txt --seed 42 --output output/wan-nfe9 --gpu 0 --execute
 ```
 
-The first image command exports the **already computed** eight-row DrawBench200 aggregate. The second checks the 1,600 original generation metadata files against the per-image fidelity/semantic records and rebuilds all eight means and matched first10×3 speedups on CPU. It does not rerun image scoring from pixels; those image files and weights remain on 24928.
-The six-arm command separately reruns the frozen CPU summarizer on copies of 32 per-occurrence observers and six sets of paired metric rows, then checks its Table 3 and Appendix table JSON values against the archived files. It writes only to the new output directory.
-
-For a minimal **available adapted-baseline** image inference smoke, use the real entry point described in [the baseline README](baselines/image_drawbench200/README.md) after linking a compatible local checkpoint and reference. From that directory on an idle GPU:
+Other backbone commands use the same local-path and output rules:
 
 ```bash
-export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 DIFFUSERS_OFFLINE=1 CUDA_VISIBLE_DEVICES=0
-python image_generate.py --backbone FLUX --arm vde_nfe14 --identity
-python image_generate.py --backbone FLUX --arm vde_nfe14 --start 0 --stop 1
+python method/run_video.py --backbone hunyuan --budget 13 --checkpoint "$HY_CKPT" \
+  --prompt-file examples/one_prompt.txt --seed 42 --output output/hy-nfe13 --gpu 0 --execute
+python method/run_image.py --backbone flux --budget 14 --checkpoint "$FLUX_CKPT" \
+  --prompt "A small red fox standing in a sunlit forest clearing." --seed 42 \
+  --output output/flux-nfe14 --gpu 0 --execute
+python method/run_image.py --backbone sd35 --budget 10 --checkpoint "$SD35_CKPT" \
+  --prompt "A small red fox standing in a sunlit forest clearing." --seed 42 \
+  --output output/sd35-nfe10 --gpu 0 --execute
 ```
 
-The same runner accepts `SD35` and arms `taylor_n4`, `taylor_n6`, `vde_nfe10`, and `vde_nfe14`; these are **adapted baselines**, not VeloForesight primary runs.
+`--budget` also accepts video 9/13 or image 10/14. The image outputs are `image.png` and `stats.json`; video outputs contain one MP4 and its JSON receipt. Entries print their full resolved plan, including prompt, seed, anchors, scheduler, size, feedback parameters, and expected physical calls. They refuse missing checkpoints and nonempty output locations. They require **50 scheduler updates** even when fewer exact transformer refreshes are used. Loading happens once per invocation; scoring time is excluded from the recorded generation time. The image runner uses native Diffusers `prepare_latents` with a CPU-seeded generator. For a different prompt, edit a copy of `examples/one_prompt.txt` or use the image `--prompt` option.
 
-For the recovered executed **Wan SPGS** arm, a CPU-only dry run verifies the pinned source and prints a one-prompt command without loading weights:
+## Configurations and implementation identity
+
+The machine-readable settings are in `profiles/`. All four use SCCV trend/curvature prediction, residual calibration (gain 0.28, EMA retention 0.82, relative cap 0.018), StateCons (strength 0.35, cap 0.05), and CGA-B gain modulation (range 0.65–1.40, final relative cap 0.065). The image core keeps the recovered `FrozenCoreConfig` constants and does not import Spectrum, VDE, or TaylorSeer.
+
+| Backbone | Sizes / guidance | NFE / zero-based exact anchors | Prediction coordinate / curvature | Exact-call accounting |
+| --- | --- | --- | --- | --- |
+| Wan2.1-14B | 832×480, 81 frames, 16 fps, CFG 5 | 9: `[0,1,2,3,4,7,15,27,42]`; 13: `[0,1,2,3,4,6,9,12,17,23,30,38,45]` | normalized scheduler-noise sigma; mean anchor interval | separate CFG branches: 18/26 physical DiT forwards |
+| HunyuanVideo | 960×544, 61 frames, 24 fps, guidance 6 | 9: `[0,1,2,3,4,8,18,32,45]`; 13: `[0,1,2,3,4,6,10,15,21,28,35,42,47]` | sampling-step; legacy latest-anchor interval | one guided feature call per exact anchor: 9/13 |
+| FLUX.1-dev | 1024×1024, guidance 3.5 | 10: `[0,1,2,3,4,6,11,19,30,44]`; 14: `[0,1,2,3,4,6,8,11,15,20,25,31,38,46]` | normalized scheduler sigma; mean anchor interval | native guidance embedding, 10/14 full transformer calls |
+| SD3.5 Large | 1024×1024, CFG 7 | same image 10/14 lists above | normalized scheduler sigma; mean anchor interval | native pipeline CFG, 10/14 full transformer calls |
+
+Wan uses a UniPC flow scheduler (50 updates); Hunyuan and both images use their local Diffusers flow scheduler (50 updates). Wan video runs in bf16 with fp32 VAE, Hunyuan bf16, FLUX bf16, and SD3.5 loads the fp16 checkpoint variant into bf16. All examples use seed 42; use the frozen per-occurrence seed manifest for a DrawBench200 run. Each sample resets predictor and feedback state. `method/runtime_video/` is a method-only copy of recovered adapters with dormant baseline branches, isolated from `baselines/`. The release driver now explicitly binds Wan's scheduler/sigma coordinate to its transformer and fails if the scheduler cannot supply sigma coordinates. The archived indexed driver did not bind that Hydra field, despite a `step` override in a saved launcher. Thus the release entry is a **post-submission interface correction**, not evidence of which coordinate produced the historical Wan main table. Hunyuan selects its saved legacy step predictor. See `provenance/PRIMARY_METHOD_SOURCE_STATUS.md` for unresolved identity questions.
+
+## Environment
+
+Use an isolated environment with a CUDA-matched PyTorch build. The recovered Wan environment was observed with Python 3.10.20, PyTorch 2.7.1+cu128, Diffusers 0.34.0, and Transformers 4.51.1. These observations do **not** validate all four runtime environments. With a compatible PyTorch already installed:
 
 ```bash
-python method/run_wan_spgs.py --budget 13 --checkpoint /local/Wan2.1-14B \
-  --prompts /local/full946_prompts.txt --output /local/new-smoke
+python -m pip install -r environments/method-minimal.txt
+python -c "import torch, diffusers, transformers, hydra; print(torch.__version__, diffusers.__version__, transformers.__version__)"
+python tools/check_method_release.py
 ```
 
-After checking the source-to-paper coordinate discrepancy in [the provenance note](provenance/PRIMARY_METHOD_SOURCE_STATUS.md), `--gpu 0 --execute` performs one actual offline smoke on an idle GPU with a complete checkpoint and a new output path. The FLUX/SD3.5 original image-sprint commands and source status are in [the image source README](method/image_sprint_20260830/README.md).
+Evaluation additionally needs locally installed OpenCV, scikit-image, LPIPS, ImageReward v1.0, OpenAI CLIP ViT-L/14, and for video the official VBench checkout and its cached weights. Their models must be supplied locally. No running experimental environment is modified by this repository.
 
-For the archived **Wan/Hunyuan development candidate**, this offline wrapper checks a reported NFE9/13 anchor list and prints its one-prompt plan without loading a model:
+## Evaluate saved outputs
+
+For DrawBench200, retain the frozen prompt order and **per-occurrence** seeds in `baselines/image_drawbench200/FREEZE.json`. Keep Full50 and method outputs in separate numbered folders. The pair builder verifies every image hash and any nearby `stats.json`; it writes a new manifest:
 
 ```bash
-python method/run_development_video.py --backbone wan --budget 9 --checkpoint /local/Wan2.1-14B --prompts /local/prompts.txt --output /local/new-smoke
-python method/run_development_video.py --backbone hunyuan --budget 13 --checkpoint /local/HunyuanVideo --prompts /local/prompts.txt --output /local/new-smoke
+python method/build_image_pairs.py --freeze baselines/image_drawbench200/FREEZE.json \
+  --backbone FLUX --reference-template '/data/full50/{index:04d}/image.png' \
+  --prediction-template '/data/velof/{index:04d}/image.png' \
+  --out output/flux-pairs.json
+python method/evaluate_image.py --pairs output/flux-pairs.json --expected-count 200 \
+  --torch-cache /local/torch-cache --imagereward-weights /local/ImageReward.pt \
+  --imagereward-config /local/med_config.json --clip-weights /local/ViT-L-14.pt \
+  --gpu 0 --out output/flux-image-metrics
 ```
 
-Add `--gpu 0 --execute` only after verifying that GPU 0 is idle, the local checkpoint and prompt file exist, and the output location is new. This older wrapper runs the saved **development candidate**. The exact submitted-source mapping and final Hunyuan/image output bindings are still unresolved. The recovered image sprint has a VF binding, unlike the older development `text_to_image.py`; it is labeled a candidate until its final generation receipts are matched.
+The evaluator writes per-image PSNR, SSIM, LPIPS, ImageReward, and CLIP (`100×cosine`) plus equal-weight means. It does not generate images. A one-sample evaluation is possible with a one-record pair JSON and `--expected-count 1`. The archived adapted-baseline DrawBench200 table can be rebuilt without GPU or model files using `python tools/rebuild_image_drawbench200.py --out output/archived-image-table`; this rebuilds the **saved baseline** records and must not be described as newly scoring VeloForesight images.
 
-An older development environment is recorded in [provenance/HISTORICAL_ENVIRONMENT.md](provenance/HISTORICAL_ENVIRONMENT.md), explicitly separate from final per-backbone environment pins. [Environment status](environments/PRIMARY_RUNTIME_STATUS.md) explains which versions are observed and which remain unverified. The actual Linux image-baseline conda package export is [environments/velof_image_conda_24928.txt](environments/velof_image_conda_24928.txt); install it with `conda create --name velof-image --file environments/velof_image_conda_24928.txt`. It is not a verified environment for the four primary VeloForesight backbones. Upstream attribution and license handling are noted in [THIRD_PARTY.md](THIRD_PARTY.md).
+For video fidelity, write a JSON list of records with `index`, `prompt`, `seed`, `reference_video`, `prediction_video`, `reference_sha256`, and `prediction_sha256`. Every reference must be the same-backbone, same-occurrence Full50 video. Then run:
 
-Model checkpoints, evaluation weights, complete videos, conda environments, and caches are deliberately excluded from Git. The future runtime will require explicit local paths, `HF_HUB_OFFLINE=1`, and `TRANSFORMERS_OFFLINE=1`; no command will implicitly fetch weights.
+```bash
+python method/evaluate_video_fidelity.py --backbone wan --pairs /data/wan-pairs.json \
+  --torch-cache /local/torch-cache --gpu 0 --out output/wan-fidelity
+```
+
+This checks file hashes, frame size and frame count, and writes per-video/mean PSNR, SSIM and LPIPS. The exact LPIPS AlexNet weight must already be under `/local/torch-cache/hub/checkpoints/`. Different backbones have distinct frame protocols. The archived Wan six-arm CPU table can be rebuilt with `python tools/rebuild_wan_six_arm32.py --out output/wan-ablation-table`.
+
+The VBench entry accepts a frozen **official full-info JSON** whose rows map each occurrence to its dimension and existing video. Run each of the seven Quality dimensions on an idle GPU with a complete local VBench checkout/cache, then aggregate on CPU:
+
+```bash
+python method/evaluate_vbench.py score-dimension --info /data/full_info.json \
+  --vbench-root /local/VBench --cache-root /local/vbench-cache \
+  --dimension subject_consistency --gpu 0 --out output/vbench-quality
+# Repeat score-dimension for background_consistency, temporal_flickering,
+# motion_smoothness, dynamic_degree, aesthetic_quality, imaging_quality.
+python method/evaluate_vbench.py aggregate --out output/vbench-quality
+```
+
+Each dimension checks the exact unique input/output video-path population and records source/model receipts. The CPU aggregator applies the saved official seven-dimension normalization and the 0.5 dynamic-degree weight. It refuses a missing dimension or mixed full-info hashes. `QUALITY_SUMMARY.json` is a percentage. Pairing manifests, generation receipts, and metric outputs must be kept with any reported result. No latency or speedup should be inferred from NFE alone; match generation-timing samples and a Full50 denominator before claiming speedup.
+
+## Status and archive
+
+`python tools/check_method_release.py`, `python tools/check_profiles.py`, CLI help, four-backbone dry-run plans, and Python compilation were checked on CPU. **Actual four-backbone GPU generation and new metric scripts have not been smoke-tested in this release branch.** A complete local checkpoint, installed matching environment, offline scorer caches and an authorized idle GPU are required. The release branch does not create or certify `submission-v1`.
+
+The existing private archive still contains `paper/`, `evidence/`, historical audit notes, development snapshots, and optional adapted baselines. They are retained for provenance, not required to import the main method entry. Check `THIRD_PARTY.md` before redistributing upstream adaptations. Model checkpoints, full videos, evaluation weights and environment folders remain outside Git.
