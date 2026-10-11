@@ -80,6 +80,30 @@ Video runs save one MP4 and a JSON generation receipt; image runs save `image.pn
 
 Evaluation uses saved outputs and does not regenerate them. Full50 fidelity comparisons must pair the **same backbone, prompt, seed, and occurrence**. A single-sample test of the entries below passed, but it is not a full DrawBench200 or VBench benchmark reproduction.
 
+### Full50 reference generation
+
+Full50 runs the native pipeline for all 50 scheduler updates, without VeloForesight prediction or feedback. Use its output as the PSNR/SSIM/LPIPS paired reference and its **measured, matched** generation time as the speedup denominator. Generating a VeloForesight sample alone does not require Full50; reuse an existing reference when its backbone, checkpoint, prompt, seed, scheduler, guidance, dimensions, frames, and precision match. With the offline flags and checkpoint variables from Installation set, these commands create one reference each on an idle GPU 0:
+
+```bash
+python method/run_video.py --backbone wan --full50 --checkpoint "$WAN_CKPT" \
+  --prompt-file examples/one_prompt.txt --seed 42 \
+  --output output/wan-full50 --gpu 0 --execute
+
+python method/run_video.py --backbone hunyuan --full50 --checkpoint "$HY_CKPT" \
+  --prompt-file examples/one_prompt.txt --seed 42 \
+  --output output/hunyuan-full50 --gpu 0 --execute
+
+python method/run_image.py --backbone flux --full50 --checkpoint "$FLUX_CKPT" \
+  --prompt "A small red fox standing in a sunlit forest clearing." --seed 42 \
+  --output output/flux-full50 --gpu 0 --execute
+
+python method/run_image.py --backbone sd35 --full50 --checkpoint "$SD35_CKPT" \
+  --prompt "A small red fox standing in a sunlit forest clearing." --seed 42 \
+  --output output/sd35-full50 --gpu 0 --execute
+```
+
+Use the **same prompt and seed** as the accelerated occurrence you intend to pair. Each command requires a new output directory and records GPU generation time plus observed scheduler-update and transformer-forward counts in its JSON receipt. Video outputs are `output/<model>-full50/full50_<model>_single/*.mp4` with adjacent JSON; image outputs are `output/<model>-full50/image.png` and `stats.json`. Wan Full50 verifies 50 updates and 100 physical DiT calls (two CFG branches); Hunyuan verifies 50 and 50. The image pipelines verify 50 updates and 50 transformer calls each. These Full50 entries have CPU plan and branch checks; their end-to-end GPU execution has not yet been verified. The earlier single-sample evaluation check below used saved references.
+
 ### DrawBench200 images and Full50 pairing
 
 For a 200-image run, keep the prompt order and per-occurrence seeds from [`FREEZE.json`](baselines/image_drawbench200/FREEZE.json). Store Full50 and method images in separate folders named by zero-based index. The pair builder verifies hashes and generation receipts before scoring:

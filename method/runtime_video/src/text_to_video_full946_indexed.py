@@ -57,6 +57,7 @@ except ImportError:
 import json
 import os
 import time
+import hashlib
 import numpy as np
 from PIL import Image
 from tqdm import tqdm
@@ -598,20 +599,43 @@ def worker(
             start = torch.cuda.Event(enable_timing=True)
             end = torch.cuda.Event(enable_timing=True)
 
-            start.record()
+            full50_trace = None
+            if method == 'nocache' and os.environ.get('VELO_FULL50_TRACE') == '1':
+                # Observe the native pipeline only; no VeloForesight call/forward patch is installed.
+                from pathlib import Path
+                import sys
+                sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+                from full50_trace import Full50Trace
+                full50_trace = Full50Trace(pipeline)
 
-            video = pipeline(
-                prompt,
-                height=config.model.height,
-                width=config.model.width,
-                num_frames=config.model.num_frames,
-                guidance_scale=config.model.guidance_scale,
-                num_inference_steps=num_inference_steps,
-                generator=torch.Generator().manual_seed(cur_seed)
-                ).frames[0]
-
-            end.record()
+            if full50_trace is not None:
+                with full50_trace:
+                    start.record()
+                    video = pipeline(
+                        prompt,
+                        height=config.model.height,
+                        width=config.model.width,
+                        num_frames=config.model.num_frames,
+                        guidance_scale=config.model.guidance_scale,
+                        num_inference_steps=num_inference_steps,
+                        generator=torch.Generator().manual_seed(cur_seed)
+                        ).frames[0]
+                    end.record()
+            else:
+                start.record()
+                video = pipeline(
+                    prompt,
+                    height=config.model.height,
+                    width=config.model.width,
+                    num_frames=config.model.num_frames,
+                    guidance_scale=config.model.guidance_scale,
+                    num_inference_steps=num_inference_steps,
+                    generator=torch.Generator().manual_seed(cur_seed)
+                    ).frames[0]
+                end.record()
             torch.cuda.synchronize()
+            if full50_trace is not None:
+                full50_trace.verify(50, 2 if config.model.model_name == 'wan14b' else 1)
 
             elapsed_time = start.elapsed_time(end) * 1e-3
             video_self_contrast_time = 0.0
@@ -822,6 +846,29 @@ def worker(
                 "moba_cache_executed_block_count": moba_cache_executed_block_count,
                 "moba_cache_block_compute_ratio": moba_cache_block_compute_ratio,
             }
+            if full50_trace is not None:
+                video_hasher = hashlib.sha256()
+                with open(mp4_path, 'rb') as video_file:
+                    for block in iter(lambda: video_file.read(1024 * 1024), b''):
+                        video_hasher.update(block)
+                stats.update({
+                    "full50_scheduler_updates_actual": full50_trace.scheduler_updates,
+                    "full50_logical_nfe_actual": full50_trace.scheduler_updates,
+                    "full50_physical_forward_calls_actual": full50_trace.physical_forward_calls,
+                    "full50_forward_step_indices": full50_trace.forward_step_indices,
+                    "actual_forward_count": full50_trace.physical_forward_calls,
+                    "actual_forward_count_uncond": None,
+                    "forward_count_scope": "all CFG branches combined",
+                    "predictor_calls": 0, "residual_calibration_calls": 0,
+                    "state_feedback_calls": 0,
+                    "checkpoint": str(model_path),
+                    "resolution_width_height": [config.model.width, config.model.height],
+                    "frames": config.model.num_frames, "fps": config.model.fps,
+                    "guidance_scale": config.model.guidance_scale,
+                    "negative_prompt": None,
+                    "scheduler": pipeline.scheduler.__class__.__name__,
+                    "model_dtype": str(dtype), "video_sha256": video_hasher.hexdigest(),
+                })
             with open(json_path, "w") as f:
                 json.dump(stats, f, indent=4)
             print(cur_output_path)
